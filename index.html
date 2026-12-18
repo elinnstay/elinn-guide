@@ -1,0 +1,2254 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314513D'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='36' font-weight='700' fill='%23FFFFFF' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="image" href="assets/hero-poster.jpg" fetchpriority="high">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ELINN 엘린 스테이 · 게스트 가이드">
+<meta property="og:description" content="서울 중구 을지로3가, 명동과 힙지로 사이 4층 프라이빗 2룸 스테이. 체크인·출입·오시는 길·주변 안내.">
+<meta property="og:image" content="assets/hero-poster.jpg">
+<title>ELINN 엘린 스테이 · 게스트 가이드</title>
+<meta name="description" content="ELINN 엘린 스테이 — 서울 중구 을지로3가, 4층 프라이빗 2룸 스테이 게스트 가이드. 체크인, 출입, 오시는 길, 주변 맛집을 한눈에.">
+<style>
+:root{
+  --green:#14513D;
+  --green-deep:#0D3A2B;
+  --green-soft:#E8F0EA;
+  --ink:#161616;
+  --ink-2:#3A3A3A;
+  --muted:#8B8578;
+  --muted-2:#A6A094;
+  --line:#ECE7DE;
+  --cream:#F6F2E9;
+  --cream-2:#F3EEE3;
+  --gold:#F2E0AE;
+  --gold-ink:#3B2E10;
+  --white:#fff;
+  --radius-l:22px;
+  --radius-m:18px;
+  --radius-s:14px;
+  --shadow-s:0 1px 2px rgba(22,22,22,.04), 0 6px 18px rgba(22,22,22,.05);
+  --shadow-m:0 10px 30px rgba(22,22,22,.10);
+  --maxw:460px;
+  --nav-h:64px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+html,body{overflow-x:hidden}
+body{
+  margin:0;background:#E9E4DA;color:var(--ink);
+  font-family:"Helvetica Neue",Helvetica,Arial,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","Hiragino Sans","Yu Gothic","PingFang SC","Microsoft YaHei",sans-serif;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+/* 한국어는 어절 중간에서 끊기지 않도록 (keep-all) — 긴 영문/URL은 넘칠 때만 끊김 */
+html[lang="ko"] body{word-break:keep-all;overflow-wrap:break-word}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.app{
+  position:relative;max-width:var(--maxw);margin:0 auto;background:var(--white);
+  min-height:100vh;min-height:100dvh;overflow-x:hidden;box-shadow:0 0 60px rgba(0,0,0,.10);
+  padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px));
+}
+.wrap{padding:0 18px}
+
+/* ---------- floating top controls ---------- */
+.topctl{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:14px;display:flex;gap:8px;z-index:60}
+.ctl-btn{
+  width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
+  background:rgba(255,255,255,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 2px 10px rgba(20,30,25,.12);transition:transform .18s ease, background .18s ease;
+}
+.ctl-btn:active{transform:scale(.94)}
+.ctl-btn svg{width:20px;height:20px;stroke:#1F2A24;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.flag{font-size:20px;line-height:1}
+.lang-menu{
+  position:absolute;top:calc(12px + env(safe-area-inset-top,0px) + 54px);right:14px;z-index:70;
+  background:#fff;border-radius:20px;padding:10px;box-shadow:0 18px 44px rgba(20,30,25,.20);
+  display:flex;flex-direction:column;gap:6px;
+  opacity:0;pointer-events:none;transform:translateY(-8px) scale(.97);transform-origin:top right;
+  transition:opacity .18s ease, transform .18s ease;
+}
+.lang-menu.open{opacity:1;pointer-events:auto;transform:none}
+.lang-menu .lang-opt{
+  width:56px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:24px;
+  transition:background .15s ease;
+}
+.lang-menu .lang-opt:hover{background:var(--cream)}
+.lang-menu .lang-opt[aria-current="true"]{background:var(--cream)}
+.lang-menu .lang-opt span{filter:saturate(1.05)}
+
+/* ---------- hero ---------- */
+/* full-bleed poster: the photo runs edge to edge and its bottom melts into the page background */
+.hero{position:relative;margin:calc(66px + env(safe-area-inset-top,0px)) 0 0;width:100%;overflow:hidden;background:var(--cream)}
+.hero-img{display:block;width:100%;height:auto;max-height:calc(100svh - 88px);object-fit:contain;object-position:center top;background:var(--white)}
+.hero::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:26px;pointer-events:none;z-index:1;
+  background:linear-gradient(to bottom,rgba(255,255,255,.92) 0%,rgba(255,255,255,.55) 38%,
+    rgba(255,255,255,.18) 72%,rgba(255,255,255,0) 100%);
+}
+.hero::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:26%;pointer-events:none;
+  background:linear-gradient(to top,
+    #fff 0%,rgba(255,255,255,.97) 6%,rgba(255,255,255,.88) 14%,
+    rgba(255,255,255,.66) 26%,rgba(255,255,255,.38) 42%,
+    rgba(255,255,255,.14) 60%,rgba(255,255,255,.03) 80%,rgba(255,255,255,0) 100%);
+}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* ---------- live clock + weather ---------- */
+.live{padding:16px 20px 0}
+.clock{font-size:14.5px;color:#8C8A82;letter-spacing:.01em}
+.weather{
+  margin-top:12px;display:flex;align-items:center;gap:14px;
+  background:var(--cream);border-radius:16px;padding:13px 16px;min-height:60px;
+}
+.weather .wicon{width:30px;height:30px;flex:0 0 30px}
+.weather .wicon svg{width:30px;height:30px}
+.wtext{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.wcond{font-size:15px;font-weight:600;color:#2B302C}
+.wdeg{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.wrange{font-size:14px;color:#8E8B83}
+.wrange b{font-weight:600;color:#6F6C64}
+.wfail{font-size:13.5px;color:#8E8B83}
+
+/* ---------- season banner ---------- */
+.season{
+  position:relative;margin:18px 20px 0;border-radius:var(--radius-l);overflow:hidden;
+  background:linear-gradient(135deg,#1E5745 0%,#134536 55%,#0C3527 100%);
+  padding:20px 20px 18px;color:#fff;box-shadow:0 12px 26px rgba(13,58,43,.22);
+  text-align:left;width:calc(100% - 40px);display:block;
+}
+.season::before,.season::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.season::before{width:190px;height:190px;right:-52px;top:-64px;background:radial-gradient(circle at 35% 35%, rgba(255,255,255,.16), rgba(255,255,255,.04) 65%, transparent 72%)}
+.season::after{width:130px;height:130px;right:34px;top:-70px;background:rgba(255,255,255,.05)}
+.season-badge{
+  position:relative;display:inline-flex;align-items:center;gap:6px;
+  background:var(--gold);color:var(--gold-ink);font-size:12.5px;font-weight:800;
+  padding:7px 12px;border-radius:999px;letter-spacing:.01em;
+}
+.season h3{position:relative;font-size:21px;font-weight:800;margin:14px 0 8px;letter-spacing:-.01em}
+.season p{position:relative;font-size:13.8px;line-height:1.62;color:rgba(255,255,255,.84);margin:0}
+.season .more{position:relative;display:inline-flex;align-items:center;gap:7px;margin-top:16px;font-size:14.5px;font-weight:800;color:#fff}
+.season .more svg{width:16px;height:16px;stroke:#fff;stroke-width:2.2;fill:none}
+
+/* ---------- section head ---------- */
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:30px 0 12px}
+.sec-head h2{font-size:21px;font-weight:800;margin:0;letter-spacing:-.015em}
+.sec-head .link{font-size:14px;font-weight:700;color:var(--green);display:inline-flex;align-items:center;gap:5px}
+.sec-head .link svg{width:15px;height:15px;stroke:var(--green);stroke-width:2.2;fill:none}
+.sec-lead{font-size:14px;color:var(--muted);margin:-4px 0 14px;line-height:1.55}
+
+/* ---------- situation cards ---------- */
+.sit{display:flex;flex-direction:column;gap:12px}
+.card{
+  display:flex;align-items:center;gap:15px;width:100%;text-align:left;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius-m);padding:17px 16px;
+  box-shadow:var(--shadow-s);transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+.card:active{transform:scale(.985);box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.card .ico{
+  flex:0 0 52px;width:52px;height:52px;border-radius:14px;background:var(--cream-2);
+  display:grid;place-items:center;
+}
+.card .ico svg{width:24px;height:24px;stroke:#243B30;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.card .txt{flex:1;min-width:0}
+.card .t{display:block;font-size:18px;font-weight:800;letter-spacing:-.01em;margin:0}
+.card .s{display:block;font-size:13.5px;color:var(--muted);margin:4px 0 0;line-height:1.45}
+.card .chev{flex:0 0 20px;display:grid;place-items:center}
+.card .chev svg{width:18px;height:18px;stroke:#5E5E5E;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sit-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.card.mini{flex-direction:column;align-items:center;text-align:center;gap:12px;padding:20px 12px 18px}
+.card.mini .ico{width:56px;height:56px;border-radius:16px}
+.card.mini .ico svg{stroke:var(--green);width:26px;height:26px;stroke-width:1.7}
+.card.mini .t{font-size:16.5px}
+.card.mini .s{font-size:13px;margin-top:5px}
+.card.mini .chev{display:none}
+
+/* ---------- gallery ---------- */
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 20px 8px;margin:0;width:100%;-webkit-overflow-scrolling:touch}
+.gal::-webkit-scrollbar{display:none}
+.gitem{
+  position:relative;flex:0 0 auto;width:258px;height:172px;border-radius:var(--radius-m);overflow:hidden;
+  scroll-snap-align:start;background:#EEE9DF;box-shadow:var(--shadow-s);
+}
+.gitem img{width:100%;height:100%;object-fit:cover}
+.gitem .cap{
+  position:absolute;left:0;right:0;bottom:0;padding:26px 13px 11px;color:#fff;font-size:13px;font-weight:600;
+  background:linear-gradient(to top, rgba(0,0,0,.62), rgba(0,0,0,.18) 60%, transparent);
+  display:flex;align-items:center;gap:7px;
+}
+.gitem .cap b{font-size:11px;font-weight:800;background:rgba(255,255,255,.22);backdrop-filter:blur(4px);padding:3px 7px;border-radius:6px;letter-spacing:.02em}
+.gitem.tall{width:190px;height:172px}
+
+/* ---------- bottom nav ---------- */
+.nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:80;max-width:var(--maxw);margin:0 auto;
+  background:rgba(255,255,255,.93);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-top:1px solid #EDEAE3;display:grid;grid-template-columns:repeat(4,1fr);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  height:calc(var(--nav-h) + env(safe-area-inset-bottom,0px));
+}
+.nav button{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  font-size:13.5px;font-weight:600;color:#8C8C8C;letter-spacing:-.01em;
+}
+.nav button .dot{width:5px;height:5px;border-radius:50%;background:transparent;margin-bottom:1px}
+.nav button[aria-current="true"]{color:var(--green);font-weight:800}
+.nav button[aria-current="true"] .dot{background:var(--green)}
+
+/* ---------- views ---------- */
+.view{display:none;animation:fade .26s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.page-head{padding:calc(18px + env(safe-area-inset-top,0px)) 20px 4px}
+.page-head .eyebrow{font-size:12.5px;font-weight:800;letter-spacing:.1em;color:var(--muted-2);text-transform:uppercase;padding-right:104px}
+.page-head h1{font-size:26px;font-weight:800;margin:8px 0 6px;letter-spacing:-.02em;padding-right:104px}
+.page-head p{font-size:14px;color:var(--muted);margin:0;line-height:1.55}
+
+/* chips */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;margin:0;width:100%}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  font-size:13.5px;font-weight:700;color:#6C6C6C;transition:all .16s ease;
+}
+.chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+
+/* place list */
+.plist{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.place{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius-m);padding:15px 16px;box-shadow:var(--shadow-s);
+}
+.place .ph-top{display:flex;align-items:flex-start;gap:11px}
+.place .cat{
+  flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.02em;padding:4px 8px;border-radius:7px;
+  background:var(--cream);color:#6B6250;margin-top:2px;
+}
+.place .cat.food{background:#FBEFE4;color:#8A5227}
+.place .cat.cafe{background:#EFEDE2;color:#6A5F35}
+.place .cat.walk{background:#E9F0EA;color:#2C5C46}
+.place h3{font-size:16px;font-weight:800;margin:0;letter-spacing:-.01em;line-height:1.35}
+.place .en{font-size:12px;color:var(--muted-2);font-weight:600;margin-top:2px}
+.place .desc{font-size:13.5px;color:#6E6A62;line-height:1.55;margin:9px 0 0}
+.place .meta{display:flex;align-items:center;gap:10px;margin-top:11px;flex-wrap:wrap}
+.place .dist{font-size:12.5px;color:var(--muted);display:inline-flex;align-items:center;gap:5px}
+.place .dist svg{width:14px;height:14px;stroke:var(--muted);stroke-width:1.8;fill:none}
+.place .maps{display:flex;gap:7px;margin-left:auto}
+.place .maps a{
+  font-size:12.5px;font-weight:700;padding:7px 11px;border-radius:9px;border:1px solid var(--line);
+  color:#4A4A4A;display:inline-flex;align-items:center;gap:4px;
+}
+.place .maps a.naver{border-color:#D6E7DA;color:#1E6B45;background:#F4FAF6}
+.place .maps a.google{border-color:#E4E4E4;color:#3B5D8F;background:#F6F8FC}
+
+/* guide blocks */
+.gblock{background:#fff;border:1px solid var(--line);border-radius:var(--radius-m);padding:18px 17px;box-shadow:var(--shadow-s);margin-top:12px}
+.gblock h3{font-size:16.5px;font-weight:800;margin:0 0 10px;display:flex;align-items:center;gap:9px;letter-spacing:-.01em}
+.gblock h3 .num{
+  width:24px;height:24px;border-radius:8px;background:var(--green);color:#fff;font-size:12px;font-weight:800;
+  display:grid;place-items:center;flex:0 0 24px;
+}
+.gblock p{font-size:14px;color:#5A5852;line-height:1.65;margin:0}
+.gblock p + p{margin-top:8px}
+.gblock b{color:#1D1D1D}
+.kv{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px dashed #EDE8DE}
+.kv:last-child{border-bottom:0;padding-bottom:0}
+.kv .k{font-size:13.5px;color:var(--muted);flex:0 0 auto}
+.kv .v{font-size:14.5px;font-weight:700;text-align:right}
+.code{
+  display:inline-flex;align-items:center;gap:8px;background:var(--cream);border-radius:9px;padding:5px 10px;
+  font-size:14px;font-weight:800;letter-spacing:.06em;
+}
+.mapimg{border-radius:14px;overflow:hidden;border:1px solid var(--line);margin:12px 0 4px}
+.mapimg img{width:100%}
+.steps{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:10px}
+.steps li{display:flex;gap:11px;font-size:14px;color:#5A5852;line-height:1.55}
+.steps li i{
+  flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:var(--cream-2);color:#4A4335;
+  font-style:normal;font-size:12px;font-weight:800;display:grid;place-items:center;margin-top:1px;
+}
+.note{
+  display:flex;gap:10px;background:#FBF7EC;border:1px solid #F0E6CE;border-radius:12px;padding:12px 13px;margin-top:12px;
+  font-size:13px;color:#6C5F3F;line-height:1.55;
+}
+.note svg{flex:0 0 17px;width:17px;height:17px;stroke:#A98A3E;stroke-width:1.9;fill:none;margin-top:1px}
+.tip{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.5}
+
+/* inline figure inside a guide block */
+.gfig{margin:12px 0 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#FCFAF5}
+.gfig img{width:100%;height:auto;display:block}
+.gfig figcaption{font-size:12.5px;color:#8B8578;line-height:1.5;padding:9px 12px 11px;background:#FCFAF5;border-top:1px solid var(--line)}
+.gfig.cover img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 55%}
+.gfig.tall img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 45%}
+.gfig[data-lb-id]{cursor:pointer}
+/* photo strip of two photos inside a guide block */
+.figrow{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.figrow figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#FCFAF5}
+.figrow figure[data-lb-id]{cursor:pointer}
+.figrow figure img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block}
+.figrow figcaption{font-size:12px;color:#8B8578;line-height:1.45;padding:7px 9px 9px;background:#FCFAF5;border-top:1px solid var(--line)}
+/* warning callout */
+.warn{
+  display:flex;gap:10px;background:#FCF1EE;border:1px solid #F2D8CF;border-radius:12px;padding:12px 13px;
+  font-size:13.5px;color:#7C4A3D;line-height:1.6;
+}
+.warn svg{flex:0 0 17px;width:17px;height:17px;stroke:#B4604E;stroke-width:1.9;fill:none;margin-top:2px}
+/* dotted lead paragraph */
+.gblock p.li{padding-left:13px;position:relative}
+.gblock p.li::before{content:"·";position:absolute;left:2px;top:0;color:var(--muted-2);font-weight:800}
+
+/* buttons */
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  background:var(--green);color:#fff;font-size:15px;font-weight:800;padding:14px;border-radius:13px;
+  transition:transform .15s ease, background .15s ease;
+}
+.btn:active{transform:scale(.985);background:var(--green-deep)}
+.btn.ghost{background:#fff;color:var(--green);border:1px solid #D8E4DA}
+.btn svg{width:17px;height:17px;stroke:currentColor;stroke-width:2;fill:none}
+
+/* faq */
+.faq{margin-top:14px;border-top:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{
+  width:100%;display:flex;align-items:flex-start;gap:12px;padding:17px 2px;text-align:left;
+  font-size:15px;font-weight:700;line-height:1.45;letter-spacing:-.01em;
+}
+.faq-q .qmark{flex:0 0 20px;color:var(--green);font-weight:800;font-size:13px;margin-top:2px}
+.faq-q .plus{flex:0 0 18px;margin-left:auto;position:relative;width:16px;height:16px;margin-top:3px}
+.faq-q .plus::before,.faq-q .plus::after{
+  content:"";position:absolute;background:#9A9A9A;border-radius:2px;transition:transform .22s ease, opacity .22s ease;
+}
+.faq-q .plus::before{left:0;right:0;top:7px;height:1.6px}
+.faq-q .plus::after{top:0;bottom:0;left:7px;width:1.6px}
+.faq-item.open .faq-q .plus::after{transform:rotate(90deg);opacity:0}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .28s ease}
+.faq-a .inner{padding:0 4px 18px 26px;font-size:14px;color:#61615C;line-height:1.7}
+.faq-item.open .faq-a{max-height:320px}
+
+body.sheet-open .ctl-holder{opacity:0;pointer-events:none}
+.ctl-holder{transition:opacity .18s ease}
+
+/* ---------- sheets ---------- */
+.scrim{
+  position:fixed;inset:0;background:rgba(18,24,20,.44);z-index:100;opacity:0;pointer-events:none;
+  transition:opacity .24s ease;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);
+}
+.scrim.open{opacity:1;pointer-events:auto}
+.sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:110;max-width:var(--maxw);margin:0 auto;
+  background:#fff;border-radius:24px 24px 0 0;max-height:90vh;display:flex;flex-direction:column;
+  transform:translateY(101%);transition:transform .3s cubic-bezier(.32,.72,0,1);
+  box-shadow:0 -12px 40px rgba(0,0,0,.18);
+}
+.sheet.open{transform:none}
+.sheet-head{
+  display:flex;align-items:center;gap:12px;padding:16px 18px 12px;border-bottom:1px solid #F1EDE6;
+  position:sticky;top:0;background:#fff;border-radius:24px 24px 0 0;z-index:2;
+}
+.sheet-head .grab{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:38px;height:4px;border-radius:2px;background:#E3DED4}
+.sheet-head h2{font-size:18px;font-weight:800;margin:6px 0 0;letter-spacing:-.01em;flex:1}
+.sheet-close{
+  width:34px;height:34px;border-radius:50%;background:#F4F1EA;display:grid;place-items:center;flex:0 0 34px;margin-top:4px;
+}
+.sheet-close svg{width:16px;height:16px;stroke:#5A5A5A;stroke-width:2.2;fill:none;stroke-linecap:round}
+.sheet-body{padding:6px 18px calc(24px + env(safe-area-inset-bottom,0px));overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0;flex:1 1 auto;overscroll-behavior:contain}
+.sheet-body .gblock:first-child{margin-top:12px}
+
+/* copy rows */
+.copyrow{
+  display:flex;align-items:center;gap:12px;background:var(--cream);border-radius:13px;padding:13px 14px;margin-top:10px;
+}
+.copyrow .ct{flex:1;min-width:0}
+.copyrow .cl{font-size:11.5px;font-weight:800;color:var(--muted-2);letter-spacing:.06em}
+.copyrow .cv{font-size:13.5px;font-weight:600;color:#2B2B2B;line-height:1.45;margin-top:3px}
+.copybtn{
+  flex:0 0 auto;background:#fff;border:1px solid #E4DFD4;border-radius:10px;padding:9px 12px;
+  font-size:12.5px;font-weight:800;color:var(--green);display:inline-flex;align-items:center;gap:5px;
+}
+.copybtn svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none}
+
+/* search */
+.searchbar{display:flex;gap:10px;align-items:center;background:var(--cream);border-radius:13px;padding:12px 14px;margin:14px 0 4px}
+.searchbar svg{width:18px;height:18px;stroke:#8A8A82;stroke-width:2;fill:none;flex:0 0 18px}
+.searchbar input{border:0;background:none;outline:none;flex:1;font-size:15px;color:var(--ink);min-width:0}
+.searchbar input::placeholder{color:#A9A399}
+.sres{display:flex;flex-direction:column;margin-top:10px}
+.sres button{
+  display:flex;align-items:center;gap:12px;padding:14px 2px;border-bottom:1px solid #F4F1EA;text-align:left;
+}
+.sres button .sic{flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:var(--cream-2);display:grid;place-items:center}
+.sres button .sic svg{width:16px;height:16px;stroke:var(--green);stroke-width:1.9;fill:none}
+.sres button .st{flex:1;min-width:0}
+.sres button .sl{font-size:14.5px;font-weight:700;display:block;line-height:1.4}
+.sres button .ss{font-size:12px;color:var(--muted);margin-top:2px}
+.sres button .sgo{color:#B9B3A7;font-size:16px}
+.sempty{font-size:13.5px;color:var(--muted);padding:26px 4px;text-align:center;line-height:1.6}
+.sgroup{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--muted-2);margin:18px 2px 4px;text-transform:uppercase}
+
+/* lightbox */
+.lightbox{
+  position:fixed;inset:0;z-index:130;background:#080A08;display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .22s ease;padding:20px;
+}
+.lightbox.open{opacity:1;pointer-events:auto}
+.lightbox img{max-width:100%;max-height:78vh;border-radius:10px;object-fit:contain}
+.lightbox .lbcap{position:absolute;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom,0px));text-align:center;color:#fff;font-size:13.5px;font-weight:600;padding:0 24px}
+.lightbox .lbclose{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));right:16px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center}
+.lightbox .lbclose svg{width:18px;height:18px;stroke:#fff;stroke-width:2.2;fill:none;stroke-linecap:round}
+.lightbox .lbprev,.lightbox .lbnext{
+  position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;
+  background:rgba(255,255,255,.14);display:grid;place-items:center;
+}
+.lightbox .lbprev{left:14px}.lightbox .lbnext{right:14px}
+.lightbox .lbprev svg,.lightbox .lbnext svg{width:19px;height:19px;stroke:#fff;stroke-width:2.1;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* grid sheet */
+.phgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.phgrid figure{margin:0;position:relative;border-radius:12px;overflow:hidden;background:#EEE9DF;aspect-ratio:4/3}
+.phgrid img{width:100%;height:100%;object-fit:cover}
+.phgrid figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:16px 9px 8px;color:#fff;font-size:11.5px;font-weight:600;
+  background:linear-gradient(to top, rgba(0,0,0,.6), transparent);
+}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:calc(var(--nav-h) + 22px);transform:translate(-50%,12px);z-index:200;
+  background:rgba(22,30,25,.94);color:#fff;font-size:13.5px;font-weight:600;padding:11px 18px;border-radius:999px;
+  opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* footer */
+.foot{padding:34px 20px 26px;text-align:center}
+.foot .fname{font-size:13px;font-weight:800;letter-spacing:.22em;color:#2A2A2A}
+.foot .faddr{font-size:12px;color:var(--muted-2);margin-top:7px;line-height:1.6}
+.foot .fline{width:34px;height:1px;background:#DED8CC;margin:16px auto}
+
+@media (min-width:520px){
+  .app{border-radius:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001s !important;transition-duration:.001s !important}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- floating controls -->
+  <div class="ctl-holder">
+    <div class="topctl">
+      <button class="ctl-btn" id="btnSearch" aria-label="검색" data-i18n-aria="ui.search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.6"/><path d="M16 16l4.2 4.2"/></svg>
+      </button>
+      <button class="ctl-btn" id="btnLang" aria-label="언어" aria-expanded="false" aria-haspopup="true" data-i18n-aria="ui.lang">
+        <span class="flag" id="curFlag">🇰🇷</span>
+      </button>
+    </div>
+    <div class="lang-menu" id="langMenu" role="menu" aria-label="Language">
+      <button class="lang-opt" data-lang="ko" role="menuitem" aria-current="true" title="한국어"><span>🇰🇷</span></button>
+      <button class="lang-opt" data-lang="en" role="menuitem" aria-current="false" title="English"><span>🇺🇸</span></button>
+      <button class="lang-opt" data-lang="ja" role="menuitem" aria-current="false" title="日本語"><span>🇯🇵</span></button>
+      <button class="lang-opt" data-lang="zh" role="menuitem" aria-current="false" title="中文"><span>🇨🇳</span></button>
+    </div>
+  </div>
+
+  <!-- ================= STAY ================= -->
+  <section class="view active" id="view-stay">
+
+    <div class="hero">
+      <img class="hero-img" src="assets/hero-poster.jpg" width="1080" height="1920" alt="ELINN STAY — Quiet mornings in Euljiro / Your warm stay in Seoul. 엘린 스테이 거실 창가" fetchpriority="high">
+      <div class="sr-only">
+        <p class="hero-tag" data-i18n="hero.tag">명보사거리 · 을지로3가역 1분</p>
+        <h1 class="hero-title">ELINN <span data-i18n="hero.sub">엘린 스테이 · 명동 4F</span></h1>
+        <p class="hero-slogan" data-i18n="hero.slogan">명동과 힙지로 사이,<br>4층 프라이빗 2룸 스테이.</p>
+      </div>
+    </div>
+
+    <div class="live">
+      <div class="clock" id="clock">—</div>
+      <div class="weather" id="weather">
+        <span class="wicon" id="wIcon"></span>
+        <div class="wtext" id="wText">
+          <span class="wcond" data-i18n="weather.loading">서울 날씨 불러오는 중</span>
+        </div>
+      </div>
+    </div>
+
+    <button class="season" id="btnSeason" aria-haspopup="dialog">
+      <span class="season-badge">🎄 <span data-i18n="season.badge">2026 겨울 · 크리스마스</span></span>
+      <h3 data-i18n="season.title">서울 겨울 · 크리스마스</h3>
+      <p data-i18n="season.desc">숙소에서 걸어서 닿는 명동 신세계스퀘어 미디어부터 청계천 빛축제, 광화문광장, 롯데타운까지 — 여섯 곳.</p>
+      <span class="more"><span data-i18n="season.more">6곳 보기</span>
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </span>
+    </button>
+
+    <div class="wrap">
+      <div class="sec-head"><h2 data-i18n="sit.title">지금 어떤 상황이세요?</h2></div>
+
+      <div class="sit">
+        <button class="card" data-open="checkin">
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M7 3.5h7.5L18 7v13.5H7z"/><path d="M14 3.5V7h4"/><path d="M9.8 12.2h5.4M9.8 15.6h3.6"/></svg></span>
+          <span class="txt">
+            <span class="t" data-i18n="sit.in.t">체크인 전</span>
+            <span class="s" data-i18n="sit.in.s">찾아오는 길 · 셀프 체크인 · 짐 보관 · 주차</span>
+          </span>
+          <span class="chev"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
+        </button>
+
+        <button class="card" data-open="after">
+          <span class="ico"><svg viewBox="0 0 24 24"><circle cx="8.5" cy="8.5" r="3.6"/><path d="M11.2 11.2l7.3 7.3M15.6 15.6l2-2M17.9 18l2-2"/></svg></span>
+          <span class="txt">
+            <span class="t" data-i18n="sit.after.t">체크인 후</span>
+            <span class="s" data-i18n="sit.after.s">와이파이 · TV · 쓰레기 · 어메니티 · 220V</span>
+          </span>
+          <span class="chev"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
+        </button>
+      </div>
+
+      <div class="sit-2">
+        <button class="card mini" data-open="taxi">
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M4.5 16.5V12l2-4.5h11l2 4.5v4.5"/><path d="M3.6 16.5h16.8"/><circle cx="7.6" cy="17.6" r="1.7"/><circle cx="16.4" cy="17.6" r="1.7"/><path d="M9.4 7.5l.8-2h3.6l.8 2"/></svg></span>
+          <span class="txt">
+            <span class="t" data-i18n="sit.taxi.t">택시 · 밴 예약</span>
+            <span class="s" data-i18n="sit.taxi.s">카카오 T · Uber 호출</span>
+          </span>
+        </button>
+        <button class="card mini" data-open="delivery">
+          <span class="ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="17.4" r="2.1"/><circle cx="18" cy="17.4" r="2.1"/><path d="M8.1 17.4h7.8M3 13.6h6.4l3-5.6h4.2l1.4 4.6"/><path d="M15.6 12.6h3.9"/></svg></span>
+          <span class="txt">
+            <span class="t" data-i18n="sit.deli.t">음식 배달</span>
+            <span class="s" data-i18n="sit.deli.s">배민 · 쿠팡이츠 · 요기요</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-i18n="gal.title">숙소 둘러보기</h2>
+        <button class="link" id="btnGallery"><span data-i18n="gal.all">전체 보기</span>
+          <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="chips" id="roomChips" aria-label="room filter">
+        <button class="chip" data-room="all" aria-pressed="true" data-i18n="gal.roomAll">전체</button>
+        <button class="chip" data-room="401" aria-pressed="false" data-i18n="gal.room401">401호</button>
+        <button class="chip" data-room="402" aria-pressed="false" data-i18n="gal.room402">402호</button>
+        <button class="chip" data-room="common" aria-pressed="false" data-i18n="gal.roomCommon">4층 공용</button>
+      </div>
+    </div>
+
+    <div class="gal" id="gallery" aria-label="room photos"></div>
+
+    <div class="wrap">
+      <div class="gblock">
+        <h3><span class="num">4F</span><span data-i18n="stay.rooms">401호 명동 · 402호 힙지로</span></h3>
+        <p data-i18n="stay.roomsDesc">각 호실 모두 독립 침실 2개(퀸 침대 2대)와 거실 퀸 소파베드 — 최대 6인. 두 호실은 같은 4층에 있습니다.</p>
+        <div class="kv"><span class="k" data-i18n="stay.checkin">체크인</span><span class="v">16:00</span></div>
+        <div class="kv"><span class="k" data-i18n="stay.checkout">체크아웃</span><span class="v">11:00</span></div>
+        <div class="kv"><span class="k" data-i18n="stay.addr">주소</span><span class="v" data-i18n="addr.short">중구 마른내로2길 3, 4층</span></div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <div class="fname">ELINN STAY</div>
+      <div class="fline"></div>
+      <div class="faddr" data-i18n="foot.addr">서울 중구 마른내로2길 3, 4층 · 우편번호 04555<br>을지로3가역 9번 출구 도보 1분</div>
+    </div>
+  </section>
+
+  <!-- ================= LOCAL ================= -->
+  <section class="view" id="view-local">
+    <div class="page-head">
+      <div class="eyebrow" data-i18n="local.eyebrow">NEARBY</div>
+      <h1 data-i18n="local.title">맛집 · 체험</h1>
+      <p data-i18n="local.lead">을지로3가에서 걸어서 닿는 곳들. 지도에서 바로 길을 열 수 있어요.</p>
+    </div>
+    <div class="wrap">
+      <div class="chips" id="localChips">
+        <button class="chip" data-cat="all" aria-pressed="true" data-i18n="local.cat.all">전체</button>
+        <button class="chip" data-cat="food" aria-pressed="false" data-i18n="local.cat.food">맛집</button>
+        <button class="chip" data-cat="cafe" aria-pressed="false" data-i18n="local.cat.cafe">카페</button>
+        <button class="chip" data-cat="walk" aria-pressed="false" data-i18n="local.cat.walk">산책 · 볼거리</button>
+      </div>
+      <div class="plist" id="placeList"></div>
+      <p class="tip" data-i18n="local.tip">도보 시간은 어림값이에요. 지도 링크는 네이버 지도 · 구글 지도에서 바로 열립니다.</p>
+    </div>
+    <div class="foot">
+      <div class="fname">ELINN STAY</div>
+      <div class="fline"></div>
+      <div class="faddr" data-i18n="foot.addr2">서울 중구 마른내로2길 3, 4층<br>04555</div>
+    </div>
+  </section>
+
+  <!-- ================= GUIDE ================= -->
+  <section class="view" id="view-guide">
+    <div class="page-head">
+      <div class="eyebrow" data-i18n="guide.eyebrow">GUIDE</div>
+      <h1 data-i18n="guide.title">숙소 이용 안내</h1>
+      <p data-i18n="guide.lead">체크인부터 출입, 오시는 길, 시설까지 한 번에.</p>
+    </div>
+
+    <div class="wrap">
+
+      <div class="gblock">
+        <h3><span class="num">1</span><span data-i18n="g.time.t">체크인 · 체크아웃</span></h3>
+        <div class="kv"><span class="k" data-i18n="g.time.in">체크인</span><span class="v">16:00</span></div>
+        <div class="kv"><span class="k" data-i18n="g.time.out">체크아웃</span><span class="v">11:00</span></div>
+        <p class="tip" data-i18n="g.time.tip">얼리 체크인 · 레이트 체크아웃은 예약 상황에 따라 가능하며, 미리 호스트에게 문의해 주세요.</p>
+      </div>
+
+      <div class="gblock">
+        <h3><span class="num">2</span><span data-i18n="g.door.t">출입 비밀번호</span></h3>
+        <p data-i18n-html="g.door.p">4층 <b>현관과 객실이 같은 비밀번호</b>입니다. 비밀번호는 체크인 당일 안내 메시지로 보내드립니다. 검은 터치 패드에 불이 켜진 뒤 입력하세요.</p>
+        <div class="kv"><span class="k" data-i18n="g.door.key">비밀번호</span><span class="v"><span class="code" data-i18n="g.door.code">당일 안내</span></span></div>
+        <div class="note">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11.4 11.6h1.2v4.8"/></svg>
+          <span data-i18n="g.door.note">패드에 손을 대면 숫자가 켜집니다. 불이 켜진 뒤 천천히 입력하고 ★를 누르세요.</span>
+        </div>
+      </div>
+
+      <div class="gblock">
+        <h3><span class="num">3</span><span data-i18n="g.dir.t">오시는 길</span></h3>
+        <p data-i18n-html="g.dir.p"><b>서울 중구 마른내로2길 3, 4층</b> · 을지로3가역 9번 출구 도보 1분, 10번 출구 엘리베이터 도보 3분.</p>
+        <div class="mapimg"><img src="assets/map.jpg" alt="ELINN walking map" loading="lazy"></div>
+        <ol class="steps">
+          <li><i>1</i><span data-i18n="g.dir.s1">10번 출구 왼쪽 뒤편 엘리베이터를 타고 나옵니다.</span></li>
+          <li><i>2</i><span data-i18n="g.dir.s2">나와서 왼쪽으로 직진 — 9번 출구까지 약 3분.</span></li>
+          <li><i>3</i><span data-i18n="g.dir.s3">메가커피 골목에서 오른쪽으로 들어가면 ELINN.</span></li>
+          <li><i>4</i><span data-i18n="g.dir.s4">4층까지 계단입니다. 엘리베이터가 없는 건물이에요.</span></li>
+        </ol>
+        <div class="note">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11.4 11.6h1.2v4.8"/></svg>
+          <span data-i18n="g.dir.note">큰 캐리어는 10번 출구 엘리베이터를 이용하는 편이 편합니다. 길을 잃으면 호스트에게 메시지를 주세요.</span>
+        </div>
+        <button class="btn ghost" data-copy="addr-en" style="margin-top:14px">
+          <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4H6.5A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9"/></svg>
+          <span data-i18n="g.dir.copy">영문 주소 복사</span>
+        </button>
+      </div>
+
+      <div class="gblock">
+        <h3><span class="num">4</span><span data-i18n="g.lug.t">짐 보관</span></h3>
+        <p data-i18n-html="g.lug.p">체크인 당일과 체크아웃 당일 <b>무료</b>로 보관할 수 있습니다. 보관 위치와 이용 방법, 비밀번호는 체크인 전날 안내드려요.</p>
+        <div class="kv"><span class="k" data-i18n="g.lug.key">보관함</span><span class="v"><span class="code">당일 안내</span></span></div>
+      </div>
+
+      <div class="gblock">
+        <h3><span class="num">5</span><span data-i18n="g.park.t">주차</span></h3>
+        <p data-i18n-html="g.park.p">전용 주차장은 없습니다.</p>
+        <p data-i18n-html="g.park.p2"><b>‘모두의주차장’ 앱</b>에서 주변 주차장을 검색해 이용해 주세요.</p>
+        <p data-i18n-html="g.park.p3">인근 <b>노상 공영주차장</b>은 <b>오후 7시~오전 9시(19:00~09:00) 무료</b>이지만, <b>자리가 없을 수 있습니다</b>.</p>
+      </div>
+
+      <div class="gblock">
+        <h3><span class="num">6</span><span data-i18n="g.amen.t">어메니티</span></h3>
+        <p data-i18n-html="g.amen.p">어메니티(치약 · 핸드워시 · 수건)는 욕실에 준비되어 있고, 헤어드라이기도 비치되어 있습니다. <b>칫솔만 개인 지참</b>해 주세요.</p>
+        <p data-i18n="g.amen.p2">미용티슈는 두지 않습니다. 변기가 막히지 않도록 두루마리 화장지와 욕실 휴지통을 사용해 주세요.</p>
+        <figure class="gfig tall" data-lb-id="r401bath">
+          <img src="assets/401-bath-main.jpg" alt="401호 욕실 — 원형 거울 · 샤워부스" loading="lazy" decoding="async">
+          <figcaption>401호 욕실 — 원형 거울 · 샤워부스</figcaption>
+        </figure>
+        <div class="figrow">
+          <figure data-lb-id="bath">
+            <img src="assets/bath-shower.jpg" alt="402호 욕실 — 레인샤워 · 원형 거울" loading="lazy" decoding="async">
+            <figcaption>402호 욕실 — 레인샤워 · 원형 거울</figcaption>
+          </figure>
+          <figure data-lb-id="r401styler">
+            <img src="assets/401-09-styler.jpg" alt="401호 헤어드라이기 · 스타일러" loading="lazy" decoding="async">
+            <figcaption>401호 헤어드라이기 · 스타일러</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="gblock">
+        <h3><span class="num">7</span><span data-i18n="g.toilet.t">변기 사용 주의 · 뚫어뻥</span></h3>
+        <div class="warn">
+          <svg viewBox="0 0 24 24"><path d="M12 3.8 2.9 19.8h18.2z"/><path d="M12 9.6v4.6M12 17.2v.01"/></svg>
+          <span data-i18n-html="g.toilet.warn"><b>절대 변기에 물티슈 · 생리대 · 미용티슈 · 음식물 · 기타 이물질을 넣지 마세요.</b> 휴지통에 버려 주세요. 막힐 경우 실비용이 청구될 수 있습니다.</span>
+        </div>
+        <p data-i18n-html="g.toilet.p" style="margin-top:12px">막혔을 때는 욕실에 있는 <b>뚫어뻥(압축 공기식)</b>을 쓰세요. 펌프질을 <b>15~16회</b> 해 압력을 채운 뒤, 변기 구멍에 <b>깊숙이</b> 넣고 총 쏘 듯이 발사하면 압축된 공기가 터지면서 뚫립니다.</p>
+        <p data-i18n-html="g.toilet.p2">뚫어뻥의 압력계가 3~4 bar를 가리킬 때가 알맞습니다.</p>
+        <div class="figrow">
+          <figure>
+            <img src="assets/plunger.jpg" alt="변기 뚫어뻥 사용법" data-i18n-attr="alt|g.toilet.cap" loading="lazy" decoding="async">
+            <figcaption data-i18n="g.toilet.cap">뚫어뻥 — 펌프질 15~16회 후 구멍에 깊숙이 넣고 발사</figcaption>
+          </figure>
+          <figure data-lb-id="toilet">
+            <img src="assets/bath-toilet.jpg" alt="비데 변기" loading="lazy" decoding="async">
+            <figcaption>비데 변기</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="gblock">
+        <h3><span class="num">8</span><span data-i18n="g.power.t">전원 · 충전</span></h3>
+        <p data-i18n="g.power.p">220V / 60Hz. 해외에서 오셨다면 변환 어댑터가 필요합니다. USB-C 충전도 가능해요.</p>
+        <figure class="gfig tall" data-lb-id="charger">
+          <img src="assets/util-charger.jpg" alt="USB-C 충전기" loading="lazy" decoding="async">
+          <figcaption>USB-C 충전기</figcaption>
+        </figure>
+      </div>
+
+      <div class="gblock">
+        <h3><span class="num">9</span><span data-i18n="g.bed.t">침대 · 토퍼 · 소파베드</span></h3>
+        <p data-i18n-html="g.bed.p">401호 · 402호 모두 <b>독립 침실 2개(퀸 침대 2대)</b> 와 거실 <b>퀸 소파베드</b> — 최대 6인까지 지낼 수 있습니다. 요청하시면 퀸 사이즈 천연목화솜 토퍼와 이불 1세트를 <b>무료</b>로 준비해 드려요.</p>
+        <p data-i18n-html="g.bed.sofa" style="margin-top:10px"><b>소파베드</b>는 뒤쪽 지퍼를 열고 다리를 빼서 고정한 뒤 펼치면 침대가 됩니다. 완전히 펼친 모습은 아래 사진을 참고하세요.</p>
+        <figure class="gfig">
+          <img src="assets/sofabed.jpg" alt="소파베드 완전히 펼친 모습" data-i18n-attr="alt|g.bed.sofaCap" loading="lazy" decoding="async">
+          <figcaption data-i18n="g.bed.sofaCap">완전히 펼친 모습 — 뒤쪽 지퍼를 열고 다리를 빼서 고정</figcaption>
+        </figure>
+        <div class="figrow">
+          <figure data-lb-id="r401beds">
+            <img src="assets/401-03-beds.jpg" alt="401호 침실 2개" loading="lazy" decoding="async">
+            <figcaption>401호 침실 2개 — 퀸 침대 2대</figcaption>
+          </figure>
+          <figure data-lb-id="r402bed">
+            <img src="assets/402-03-bed.jpg" alt="402호 침실" loading="lazy" decoding="async">
+            <figcaption>402호 침실 — 퀸 침대</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="gblock">
+        <h3><span class="num">10</span><span data-i18n="g.wifi.t">와이파이 · TV</span></h3>
+        <p data-i18n="g.wifi.p">와이파이 이름과 비밀번호는 체크인 당일 객실 안내에서 확인하시거나 호스트에게 문의해 주세요.</p>
+        <p data-i18n-html="g.tv.p">TV는 넷플릭스 · 유튜브 앱이 설치된 스마트 TV입니다. 넷플릭스는 <b>ELINN 프로필</b>로 들어가면 자동 로그인되어 바로 시청할 수 있습니다.</p>
+        <p data-i18n-html="g.tv.p2">개인 계정으로 로그인해 이용하셨다면 <b>퇴실 시 반드시 로그아웃</b>해 주세요.</p>
+      </div>
+
+      <div class="gblock">
+        <h3><span class="num">11</span><span data-i18n="g.trash.t">쓰레기</span></h3>
+        <p data-i18n-html="g.trash.p">분리수거는 호스트가 진행합니다. 게스트분은 <b>쓰레기봉투만 교체</b>해 주시면 됩니다.</p>
+        <p data-i18n="g.trash.p2">음식물 쓰레기통은 검정 봉투만 교체해 주세요.</p>
+        <p data-i18n="g.trash.p3">여분 봉투는 싱크대 안에 있습니다.</p>
+        <figure class="gfig cover" data-lb-id="trash">
+          <img src="assets/entry-trash.jpg" alt="402호 입구 분리수거함" loading="lazy" decoding="async">
+          <figcaption>402호 입구 — 분리수거함</figcaption>
+        </figure>
+      </div>
+
+      <div class="gblock">
+        <h3><span class="num">12</span><span data-i18n="g.buddy.t">배달 · 컨시어지 — YourKoreaBuddy</span></h3>
+        <p data-i18n-html="g.buddy.p">한국어 앱이 어렵다면, <b>YourKoreaBuddy</b>는 내 언어로 도와주는 서울의 실제 사람입니다. 음식 배달까지 맡길 수 있어요.</p>
+        <p class="li" data-i18n-html="g.buddy.p1"><b>Ask Anything</b> — 한국에 대해 무엇이든 물어보세요. 첫 15분은 무료입니다.</p>
+        <p class="li" data-i18n-html="g.buddy.p2"><b>Pocket Concierge</b> — 음식 배달 · 메뉴 주문, 택시, 예약, 통역을 건당 $5~$10에 도와드립니다.</p>
+        <p class="li" data-i18n-html="g.buddy.p3"><b>In-Person Companion</b> — 혼자 가기 어려운 곳은 현지 버디가 동행해 드립니다.</p>
+        <p data-i18n-html="g.buddy.p4" style="margin-top:12px">객실에 YourKoreaBuddy <b>스탠드</b>가 있습니다. QR코드를 스캔하면 WhatsApp으로 바로 연결됩니다.</p>
+        <p data-i18n-html="g.buddy.p5"><b>주문 방법</b> — WhatsApp으로 메시지만 보내면 됩니다. 가입 · 앱 · 한국 전화번호가 필요 없습니다. 원하는 것을 내 언어로 말하면 봇이 아닌 실제 사람이 답합니다. 가격을 미리 알려주고, PayPal · 카드 · Alipay · WeChat Pay로 결제할 수 있습니다.</p>
+        <a class="btn ghost" href="https://yourkoreabuddy.com" target="_blank" rel="noopener" style="margin-top:14px">
+          <span data-i18n="g.buddy.link">YourKoreaBuddy.com 방문하기</span>
+          <svg viewBox="0 0 24 24"><path d="M7.5 16.5 16.5 7.5M9.5 7.5h7v7"/></svg>
+        </a>
+      </div>
+
+      <div class="gblock">
+        <h3><span class="num">13</span><span data-i18n="g.rule.t">알아두시면 좋아요</span></h3>
+        <p data-i18n="g.rule.p1">· 실내 전체 금연입니다. 실내 흡연 시 특수 청소비가 청구될 수 있어요.</p>
+        <p data-i18n="g.rule.p2">· 22시 이후에는 이웃을 위해 조용히 해 주세요.</p>
+        <p data-i18n="g.rule.p3">· 퇴실 시 별도의 청소 의무는 없습니다. 사용하신 수건과 쓰레기만 정리해 주세요.</p>
+      </div>
+
+    </div>
+    <div class="foot">
+      <div class="fname">ELINN STAY</div>
+      <div class="fline"></div>
+      <div class="faddr" data-i18n="foot.addr">서울 중구 마른내로2길 3, 4층 · 우편번호 04555<br>을지로3가역 9번 출구 도보 1분</div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="view" id="view-faq">
+    <div class="page-head">
+      <div class="eyebrow" data-i18n="faq.eyebrow">FAQ</div>
+      <h1 data-i18n="faq.title">자주 묻는 질문</h1>
+      <p data-i18n="faq.lead">궁금한 점을 눌러 확인하세요. 답이 없으면 호스트에게 메시지를 주세요.</p>
+    </div>
+    <div class="wrap">
+      <div class="faq" id="faqList"></div>
+    </div>
+    <div class="foot">
+      <div class="fname">ELINN STAY</div>
+      <div class="fline"></div>
+      <div class="faddr" data-i18n="foot.addr2">서울 중구 마른내로2길 3, 4층<br>04555</div>
+    </div>
+  </section>
+
+  <!-- ================= BOTTOM NAV ================= -->
+  <nav class="nav" id="nav">
+    <button data-view="stay" aria-current="true"><span class="dot"></span><span data-i18n="nav.stay">숙소</span></button>
+    <button data-view="local" aria-current="false"><span class="dot"></span><span data-i18n="nav.local">맛집·체험</span></button>
+    <button data-view="guide" aria-current="false"><span class="dot"></span><span data-i18n="nav.guide">가이드</span></button>
+    <button data-view="faq" aria-current="false"><span class="dot"></span><span data-i18n="nav.faq">FAQ</span></button>
+  </nav>
+</div>
+
+<!-- ================= SHEETS ================= -->
+<div class="scrim" id="scrim"></div>
+
+<div class="sheet" id="sheet-checkin" role="dialog" aria-modal="true" aria-labelledby="sheet-checkin-h">
+  <div class="sheet-head">
+    <div class="grab"></div>
+    <h2 id="sheet-checkin-h" data-i18n="sit.in.t">체크인 전</h2>
+    <button class="sheet-close" data-close aria-label="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="sheet-body">
+    <div class="gblock">
+      <h3><span class="num">1</span><span data-i18n="s.in.dir">찾아오는 길</span></h3>
+      <p data-i18n-html="s.in.dirP"><b>서울 중구 마른내로2길 3, 4층</b> · 을지로3가역 9번 출구 도보 1분.</p>
+      <div class="copyrow">
+        <div class="ct"><div class="cl" data-i18n="s.copy.ko">한국어 주소</div><div class="cv" id="addrKoText">서울 중구 마른내로2길 3, 4층</div></div>
+        <button class="copybtn" data-copy="addr-ko"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4H6.5A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9"/></svg><span data-i18n="ui.copy">복사</span></button>
+      </div>
+      <div class="copyrow">
+        <div class="ct"><div class="cl" data-i18n="s.copy.en">영문 주소</div><div class="cv">3 Mareunnae-ro 2-gil, Jung-gu, Seoul 04555, 4F</div></div>
+        <button class="copybtn" data-copy="addr-en"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4H6.5A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9"/></svg><span data-i18n="ui.copy">복사</span></button>
+      </div>
+      <div class="mapimg"><img src="assets/map.jpg" alt="ELINN walking map" loading="lazy"></div>
+      <ol class="steps">
+        <li><i>1</i><span data-i18n="g.dir.s1">10번 출구 왼쪽 뒤편 엘리베이터를 타고 나옵니다.</span></li>
+        <li><i>2</i><span data-i18n="g.dir.s2">나와서 왼쪽으로 직진 — 9번 출구까지 약 3분.</span></li>
+        <li><i>3</i><span data-i18n="g.dir.s3">메가커피 골목에서 오른쪽으로 들어가면 ELINN.</span></li>
+        <li><i>4</i><span data-i18n="g.dir.s4">4층까지 계단입니다. 엘리베이터가 없는 건물이에요.</span></li>
+      </ol>
+    </div>
+
+    <div class="gblock">
+      <h3><span class="num">2</span><span data-i18n="s.in.self">셀프 체크인</span></h3>
+      <p data-i18n-html="s.in.selfP">16시부터 입실할 수 있습니다. 4층 현관과 객실은 <b>같은 비밀번호</b> — 체크인 당일 안내 메시지로 보내드립니다.</p>
+      <div class="kv"><span class="k" data-i18n="s.in.pad">검은 터치 패드</span><span class="v" data-i18n="s.in.padV">불이 켜진 뒤 입력</span></div>
+      <div class="note">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11.4 11.6h1.2v4.8"/></svg>
+        <span data-i18n="g.door.note">패드에 손을 대면 숫자가 켜집니다. 불이 켜진 뒤 천천히 입력하고 ★를 누르세요.</span>
+      </div>
+    </div>
+
+    <div class="gblock">
+      <h3><span class="num">3</span><span data-i18n="s.in.lug">짐 보관</span></h3>
+      <p data-i18n-html="s.in.lugP">체크인 · 체크아웃 당일 <b>무료</b>. 짐 보관함은 체크인 전날 안내드려요.</p>
+    </div>
+
+    <div class="gblock">
+      <h3><span class="num">4</span><span data-i18n="s.in.park">주차</span></h3>
+      <p data-i18n-html="g.park.p">전용 주차장은 없습니다.</p>
+      <p data-i18n-html="g.park.p2"><b>‘모두의주차장’ 앱</b>에서 주변 주차장을 검색해 이용해 주세요.</p>
+      <p data-i18n-html="g.park.p3">인근 <b>노상 공영주차장</b>은 <b>오후 7시~오전 9시(19:00~09:00) 무료</b>이지만, <b>자리가 없을 수 있습니다</b>.</p>
+    </div>
+    <div class="gblock">
+      <h3><span class="num">5</span><span data-i18n="s.in.preview">객실 미리 보기</span></h3>
+      <div class="figrow">
+        <figure data-lb-id="r401tv">
+          <img src="assets/401-07-tv.jpg" alt="401호 거실" loading="lazy" decoding="async">
+          <figcaption>401호 거실 · 스탠드 TV</figcaption>
+        </figure>
+        <figure data-lb-id="r402dining">
+          <img src="assets/402-01-dining.jpg" alt="402호 거실" loading="lazy" decoding="async">
+          <figcaption>402호 거실 · 식탁</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="sheet-after" role="dialog" aria-modal="true" aria-labelledby="sheet-after-h">
+  <div class="sheet-head">
+    <div class="grab"></div>
+    <h2 id="sheet-after-h" data-i18n="sit.after.t">체크인 후</h2>
+    <button class="sheet-close" data-close aria-label="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="sheet-body">
+    <div class="gblock">
+      <h3><span class="num">1</span><span data-i18n="s.after.wifi">와이파이</span></h3>
+      <p data-i18n="g.wifi.p">와이파이 이름과 비밀번호는 체크인 당일 객실 안내에서 확인하시거나 호스트에게 문의해 주세요.</p>
+    </div>
+    <div class="gblock">
+      <h3><span class="num">2</span><span data-i18n="s.after.tv">TV · 넷플릭스</span></h3>
+      <p data-i18n-html="g.tv.p">TV는 넷플릭스 · 유튜브 앱이 설치된 스마트 TV입니다. 넷플릭스는 <b>ELINN 프로필</b>로 들어가면 자동 로그인되어 바로 시청할 수 있습니다.</p>
+      <p data-i18n-html="g.tv.p2">개인 계정으로 로그인해 이용하셨다면 <b>퇴실 시 반드시 로그아웃</b>해 주세요.</p>
+      <figure class="gfig cover" data-lb-id="r401tv">
+        <img src="assets/401-07-tv.jpg" alt="401호 거실" loading="lazy" decoding="async">
+        <figcaption>401호 거실 · 스탠드 TV</figcaption>
+      </figure>
+    </div>
+    <div class="gblock">
+      <h3><span class="num">3</span><span data-i18n="s.after.trash">쓰레기</span></h3>
+      <p data-i18n-html="g.trash.p">분리수거는 호스트가 진행합니다. 게스트분은 <b>쓰레기봉투만 교체</b>해 주시면 됩니다.</p>
+      <p data-i18n="g.trash.p2">음식물 쓰레기통은 검정 봉투만 교체해 주세요.</p>
+      <p data-i18n="g.trash.p3">여분 봉투는 싱크대 안에 있습니다.</p>
+      <figure class="gfig cover" data-lb-id="trash">
+        <img src="assets/entry-trash.jpg" alt="402호 입구 분리수거함" loading="lazy" decoding="async">
+        <figcaption>402호 입구 — 분리수거함</figcaption>
+      </figure>
+    </div>
+    <div class="gblock">
+      <h3><span class="num">4</span><span data-i18n="s.after.amen">어메니티</span></h3>
+      <p data-i18n-html="g.amen.p">어메니티(치약 · 핸드워시 · 수건)는 욕실에 준비되어 있고, 헤어드라이기도 비치되어 있습니다. <b>칫솔만 개인 지참</b>해 주세요.</p>
+      <p data-i18n="g.amen.p2">미용티슈는 두지 않습니다. 변기가 막히지 않도록 두루마리 화장지와 욕실 휴지통을 사용해 주세요.</p>
+      <figure class="gfig tall" data-lb-id="r401bath">
+        <img src="assets/401-bath-main.jpg" alt="401호 욕실 — 원형 거울 · 샤워부스" loading="lazy" decoding="async">
+        <figcaption>401호 욕실 — 원형 거울 · 샤워부스</figcaption>
+      </figure>
+      <div class="figrow">
+        <figure data-lb-id="bath">
+          <img src="assets/bath-shower.jpg" alt="402호 욕실 — 레인샤워 · 원형 거울" loading="lazy" decoding="async">
+          <figcaption>402호 욕실 — 레인샤워 · 원형 거울</figcaption>
+        </figure>
+        <figure data-lb-id="r401styler">
+          <img src="assets/401-09-styler.jpg" alt="401호 헤어드라이기 · 스타일러" loading="lazy" decoding="async">
+          <figcaption>401호 헤어드라이기 · 스타일러</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="gblock">
+      <h3><span class="num">5</span><span data-i18n="g.toilet.t">변기 사용 주의 · 뚫어뻥</span></h3>
+      <div class="warn">
+        <svg viewBox="0 0 24 24"><path d="M12 3.8 2.9 19.8h18.2z"/><path d="M12 9.6v4.6M12 17.2v.01"/></svg>
+        <span data-i18n-html="g.toilet.warn"><b>절대 변기에 물티슈 · 생리대 · 미용티슈 · 음식물 · 기타 이물질을 넣지 마세요.</b> 휴지통에 버려 주세요. 막힐 경우 실비용이 청구될 수 있습니다.</span>
+      </div>
+      <p data-i18n-html="g.toilet.p" style="margin-top:12px">막혔을 때는 욕실에 있는 <b>뚫어뻥(압축 공기식)</b>을 쓰세요. 펌프질을 <b>15~16회</b> 해 압력을 채운 뒤, 변기 구멍에 <b>깊숙이</b> 넣고 총 쏘 듯이 발사 하면 압축된 공기가 터지면서 뚫립니다.</p>
+      <p data-i18n-html="g.toilet.p2">뚫어뻥의 압력계가 3~4 bar를 가리킬 때가 알맞습니다.</p>
+      <div class="figrow">
+        <figure>
+          <img src="assets/plunger.jpg" alt="변기 뚫어뻥 사용법" data-i18n-attr="alt|g.toilet.cap" loading="lazy" decoding="async">
+          <figcaption data-i18n="g.toilet.cap">뚫어뻥 — 펌프질 15~16회 후 구멍에 깊숙이 넣고 발사</figcaption>
+        </figure>
+        <figure data-lb-id="toilet">
+          <img src="assets/bath-toilet.jpg" alt="비데 변기" loading="lazy" decoding="async">
+          <figcaption>비데 변기</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="gblock">
+      <h3><span class="num">6</span><span data-i18n="s.after.power">220V · 충전</span></h3>
+      <p data-i18n="g.power.p">220V / 60Hz. 해외에서 오셨다면 변환 어댑터가 필요합니다. USB-C 충전도 가능해요.</p>
+      <figure class="gfig tall" data-lb-id="charger">
+        <img src="assets/util-charger.jpg" alt="USB-C 충전기" loading="lazy" decoding="async">
+        <figcaption>USB-C 충전기</figcaption>
+      </figure>
+    </div>
+    <div class="gblock">
+      <h3><span class="num">7</span><span data-i18n="s.after.bed">침대 · 토퍼</span></h3>
+      <p data-i18n-html="g.bed.p">401호 · 402호 모두 <b>독립 침실 2개(퀸 침대 2대)</b> 와 거실 <b>퀸 소파베드</b> — 최대 6인까지 지낼 수 있습니다. 요청하시면 퀸 사이즈 천연목화솜 토퍼와 이불 1세트를 <b>무료</b>로 준비해 드려요.</p>
+      <p data-i18n-html="g.bed.sofa" style="margin-top:10px"><b>소파베드</b>는 뒤쪽 지퍼를 열고 다리를 빼서 고정한 뒤 펼치면 침대가 됩니다.</p>
+      <figure class="gfig">
+        <img src="assets/sofabed.jpg" alt="소파베드 완전히 펼친 모습" data-i18n-attr="alt|g.bed.sofaCap" loading="lazy" decoding="async">
+        <figcaption data-i18n="g.bed.sofaCap">완전히 펼친 모습 — 뒤쪽 지퍼를 열고 다리를 빼서 고정</figcaption>
+      </figure>
+      <div class="figrow">
+        <figure data-lb-id="r401beds">
+          <img src="assets/401-03-beds.jpg" alt="401호 침실 2개" loading="lazy" decoding="async">
+          <figcaption>401호 침실 2개 — 퀸 침대 2대</figcaption>
+        </figure>
+        <figure data-lb-id="r402bed">
+          <img src="assets/402-03-bed.jpg" alt="402호 침실" loading="lazy" decoding="async">
+          <figcaption>402호 침실 — 퀸 침대</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="gblock">
+      <h3><span class="num">8</span><span data-i18n="s.after.out">체크아웃</span></h3>
+      <p data-i18n="g.rule.p3">· 퇴실 시 별도의 청소 의무는 없습니다. 사용하신 수건과 쓰레기만 정리해 주세요.</p>
+      <p data-i18n="s.after.outP">11시까지 나가 주시면 됩니다. 짐은 당일 무료로 맡아 드려요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="sheet-taxi" role="dialog" aria-modal="true" aria-labelledby="sheet-taxi-h">
+  <div class="sheet-head">
+    <div class="grab"></div>
+    <h2 id="sheet-taxi-h" data-i18n="sit.taxi.t">택시 · 밴 예약</h2>
+    <button class="sheet-close" data-close aria-label="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="sheet-body">
+    <div class="gblock">
+      <h3><span class="num">1</span><span data-i18n="s.taxi.kakao">카카오 T</span></h3>
+      <p data-i18n="s.taxi.kakaoP">출발지 · 도착지에 주소를 넣고 호출하세요. 기사님께는 “마른내로2길 3, 메가커피 골목 안쪽”이라고 말하면 찾기 쉬워요.</p>
+    </div>
+    <div class="gblock">
+      <h3><span class="num">2</span><span data-i18n="s.taxi.uber">Uber</span></h3>
+      <p data-i18n="s.taxi.uberP">Uber 앱에서 ‘3 Mareunnae-ro 2-gil, Jung-gu’를 입력하면 택시가 호출됩니다. 카드 등록 후 이용하세요.</p>
+    </div>
+    <div class="gblock">
+      <h3><span class="num">3</span><span data-i18n="s.taxi.tip">팁</span></h3>
+      <p data-i18n="s.taxi.tipP">짐이 많거나 늦은 시간에는 을지로3가역 9번 출구 앞에서 타는 편이 수월합니다. 요금은 미터기로 결제되고 카드도 됩니다.</p>
+      <div class="copyrow">
+        <div class="ct"><div class="cl" data-i18n="s.copy.ko">한국어 주소</div><div class="cv">서울 중구 마른내로2길 3, 4층</div></div>
+        <button class="copybtn" data-copy="addr-ko"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4H6.5A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9"/></svg><span data-i18n="ui.copy">복사</span></button>
+      </div>
+      <div class="copyrow">
+        <div class="ct"><div class="cl" data-i18n="s.copy.en">영문 주소</div><div class="cv">3 Mareunnae-ro 2-gil, Jung-gu, Seoul 04555, 4F</div></div>
+        <button class="copybtn" data-copy="addr-en"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4H6.5A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9"/></svg><span data-i18n="ui.copy">복사</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="sheet-delivery" role="dialog" aria-modal="true" aria-labelledby="sheet-delivery-h">
+  <div class="sheet-head">
+    <div class="grab"></div>
+    <h2 id="sheet-delivery-h" data-i18n="sit.deli.t">음식 배달</h2>
+    <button class="sheet-close" data-close aria-label="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="sheet-body">
+    <div class="gblock">
+      <h3><span class="num">1</span><span data-i18n="s.deli.apps">배달 앱</span></h3>
+      <p data-i18n="s.deli.appsP">배달의민족 · 쿠팡이츠 · 요기요에서 주문할 수 있습니다. 앱 언어가 한국어여도 사진 메뉴로 고르면 어렵지 않아요.</p>
+    </div>
+    <div class="gblock">
+      <h3><span class="num">2</span><span data-i18n="s.deli.addr">주소 입력</span></h3>
+      <p data-i18n="s.deli.addrP">주소는 ‘서울 중구 마른내로2길 3, 4층’으로 검색하고, 상세 주소에 ‘메가커피 옆 골목 · 4층 401호(또는 402호)’를 적어 주세요. 문 앞 전달로 선택하면 편합니다.</p>
+      <div class="copyrow">
+        <div class="ct"><div class="cl" data-i18n="s.copy.ko">한국어 주소</div><div class="cv">서울 중구 마른내로2길 3, 4층</div></div>
+        <button class="copybtn" data-copy="addr-ko"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4H6.5A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9"/></svg><span data-i18n="ui.copy">복사</span></button>
+      </div>
+      <div class="note">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11.4 11.6h1.2v4.8"/></svg>
+        <span data-i18n="s.deli.note">4층까지 엘리베이터가 없어 기사님이 계단으로 올라옵니다. 음식이 식지 않게 도착 알림을 챙겨 주세요.</span>
+      </div>
+    </div>
+    <div class="gblock">
+      <h3><span class="num">3</span><span data-i18n="g.buddy.t">배달 · 컨시어지 — YourKoreaBuddy</span></h3>
+      <p data-i18n-html="g.buddy.p">한국어 앱이 어렵다면, <b>YourKoreaBuddy</b>는 내 언어로 도와주는 서울의 실제 사람입니다. 음식 배달까지 맡길 수 있어요.</p>
+      <p class="li" data-i18n-html="g.buddy.p1"><b>Ask Anything</b> — 한국에 대해 무엇이든 물어보세요. 첫 15분은 무료입니다.</p>
+      <p class="li" data-i18n-html="g.buddy.p2"><b>Pocket Concierge</b> — 음식 배달 · 메뉴 주문, 택시, 예약, 통역을 건당 $5~$10에 도와드립니다.</p>
+      <p data-i18n-html="g.buddy.p4" style="margin-top:12px">객실에 YourKoreaBuddy <b>스탠드</b>가 있습니다. QR코드를 스캔하면 WhatsApp으로 바로 연결됩니다.</p>
+      <p data-i18n-html="g.buddy.p5"><b>주문 방법</b> — WhatsApp으로 메시지만 보내면 됩니다. 가입 · 앱 · 한국 전화번호가 필요 없습니다. 원하는 것을 내 언어로 말하면 봇이 아닌 실제 사람이 답합니다. 가격을 미리 알려주고, PayPal · 카드 · Alipay · WeChat Pay로 결제할 수 있습니다.</p>
+      <a class="btn ghost" href="https://yourkoreabuddy.com" target="_blank" rel="noopener" style="margin-top:14px">
+        <span data-i18n="g.buddy.link">YourKoreaBuddy.com 방문하기</span>
+        <svg viewBox="0 0 24 24"><path d="M7.5 16.5 16.5 7.5M9.5 7.5h7v7"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="sheet-season" role="dialog" aria-modal="true" aria-labelledby="sheet-season-h">
+  <div class="sheet-head">
+    <div class="grab"></div>
+    <h2 id="sheet-season-h" data-i18n="season.title">서울 겨울 · 크리스마스</h2>
+    <button class="sheet-close" data-close aria-label="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="sheet-body">
+    <p class="sec-lead" data-i18n="season.sheetLead">을지로3가에서 걸어서 닿는 겨울 코스 여섯 곳.</p>
+    <div class="plist" id="seasonList"></div>
+    <p class="tip" data-i18n="season.tip">운영 시간과 행사 일정은 해마다 달라요. 방문 전에 지도 링크에서 확인해 주세요.</p>
+  </div>
+</div>
+
+<div class="sheet" id="sheet-gallery" role="dialog" aria-modal="true" aria-labelledby="sheet-gallery-h">
+  <div class="sheet-head">
+    <div class="grab"></div>
+    <h2 id="sheet-gallery-h" data-i18n="gal.all">전체 보기</h2>
+    <button class="sheet-close" data-close aria-label="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="sheet-body">
+    <div class="chips" id="roomChips2" aria-label="room filter" style="padding-top:6px">
+      <button class="chip" data-room="all" aria-pressed="true" data-i18n="gal.roomAll">전체</button>
+      <button class="chip" data-room="401" aria-pressed="false" data-i18n="gal.room401">401호</button>
+      <button class="chip" data-room="402" aria-pressed="false" data-i18n="gal.room402">402호</button>
+      <button class="chip" data-room="common" aria-pressed="false" data-i18n="gal.roomCommon">4층 공용</button>
+    </div>
+    <div class="phgrid" id="photoGrid"></div>
+    <p class="tip" data-i18n="gal.tip">사진을 누르면 크게 볼 수 있어요.</p>
+  </div>
+</div>
+
+<div class="sheet" id="sheet-search" role="dialog" aria-modal="true" aria-labelledby="sheet-search-h">
+  <div class="sheet-head">
+    <div class="grab"></div>
+    <h2 id="sheet-search-h" data-i18n="ui.searchTitle">검색</h2>
+    <button class="sheet-close" data-close aria-label="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="sheet-body">
+    <div class="searchbar">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.6"/><path d="M16 16l4.2 4.2"/></svg>
+      <input id="searchInput" type="search" autocomplete="off" data-i18n-attr="placeholder|ui.searchPlaceholder" placeholder="체크인, 주차, 짐 보관…">
+    </div>
+    <div class="sres" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <button class="lbclose" aria-label="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="lbprev" aria-label="previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <img id="lbImg" alt="">
+  <div class="lbcap" id="lbCap"></div>
+  <button class="lbnext" aria-label="next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+/* ============ i18n : 한국어 ============ */
+var I18N = {};
+I18N.ko = {
+  "ui.search":"검색","ui.lang":"언어","ui.searchTitle":"검색","ui.searchPlaceholder":"체크인, 주차, 짐 보관…","ui.copy":"복사",
+  "hero.tag":"명보사거리 · 을지로3가역 1분","hero.sub":"엘린 스테이 · 명동 4F",
+  "hero.slogan":"명동과 힙지로 사이,<br>4층 프라이빗 2룸 스테이.",
+  "weather.loading":"서울 날씨 불러오는 중","weather.fail":"날씨 정보를 불러오지 못했어요","weather.now":"서울",
+  "w.clear":"맑음","w.partly":"구름 조금","w.cloudy":"흐림","w.fog":"안개","w.rain":"비","w.snow":"눈","w.showers":"소나기","w.storm":"천둥번개",
+  "season.badge":"2026 겨울 · 크리스마스","season.title":"서울 겨울 · 크리스마스",
+  "season.desc":"숙소에서 걸어서 닿는 명동 신세계스퀘어 미디어부터 청계천 빛축제, 광화문광장, 롯데타운까지 — 여섯 곳.",
+  "season.more":"6곳 보기","season.sheetLead":"을지로3가에서 걸어서 닿는 겨울 코스 여섯 곳.",
+  "season.tip":"운영 시간과 행사 일정은 해마다 달라요. 방문 전에 지도 링크에서 확인해 주세요.",
+  "sit.title":"지금 어떤 상황이세요?",
+  "sit.in.t":"체크인 전","sit.in.s":"찾아오는 길 · 셀프 체크인 · 짐 보관 · 주차",
+  "sit.after.t":"체크인 후","sit.after.s":"와이파이 · TV · 쓰레기 · 어메니티 · 220V",
+  "sit.taxi.t":"택시 · 밴 예약","sit.taxi.s":"카카오 T · Uber 호출",
+  "sit.deli.t":"음식 배달","sit.deli.s":"배민 · 쿠팡이츠 · 요기요",
+  "gal.title":"숙소 둘러보기","gal.all":"전체 보기","gal.tip":"사진을 누르면 크게 볼 수 있어요.",
+  "gal.roomAll":"전체","gal.room401":"401호","gal.room402":"402호","gal.roomCommon":"4층 공용","gal.badgeCommon":"공용",
+  "s.in.preview":"객실 미리 보기",
+  "stay.rooms":"401호 명동 · 402호 힙지로",
+  "stay.roomsDesc":"각 호실 모두 독립 침실 2개(퀸 침대 2대)와 거실 퀸 소파베드 — 최대 6인. 두 호실은 같은 4층에 있습니다.",
+  "stay.checkin":"체크인","stay.checkout":"체크아웃","stay.addr":"주소","addr.short":"중구 마른내로2길 3, 4층",
+  "foot.addr":"서울 중구 마른내로2길 3, 4층 · 우편번호 04555<br>을지로3가역 9번 출구 도보 1분",
+  "foot.addr2":"서울 중구 마른내로2길 3, 4층<br>04555",
+  "local.eyebrow":"NEARBY","local.title":"맛집 · 체험",
+  "local.lead":"을지로3가에서 걸어서 닿는 곳들. 지도에서 바로 길을 열 수 있어요.",
+  "local.cat.all":"전체","local.cat.food":"맛집","local.cat.cafe":"카페","local.cat.walk":"산책 · 볼거리",
+  "local.tip":"도보 시간은 어림값이에요. 지도 링크는 네이버 지도 · 구글 지도에서 바로 열립니다.",
+  "guide.eyebrow":"GUIDE","guide.title":"숙소 이용 안내","guide.lead":"체크인부터 출입, 오시는 길, 시설까지 한 번에.",
+  "g.time.t":"체크인 · 체크아웃","g.time.in":"체크인","g.time.out":"체크아웃",
+  "g.time.tip":"얼리 체크인 · 레이트 체크아웃은 예약 상황에 따라 가능하며, 미리 호스트에게 문의해 주세요.",
+  "g.door.t":"출입 비밀번호",
+  "g.door.p":"4층 <b>현관과 객실이 같은 비밀번호</b>입니다. 비밀번호는 체크인 당일 안내 메시지로 보내드립니다. 검은 터치 패드에 불이 켜진 뒤 입력하세요.",
+  "g.door.key":"비밀번호","g.door.code":"당일 안내",
+  "g.door.note":"패드에 손을 대면 숫자가 켜집니다. 불이 켜진 뒤 천천히 입력하고 ★를 누르세요.",
+  "g.dir.t":"오시는 길",
+  "g.dir.p":"<b>서울 중구 마른내로2길 3, 4층</b> · 을지로3가역 9번 출구 도보 1분, 10번 출구 엘리베이터 도보 3분.",
+  "g.dir.s1":"10번 출구 왼쪽 뒤편 엘리베이터를 타고 나옵니다.",
+  "g.dir.s2":"나와서 왼쪽으로 직진 — 9번 출구까지 약 3분.",
+  "g.dir.s3":"메가커피 골목에서 오른쪽으로 들어가면 ELINN.",
+  "g.dir.s4":"4층까지 계단입니다. 엘리베이터가 없는 건물이에요.",
+  "g.dir.note":"큰 캐리어는 10번 출구 엘리베이터를 이용하는 편이 편합니다. 길을 잃으면 호스트에게 메시지를 주세요.",
+  "g.dir.copy":"영문 주소 복사",
+  "g.lug.t":"짐 보관",
+  "g.lug.p":"체크인 당일과 체크아웃 당일 <b>무료</b>로 보관할 수 있습니다. 보관 위치와 이용 방법, 비밀번호는 체크인 전날 안내드려요.",
+  "g.lug.key":"보관함 비밀번호",
+  "g.park.t":"주차",
+  "g.park.p":"전용 주차장은 없습니다.",
+  "g.park.p2":"<b>‘모두의주차장’ 앱</b>에서 주변 주차장을 검색해 이용해 주세요.",
+  "g.park.p3":"인근 <b>노상 공영주차장</b>은 <b>오후 7시~오전 9시(19:00~09:00) 무료</b>이지만, <b>자리가 없을 수 있습니다</b>.",
+  "g.amen.t":"어메니티",
+  "g.amen.p":"어메니티(치약 · 핸드워시 · 수건)는 욕실에 준비되어 있고, 헤어드라이기도 비치되어 있습니다. <b>칫솔만 개인 지참</b>해 주세요.",
+  "g.amen.p2":"미용티슈는 두지 않습니다. 변기가 막히지 않도록 두루마리 화장지와 욕실 휴지통을 사용해 주세요.",
+  "g.power.t":"전원 · 충전",
+  "g.power.p":"220V / 60Hz. 해외에서 오셨다면 변환 어댑터가 필요합니다. <b>침대마다 USB 단자가 2개씩(총 4개)</b> 있고, <b>C타입(USB-C) 충전기 2개</b>도 별도로 준비되어 있어요.",
+  "g.bed.t":"침대 · 토퍼 · 소파베드",
+  "g.bed.p":"401호 · 402호 모두 <b>독립 침실 2개(퀸 침대 2대)</b> 와 거실 <b>퀸 소파베드</b> — 최대 6인까지 지낼 수 있습니다. 요청하시면 퀸 사이즈 천연목화솜 토퍼와 이불 1세트를 <b>무료</b>로 준비해 드려요.",
+    "g.bed.sofa":"<b>소파베드</b>는 뒤쪽 지퍼를 열고 다리를 빼서 고정한 뒤 펼치면 침대가 됩니다. 완전히 펼친 모습은 아래 사진을 참고하세요.",
+  "g.bed.sofaCap":"완전히 펼친 모습 — 뒤쪽 지퍼를 열고 다리를 빼서 고정",
+  "g.toilet.t":"변기 사용 주의 · 뚫어뻥",
+  "g.toilet.warn":"<b>절대 변기에 물티슈 · 생리대 · 미용티슈 · 음식물 · 기타 이물질을 넣지 마세요.</b> 휴지통에 버려 주세요. 막힐 경우 실비용이 청구될 수 있습니다.",
+  "g.toilet.p":"막혔을 때는 욕실에 있는 <b>뚫어뻥(압축 공기식)</b>을 쓰세요. 펌프질을 <b>15~16회</b> 해 압력을 채운 뒤, 변기 구멍에 <b>깊숙이</b> 넣고 총 쏘 듯이 발사하면 압축된 공기가 터지면서 뚫립니다.",
+  "g.toilet.p2":"뚫어뻥의 압력계가 3~4 bar를 가리킬 때가 알맞습니다.",
+  "g.toilet.cap":"뚫어뻥 — 펌프질 15~16회 후 구멍에 깊숙이 넣고 발사",
+  "g.buddy.t":"배달 · 컨시어지 — YourKoreaBuddy",
+  "g.buddy.p":"한국어 앱이 어렵다면, <b>YourKoreaBuddy</b>는 내 언어로 도와주는 서울의 실제 사람입니다. 음식 배달까지 맡길 수 있어요.",
+  "g.buddy.p1":"<b>Ask Anything</b> — 한국에 대해 무엇이든 물어보세요. 첫 15분은 무료입니다.",
+  "g.buddy.p2":"<b>Pocket Concierge</b> — 음식 배달 · 메뉴 주문, 택시, 예약, 통역을 건당 $5~$10에 도와드립니다.",
+  "g.buddy.p3":"<b>In-Person Companion</b> — 혼자 가기 어려운 곳은 현지 버디가 동행해 드립니다.",
+  "g.buddy.p4":"객실에 YourKoreaBuddy <b>스탠드</b>가 있습니다. QR코드를 스캔하면 WhatsApp으로 바로 연결됩니다.",
+  "g.buddy.p5":"<b>주문 방법</b> — WhatsApp으로 메시지만 보내면 됩니다. 가입 · 앱 · 한국 전화번호가 필요 없습니다. 원하는 것을 내 언어로 말하면 봇이 아닌 실제 사람이 답합니다. 가격을 미리 알려주고, PayPal · 카드 · Alipay · WeChat Pay로 결제할 수 있습니다.",
+  "g.buddy.link":"YourKoreaBuddy.com 방문하기",
+"g.wifi.t":"와이파이 · TV",
+  "g.wifi.p":"와이파이 이름과 비밀번호는 체크인 당일 객실 안내에서 확인하시거나 호스트에게 문의해 주세요.",
+  "g.tv.p":"TV는 넷플릭스 · 유튜브 앱이 설치된 스마트 TV입니다. 넷플릭스는 <b>ELINN 프로필</b>로 들어가면 자동 로그인되어 바로 시청할 수 있습니다.",
+  "g.tv.p2":"개인 계정으로 로그인해 이용하셨다면 <b>퇴실 시 반드시 로그아웃</b>해 주세요.",
+  "g.trash.t":"쓰레기",
+  "g.trash.p":"분리수거는 호스트가 진행합니다. 게스트분은 <b>쓰레기봉투만 교체</b>해 주시면 됩니다.",
+  "g.trash.p2":"음식물 쓰레기통은 검정 봉투만 교체해 주세요.",
+  "g.trash.p3":"여분 봉투는 싱크대 안에 있습니다.",
+  "g.rule.t":"알아두시면 좋아요",
+  "g.rule.p1":"· 실내 전체 금연입니다. 실내 흡연 시 특수 청소비가 청구될 수 있어요.",
+  "g.rule.p2":"· 22시 이후에는 이웃을 위해 조용히 해 주세요.",
+  "g.rule.p3":"· 퇴실 시 별도의 청소 의무는 없습니다. 사용하신 수건과 쓰레기만 정리해 주세요.",
+  "faq.eyebrow":"FAQ","faq.title":"자주 묻는 질문","faq.lead":"궁금한 점을 눌러 확인하세요. 답이 없으면 호스트에게 메시지를 주세요.",
+  "nav.stay":"숙소","nav.local":"맛집·체험","nav.guide":"가이드","nav.faq":"FAQ",
+  "s.in.dir":"찾아오는 길",
+  "s.in.dirP":"<b>서울 중구 마른내로2길 3, 4층</b> · 을지로3가역 9번 출구 도보 1분.",
+  "s.copy.ko":"한국어 주소","s.copy.en":"영문 주소",
+  "s.in.self":"셀프 체크인",
+  "s.in.selfP":"16시부터 입실할 수 있습니다. 4층 현관과 객실은 <b>같은 비밀번호</b> — 체크인 당일 안내 메시지로 보내드립니다.",
+  "s.in.pad":"검은 터치 패드","s.in.padV":"불이 켜진 뒤 입력",
+  "s.in.lug":"짐 보관","s.in.lugP":"체크인 · 체크아웃 당일 <b>무료</b>. 짐 보관함은 체크인 전날 안내드려요.",
+  "s.in.park":"주차",
+  "s.after.wifi":"와이파이","s.after.tv":"TV · 넷플릭스","s.after.trash":"쓰레기","s.after.amen":"어메니티",
+  "s.after.power":"220V · 충전","s.after.bed":"침대 · 토퍼","s.after.out":"체크아웃",
+  "s.after.outP":"11시까지 나가 주시면 됩니다. 짐은 당일 무료로 맡아 드려요.",
+  "s.taxi.kakao":"카카오 T",
+  "s.taxi.kakaoP":"출발지 · 도착지에 주소를 넣고 호출하세요. 기사님께는 “마른내로2길 3, 메가커피 골목 안쪽”이라고 말하면 찾기 쉬워요.",
+  "s.taxi.uber":"Uber",
+  "s.taxi.uberP":"Uber 앱에서 ‘3 Mareunnae-ro 2-gil, Jung-gu’를 입력하면 택시가 호출됩니다. 카드 등록 후 이용하세요.",
+  "s.taxi.tip":"팁",
+  "s.taxi.tipP":"짐이 많거나 늦은 시간에는 을지로3가역 9번 출구 앞에서 타는 편이 수월합니다. 요금은 미터기로 결제되고 카드도 됩니다.",
+  "s.deli.apps":"배달 앱",
+  "s.deli.appsP":"배달의민족 · 쿠팡이츠 · 요기요에서 주문할 수 있습니다. 앱 언어가 한국어여도 사진 메뉴로 고르면 어렵지 않아요.",
+  "s.deli.addr":"주소 입력",
+  "s.deli.addrP":"주소는 ‘서울 중구 마른내로2길 3, 4층’으로 검색하고, 상세 주소에 ‘메가커피 옆 골목 · 4층 401호(또는 402호)’를 적어 주세요. 문 앞 전달로 선택하면 편합니다.",
+  "s.deli.note":"4층까지 엘리베이터가 없어 기사님이 계단으로 올라옵니다. 음식이 식지 않게 도착 알림을 챙겨 주세요."
+};
+/* ============ i18n : English ============ */
+I18N.en = {
+  "ui.search":"Search","ui.lang":"Language","ui.searchTitle":"Search","ui.searchPlaceholder":"Check-in, parking, luggage…","ui.copy":"Copy",
+  "hero.tag":"Myeongbo Junction · 1 min from Euljiro 3-ga Stn.","hero.sub":"Myeongdong, 4F",
+  "hero.slogan":"Between Myeongdong and Hipjiro,<br>a private two-room stay on the 4th floor.",
+  "weather.loading":"Loading Seoul weather","weather.fail":"Couldn't load the weather","weather.now":"Seoul",
+  "w.clear":"Clear","w.partly":"Partly cloudy","w.cloudy":"Overcast","w.fog":"Fog","w.rain":"Rain","w.snow":"Snow","w.showers":"Showers","w.storm":"Thunderstorms",
+  "season.badge":"Winter 2026 · Christmas","season.title":"Seoul Winter · Christmas",
+  "season.desc":"From the Shinsegae Square media facade in Myeongdong to the Cheonggyecheon light festival, Gwanghwamun Square and Lotte Town — six stops within reach.",
+  "season.more":"See all 6","season.sheetLead":"Six winter stops within walking distance of Euljiro 3-ga.",
+  "season.tip":"Opening hours and event schedules change every year — check the map link before you go.",
+  "sit.title":"How can we help right now?",
+  "sit.in.t":"Before check-in","sit.in.s":"Getting here · Self check-in · Luggage · Parking",
+  "sit.after.t":"After check-in","sit.after.s":"Wi-Fi · TV · Trash · Amenities · 220V",
+  "sit.taxi.t":"Taxi · Van","sit.taxi.s":"Kakao T · Uber",
+  "sit.deli.t":"Food delivery","sit.deli.s":"Baemin · Coupang Eats · Yogiyo",
+  "gal.title":"Explore the stay","gal.all":"See all","gal.tip":"Tap a photo to enlarge it.",
+  "gal.roomAll":"All","gal.room401":"Room 401","gal.room402":"Room 402","gal.roomCommon":"4F shared","gal.badgeCommon":"Shared",
+  "s.in.preview":"A look inside",
+  "stay.rooms":"401 Myeongdong · 402 Hipjiro",
+  "stay.roomsDesc":"Each unit has two separate bedrooms (two queen beds) and a queen sofa bed in the living room — up to 6 guests. Both units are on the same 4th floor.",
+  "stay.checkin":"Check-in","stay.checkout":"Check-out","stay.addr":"Address","addr.short":"3 Mareunnae-ro 2-gil, 4F",
+  "foot.addr":"3 Mareunnae-ro 2-gil, Jung-gu, Seoul 04555, 4F<br>1 min walk from Euljiro 3-ga Stn. Exit 9",
+  "foot.addr2":"3 Mareunnae-ro 2-gil, Jung-gu, Seoul<br>04555",
+  "local.eyebrow":"NEARBY","local.title":"Food & Experiences",
+  "local.lead":"Places within walking distance of Euljiro 3-ga. Open directions in one tap.",
+  "local.cat.all":"All","local.cat.food":"Food","local.cat.cafe":"Café","local.cat.walk":"Walks & sights",
+  "local.tip":"Walking times are approximate. Map links open NAVER Map or Google Maps.",
+  "guide.eyebrow":"GUIDE","guide.title":"Stay guide","guide.lead":"Check-in, entry, directions and facilities in one place.",
+  "g.time.t":"Check-in · Check-out","g.time.in":"Check-in","g.time.out":"Check-out",
+  "g.time.tip":"Early check-in and late check-out may be possible depending on bookings — please ask the host in advance.",
+  "g.door.t":"Door code",
+  "g.door.p":"The 4th-floor <b>entrance and your room share the same code</b>. <b>We send the code in your check-in day message</b>. Wait for the black keypad to light up, then enter it.",
+  "g.door.key":"Code","g.door.code":"sent on check-in day",
+  "g.door.note":"Touch the keypad to wake it. When the numbers light up, enter the code slowly and press ★.",
+  "g.dir.t":"Getting here",
+  "g.dir.p":"<b>3 Mareunnae-ro 2-gil, Jung-gu, Seoul — 4th floor.</b> 1 min walk from Euljiro 3-ga Exit 9; 3 min from the elevator at Exit 10.",
+  "g.dir.s1":"Take the elevator behind Exit 10, on the left, and step out.",
+  "g.dir.s2":"Walk straight to the left for about 3 minutes to Exit 9.",
+  "g.dir.s3":"Turn right into the alley beside Mega Coffee — that's ELINN.",
+  "g.dir.s4":"Stairs up to the 4th floor — the building has no elevator.",
+  "g.dir.note":"With big suitcases, the Exit 10 elevator is easier. If you get lost, message the host.",
+  "g.dir.copy":"Copy English address",
+  "g.lug.t":"Luggage storage",
+  "g.lug.p":"Storage is <b>free</b> on your check-in day and check-out day. We send the locker code, the exact spot and how to use it the day before you arrive.",
+  "g.lug.key":"Locker code",
+  "g.park.t":"Parking",
+  "g.park.p":"There is no dedicated parking.",
+  "g.park.p2":"Please search for and use nearby car parks in the <b>Modu Parking</b> app (‘모두의주차장’).",
+  "g.park.p3":"There is an <b>on-street public car park</b> nearby, <b>free from 7 PM to 9 AM (19:00–09:00)</b>, but <b>a space may not be available</b>.",
+  "g.amen.t":"Amenities",
+  "g.amen.p":"Amenities (toothpaste, hand wash and towels) are provided in the bathroom, and a hair dryer is also available. <b>Just bring your own toothbrush.</b>",
+  "g.amen.p2":"We do not stock facial tissue. To keep the toilet from clogging, please use the toilet paper and the bathroom bin.",
+  "g.power.t":"Power · Charging",
+  "g.power.p":"220V / 60Hz. An adapter is needed for plugs from abroad. <b>Each bed has two USB ports (four in all)</b>, and <b>two USB-C chargers</b> are provided separately.",
+  "g.bed.t":"Beds · Topper · Sofa bed",
+  "g.bed.p":"Both 401 and 402 have <b>two separate bedrooms (two queen beds)</b> and a <b>queen sofa bed</b> in the living room — up to 6 guests. On request, a queen cotton topper and duvet set are prepared <b>free of charge</b>.",
+    "g.bed.sofa":"<b>Sofa bed</b>: open the zip at the back, pull out the legs and lock them in place, then unfold it into a bed. The photo below shows it fully open.",
+  "g.bed.sofaCap":"Fully unfolded — open the back zip, pull out the legs and lock them",
+  "g.toilet.t":"Toilet care · Plunger",
+  "g.toilet.warn":"<b>Never put wet wipes, sanitary pads, facial tissue, food or any other objects into the toilet.</b> Please use the bin. A blockage may incur an actual-cost charge.",
+  "g.toilet.p":"If the toilet clogs, use the <b>air-pressure plunger</b> in the bathroom. Pump it <b>15–16 times</b> to build pressure, push it <b>deep</b> into the drain hole and fire it like a shot — the compressed air bursts out and clears the blockage.",
+  "g.toilet.p2":"The gauge should read about 3–4 bar when it is charged.",
+  "g.toilet.cap":"Air plunger — pump 15–16 times, insert deep, then fire",
+  "g.buddy.t":"Delivery · Concierge — YourKoreaBuddy",
+  "g.buddy.p":"If Korean apps are hard, <b>YourKoreaBuddy</b> is a real person in Seoul who helps you in your own language — food delivery included.",
+  "g.buddy.p1":"<b>Ask Anything</b> — ask anything about Korea. The first 15 minutes are free.",
+  "g.buddy.p2":"<b>Pocket Concierge</b> — food delivery and menu ordering, taxis, bookings and interpretation from $5–$10 per request.",
+  "g.buddy.p3":"<b>In-Person Companion</b> — a local buddy can go with you where it is hard to go alone.",
+  "g.buddy.p4":"Your room has a YourKoreaBuddy <b>stand</b> — scan the QR code to open WhatsApp and connect right away.",
+  "g.buddy.p5":"<b>How to order</b> — just message on WhatsApp. No sign-up, no app and no Korean phone number needed. Say what you need in your own language and a real person, not a bot, answers. They tell you the price first, and you can pay by PayPal, card, Alipay or WeChat Pay.",
+  "g.buddy.link":"Visit YourKoreaBuddy.com",
+"g.wifi.t":"Wi-Fi · TV",
+  "g.wifi.p":"Please check the in-room guide on your check-in day for the Wi-Fi name and password, or ask the host.",
+  "g.tv.p":"The TV is a smart TV with Netflix and YouTube. Netflix opens already signed in on the <b>ELINN profile</b> — just start watching.",
+  "g.tv.p2":"If you signed in with your own account, please <b>sign out before you check out</b>.",
+  "g.trash.t":"Trash",
+  "g.trash.p":"The host handles recycling. You only need to <b>replace the trash bag</b>.",
+  "g.trash.p2":"For the food-waste bin, please replace the black bag only.",
+  "g.trash.p3":"Spare bags are under the sink.",
+  "g.rule.t":"Good to know",
+  "g.rule.p1":"· The whole unit is non-smoking. Indoor smoking may incur a special cleaning fee.",
+  "g.rule.p2":"· Please keep quiet after 10 pm for our neighbours.",
+  "g.rule.p3":"· No cleaning duty at check-out. Just gather the towels you used and the trash.",
+  "faq.eyebrow":"FAQ","faq.title":"Frequently asked","faq.lead":"Tap a question. If you can't find an answer, message the host.",
+  "nav.stay":"Stay","nav.local":"Eat & See","nav.guide":"Guide","nav.faq":"FAQ",
+  "s.in.dir":"Getting here",
+  "s.in.dirP":"<b>3 Mareunnae-ro 2-gil, Jung-gu, Seoul — 4th floor.</b> 1 min walk from Euljiro 3-ga Exit 9.",
+  "s.copy.ko":"Korean address","s.copy.en":"English address",
+  "s.in.self":"Self check-in",
+  "s.in.selfP":"You can enter from 4 pm. The 4th-floor entrance and your room use <b>the same code</b>: <b>the code we send in your check-in day message</b>.",
+  "s.in.pad":"Black keypad","s.in.padV":"enter after it lights up",
+  "s.in.lug":"Luggage","s.in.lugP":"<b>Free</b> on check-in and check-out day. we send the locker code the day before.",
+  "s.in.park":"Parking",
+  "s.after.wifi":"Wi-Fi","s.after.tv":"TV · Netflix","s.after.trash":"Trash","s.after.amen":"Amenities",
+  "s.after.power":"220V · Charging","s.after.bed":"Beds · Topper","s.after.out":"Check-out",
+  "s.after.outP":"Please be out by 11 am. We can keep your luggage free of charge that day.",
+  "s.taxi.kakao":"Kakao T",
+  "s.taxi.kakaoP":"Enter your pickup and destination, then call. Telling the driver “3 Mareunnae-ro 2-gil, inside the Mega Coffee alley” helps them find you.",
+  "s.taxi.uber":"Uber",
+  "s.taxi.uberP":"Enter “3 Mareunnae-ro 2-gil, Jung-gu” in the Uber app to call a taxi. Add a card to pay.",
+  "s.taxi.tip":"Tips",
+  "s.taxi.tipP":"With heavy bags or late at night, catching a taxi in front of Euljiro 3-ga Exit 9 is easier. Fares run on the meter and cards are accepted.",
+  "s.deli.apps":"Delivery apps",
+  "s.deli.appsP":"Order with Baemin, Coupang Eats or Yogiyo. The apps are mostly in Korean, but photo menus make ordering easy.",
+  "s.deli.addr":"Address",
+  "s.deli.addrP":"Search “3 Mareunnae-ro 2-gil, Jung-gu, Seoul, 4F” and put “alley beside Mega Coffee · 4F, room 401 (or 402)” in the detail field. Choosing door delivery is easiest.",
+  "s.deli.note":"There is no elevator to the 4th floor, so the driver climbs the stairs. Keep an eye on the arrival notification so the food stays warm."
+};
+/* ============ i18n : 日本語 ============ */
+I18N.ja = {
+  "ui.search":"検索","ui.lang":"言語","ui.searchTitle":"検索","ui.searchPlaceholder":"チェックイン、駐車、荷物…","ui.copy":"コピー",
+  "hero.tag":"明保交差点 · 乙支路3街駅から徒歩1分","hero.sub":"明洞 4F",
+  "hero.slogan":"明洞とヒップジロのあいだ、<br>4階のプライベート2ルームステイ。",
+  "weather.loading":"ソウルの天気を読み込み中","weather.fail":"天気を取得できませんでした","weather.now":"ソウル",
+  "w.clear":"晴れ","w.partly":"晴れ時々くもり","w.cloudy":"くもり","w.fog":"霧","w.rain":"雨","w.snow":"雪","w.showers":"にわか雨","w.storm":"雷雨",
+  "season.badge":"2026 冬 · クリスマス","season.title":"ソウルの冬 · クリスマス",
+  "season.desc":"明洞・新世界スクエアのメディアファサードから、清渓川の光祭り、光化門広場、ロッテタウンまで — 歩いて行ける6か所。",
+  "season.more":"6か所を見る","season.sheetLead":"乙支路3街から歩いて行ける冬のコース6か所。",
+  "season.tip":"営業時間やイベント日程は年ごとに変わります。お出かけ前に地図リンクでご確認ください。",
+  "sit.title":"いま、どんな状況ですか？",
+  "sit.in.t":"チェックイン前","sit.in.s":"道順 · セルフチェックイン · 荷物 · 駐車",
+  "sit.after.t":"チェックイン後","sit.after.s":"Wi-Fi · TV · ゴミ · アメニティ · 220V",
+  "sit.taxi.t":"タクシー · バン","sit.taxi.s":"Kakao T · Uber",
+  "sit.deli.t":"フードデリバリー","sit.deli.s":"ペミン · Coupang Eats · ヨギヨ",
+  "gal.title":"宿を見る","gal.all":"すべて見る","gal.tip":"写真をタップすると拡大できます。",
+  "gal.roomAll":"すべて","gal.room401":"401号室","gal.room402":"402号室","gal.roomCommon":"4階共用部","gal.badgeCommon":"共用",
+  "s.in.preview":"客室の下見",
+  "stay.rooms":"401 明洞 · 402 ヒップジロ",
+  "stay.roomsDesc":"各室とも独立した寝室2つ（クイーンベッド2台）とリビングのクイーンソファベッド、最大6名。2室は同じ4階にあります。",
+  "stay.checkin":"チェックイン","stay.checkout":"チェックアウト","stay.addr":"住所","addr.short":"마른내로2길 3, 4층",
+  "foot.addr":"ソウル市中区 마른내로2길 3、4階（郵便番号 04555）<br>乙支路3街駅9番出口から徒歩1分",
+  "foot.addr2":"ソウル市中区 마른내로2길 3、4階<br>04555",
+  "local.eyebrow":"NEARBY","local.title":"グルメ · 体験",
+  "local.lead":"乙支路3街から歩いて行ける場所。地図ですぐにルートを開けます。",
+  "local.cat.all":"すべて","local.cat.food":"グルメ","local.cat.cafe":"カフェ","local.cat.walk":"散歩 · 見どころ",
+  "local.tip":"徒歩時間は目安です。地図リンクはNAVERマップ・Googleマップで開きます。",
+  "guide.eyebrow":"GUIDE","guide.title":"ご利用案内","guide.lead":"チェックイン、入室、道順、設備までまとめて。",
+  "g.time.t":"チェックイン · チェックアウト","g.time.in":"チェックイン","g.time.out":"チェックアウト",
+  "g.time.tip":"アーリーチェックイン・レイトチェックアウトは予約状況により可能です。事前にホストへご相談ください。",
+  "g.door.t":"入室パスワード",
+  "g.door.p":"4階の<b>玄関と客室は同じパスワード</b>です。ご予約者様の<b>チェックイン当日の案内メッセージでお送りする番号</b> — 黒いタッチパッドが点灯してから入力してください。",
+  "g.door.key":"パスワード","g.door.code":"当日にご案内",
+  "g.door.note":"パッドに触れると数字が点灯します。点灯後にゆっくり入力し、★を押してください。",
+  "g.dir.t":"アクセス",
+  "g.dir.p":"<b>서울 중구 마른내로2길 3, 4층</b>（ソウル市中区、4階） · 乙支路3街駅9番出口から徒歩1分、10番出口のエレベーターから徒歩3分。",
+  "g.dir.s1":"10番出口の左奥にあるエレベーターに乗って外に出ます。",
+  "g.dir.s2":"左へまっすぐ進むと約3分で9番出口。",
+  "g.dir.s3":"メガコーヒーの路地を右に入るとELINNです。",
+  "g.dir.s4":"4階までは階段です。エレベーターのない建物です。",
+  "g.dir.note":"大きなスーツケースは10番出口のエレベーターが便利です。道に迷ったらホストにメッセージをください。",
+  "g.dir.copy":"英語の住所をコピー",
+  "g.lug.t":"荷物預かり",
+  "g.lug.p":"チェックイン当日とチェックアウト当日は<b>無料</b>でお預かりします。4階ロッカーの暗証番号・場所・使い方は前日にご案内します。",
+  "g.lug.key":"ロッカー暗証番号",
+  "g.park.t":"駐車場",
+  "g.park.p":"専用駐車場はありません。",
+  "g.park.p2":"周辺の駐車場は<b>「モドゥの駐車場（Modu Parking）」アプリ</b>で検索してご利用ください。",
+  "g.park.p3":"近くに<b>路上公営駐車場</b>があり、<b>午後7時～午前9時（19:00～09:00）は無料</b>で利用できますが、<b>空きがない場合があります</b>。",
+  "g.amen.t":"アメニティ",
+  "g.amen.p":"アメニティ（歯磨き粉・ハンドソープ・タオル）はバスルームにご用意しています。ヘアドライヤーも備え付けています。<b>歯ブラシのみご持参ください。</b>",
+  "g.amen.p2":"ボックスティッシュは置いていません。トイレが詰まらないよう、トイレットペーパーとゴミ箱をご利用ください。",
+  "g.power.t":"電源 · 充電",
+  "g.power.p":"220V / 60Hz。海外からのプラグには変換アダプターが必要です。<b>ベッドにはUSBポートが2つずつ（計4つ）</b>あり、<b>USB-C充電器2台</b>も別にご用意しています。",
+  "g.bed.t":"ベッド · トッパー · ソファベッド",
+  "g.bed.p":"401・402ともに<b>独立した寝室2つ（クイーンベッド2台）</b>とリビングの<b>クイーンソファベッド</b>、最大6名。ご希望があればクイーンのコットントッパーと掛け布団1セットを<b>無料</b>でご用意します。",
+    "g.bed.sofa":"<b>ソファベッド</b>は、後ろのファスナーを開けて脚を引き出し、固定してから広げるとベッドになります。完全に広げた状態は下の写真をご覧ください。",
+  "g.bed.sofaCap":"完全に広げた状態 — 後ろのファスナーを開け、脚を出して固定",
+  "g.toilet.t":"トイレのご注意 · 圧縮空気式ポンプ",
+  "g.toilet.warn":"<b>ウェットティッシュ・生理用品・ボックスティッシュ・食べ物・その他の異物は絶対にトイレに流さないでください。</b>ゴミ箱にお捨てください。詰まった場合は実費をご請求することがあります。",
+  "g.toilet.p":"詰まったときはバスルームの<b>圧縮空気式のトイレ用ポンプ</b>をお使いください。レバーを<b>15～16回</b>ポンピングして圧をため、便器の穴に<b>深く</b>差し込み、銃を撃つように発射すると、圧縮空気でつまりが抜けます。",
+  "g.toilet.p2":"圧力計が3～4 barを示すのが適量です。",
+  "g.toilet.cap":"圧縮空気式ポンプ — 15～16回ポンピングし、深く差し込んで発射",
+  "g.buddy.t":"デリバリー · コンシェルジュ — YourKoreaBuddy",
+  "g.buddy.p":"韓国語のアプリが難しいとき、<b>YourKoreaBuddy</b>は母語で手伝ってくれるソウルの実際の人です。フードデリバリーもお願いできます。",
+  "g.buddy.p1":"<b>Ask Anything</b> — 韓国について何でも質問できます。最初の15分は無料です。",
+  "g.buddy.p2":"<b>Pocket Concierge</b> — フードデリバリー・メニュー注文、タクシー、予約、通訳を1件$5～$10でお手伝いします。",
+  "g.buddy.p3":"<b>In-Person Companion</b> — 一人で行きにくい場所には現地のバディが同行します。",
+  "g.buddy.p4":"客室にYourKoreaBuddyの<b>スタンド</b>があります。QRコードをスキャンするとWhatsAppに直接つながります。",
+  "g.buddy.p5":"<b>注文方法</b> — WhatsAppでメッセージを送るだけです。登録・アプリ・韓国の電話番号は不要です。母語で伝えれば、ボットではなく実際の人が答えます。価格を先に教えてくれ、PayPal・カード・Alipay・WeChat Payで支払えます。",
+  "g.buddy.link":"YourKoreaBuddy.com を見る",
+"g.wifi.t":"Wi-Fi · TV",
+  "g.wifi.p":"Wi-Fiの名前とパスワードは、チェックイン当日の客室内のご案内でご確認いただくか、ホストにお尋ねください。",
+  "g.tv.p":"TVはNetflix・YouTubeアプリ入りのスマートTVです。Netflixは<b>ELINNプロフィール</b>を選ぶと自動ログインされ、すぐに視聴できます。",
+  "g.tv.p2":"ご自身のアカウントでログインされた場合は、<b>チェックアウト時に必ずログアウト</b>してください。",
+  "g.trash.t":"ゴミ",
+  "g.trash.p":"分別はホストが行います。ゲストの方は<b>ゴミ袋の交換だけ</b>をお願いします。",
+  "g.trash.p2":"生ゴミ箱は黒い袋だけ交換してください。",
+  "g.trash.p3":"予備の袋はシンクの中にあります。",
+  "g.rule.t":"ご注意",
+  "g.rule.p1":"· 館内はすべて禁煙です。室内喫煙は特別清掃費を申し受ける場合があります。",
+  "g.rule.p2":"· 22時以降は近隣のため静かにお願いします。",
+  "g.rule.p3":"· チェックアウト時の清掃義務はありません。使用したタオルとゴミだけまとめてください。",
+  "faq.eyebrow":"FAQ","faq.title":"よくある質問","faq.lead":"質問をタップしてください。解決しない場合はホストにメッセージを。",
+  "nav.stay":"宿","nav.local":"グルメ·体験","nav.guide":"ガイド","nav.faq":"FAQ",
+  "s.in.dir":"アクセス",
+  "s.in.dirP":"<b>서울 중구 마른내로2길 3, 4층</b>（ソウル市中区、4階） · 乙支路3街駅9番出口から徒歩1分。",
+  "s.copy.ko":"韓国語の住所","s.copy.en":"英語の住所",
+  "s.in.self":"セルフチェックイン",
+  "s.in.selfP":"16時から入室できます。4階の玄関と客室は<b>同じパスワード</b> — 当日のご案内メッセージでお送りします。",
+  "s.in.pad":"黒いタッチパッド","s.in.padV":"点灯してから入力",
+  "s.in.lug":"荷物預かり","s.in.lugP":"チェックイン・チェックアウト当日は<b>無料</b>。暗証番号は前日にお知らせします。",
+  "s.in.park":"駐車場",
+  "s.after.wifi":"Wi-Fi","s.after.tv":"TV · Netflix","s.after.trash":"ゴミ","s.after.amen":"アメニティ",
+  "s.after.power":"220V · 充電","s.after.bed":"ベッド · トッパー","s.after.out":"チェックアウト",
+  "s.after.outP":"11時までに出てください。当日の荷物は無料でお預かりします。",
+  "s.taxi.kakao":"Kakao T",
+  "s.taxi.kakaoP":"乗車地と目的地に住所を入れて呼んでください。運転手には「マルンネロ2キル 3、メガコーヒーの路地の奥」と伝えると見つけやすいです。",
+  "s.taxi.uber":"Uber",
+  "s.taxi.uberP":"Uberアプリで「3 Mareunnae-ro 2-gil, Jung-gu」と入力するとタクシーを呼べます。カード登録のうえご利用ください。",
+  "s.taxi.tip":"ヒント",
+  "s.taxi.tipP":"荷物が多いときや夜遅いときは、乙支路3街駅9番出口前で乗ると楽です。料金はメーター制で、カードも使えます。",
+  "s.deli.apps":"デリバリーアプリ",
+  "s.deli.appsP":"ペミン・Coupang Eats・ヨギヨで注文できます。アプリが韓国語でも、写真メニューで選べば簡単です。",
+  "s.deli.addr":"住所入力",
+  "s.deli.addrP":"住所は「ソウル市中区マルンネロ2キル 3、4階」で検索し、詳細住所に「メガコーヒー横の路地 · 4階 401号（または402号）」と記入してください。ドア前配達を選ぶと便利です。",
+  "s.deli.note":"4階までエレベーターがないため、配達員は階段で上がってきます。料理が冷めないよう到着通知にご注意ください。"
+};
+/* ============ i18n : 中文 ============ */
+I18N.zh = {
+  "ui.search":"搜索","ui.lang":"语言","ui.searchTitle":"搜索","ui.searchPlaceholder":"入住、停车、行李寄存…","ui.copy":"复制",
+  "hero.tag":"明保十字路口 · 乙支路3街站步行1分钟","hero.sub":"明洞 4F",
+  "hero.slogan":"明洞与嘻皮路之间，<br>四层的私享双卧民宿。",
+  "weather.loading":"正在获取首尔天气","weather.fail":"未能获取天气信息","weather.now":"首尔",
+  "w.clear":"晴","w.partly":"少云","w.cloudy":"阴","w.fog":"雾","w.rain":"雨","w.snow":"雪","w.showers":"阵雨","w.storm":"雷阵雨",
+  "season.badge":"2026 冬季 · 圣诞","season.title":"首尔之冬 · 圣诞",
+  "season.desc":"从明洞新世界广场的外墙光影，到清溪川灯光节、光化门广场和乐天城 — 六处步行可达。",
+  "season.more":"查看6处","season.sheetLead":"从乙支路3街步行可达的六个冬日活动。",
+  "season.tip":"营业时间与活动安排每年不同，出发前请在地图链接中确认。",
+  "sit.title":"您现在需要什么？",
+  "sit.in.t":"入住前","sit.in.s":"路线 · 自助入住 · 行李 · 停车",
+  "sit.after.t":"入住后","sit.after.s":"无线网络 · 电视 · 垃圾 · 备品 · 220V",
+  "sit.taxi.t":"出租车 · 包车","sit.taxi.s":"Kakao T · Uber 叫车",
+  "sit.deli.t":"外卖","sit.deli.s":"Baemin · Coupang Eats · Yogiyo",
+  "gal.title":"看看房间","gal.all":"查看全部","gal.tip":"点击照片可放大查看。",
+  "gal.roomAll":"全部","gal.room401":"401房","gal.room402":"402房","gal.roomCommon":"4层公用","gal.badgeCommon":"公用",
+  "s.in.preview":"客房预览",
+  "stay.rooms":"401 明洞 · 402 嘻皮路",
+  "stay.roomsDesc":"两间客房各有两间独立卧室（两张双人床）和客厅双人沙发床，最多入住6人。两间客房同在四层。",
+  "stay.checkin":"入住","stay.checkout":"退房","stay.addr":"地址","addr.short":"마른내로2길 3, 4층",
+  "foot.addr":"首尔市中区 마른내로2길 3，4层（邮编 04555）<br>乙支路3街站9号出口步行1分钟",
+  "foot.addr2":"首尔市中区 마른내로2길 3，4层<br>04555",
+  "local.eyebrow":"NEARBY","local.title":"美食 · 体验",
+  "local.lead":"乙支路3街步行可达的地方。点一下就能在地图中打开路线。",
+  "local.cat.all":"全部","local.cat.food":"美食","local.cat.cafe":"咖啡","local.cat.walk":"散步 · 景点",
+  "local.tip":"步行时间为大约值。地图链接可在 NAVER 地图与 Google 地图中打开。",
+  "guide.eyebrow":"GUIDE","guide.title":"入住指南","guide.lead":"入住、门锁、路线与设施，一次看完。",
+  "g.time.t":"入住 · 退房","g.time.in":"入住","g.time.out":"退房",
+  "g.time.tip":"提前入住与延迟退房视订房情况而定，请提前联系房东。",
+  "g.door.t":"门锁密码",
+  "g.door.p":"四层<b>大门与房间密码相同</b>。<b>密码会在入住当天通过消息发送给您</b>。等黑色触控面板亮起后再输入。",
+  "g.door.key":"密码","g.door.code":"当日告知",
+  "g.door.note":"触摸面板后数字会亮起。亮起后慢慢输入，再按 ★。",
+  "g.dir.t":"如何到达",
+  "g.dir.p":"<b>서울 중구 마른내로2길 3, 4층</b>（首尔市中区，4层） · 乙支路3街站9号出口步行1分钟，10号出口电梯步行3分钟。",
+  "g.dir.s1":"乘10号出口左侧后方的电梯出站。",
+  "g.dir.s2":"出电梯后向左直走，约3分钟到9号出口。",
+  "g.dir.s3":"从 Mega Coffee 旁的小巷右转就是 ELINN。",
+  "g.dir.s4":"到四层需走楼梯，本楼没有电梯。",
+  "g.dir.note":"行李较多时建议使用10号出口的电梯。若迷路，请给房东发消息。",
+  "g.dir.copy":"复制英文地址",
+  "g.lug.t":"行李寄存",
+  "g.lug.p":"入住当天与退房当天可<b>免费</b>寄存。行李柜密码、具体位置与使用方法会在入住前一天告知。",
+  "g.lug.key":"行李柜密码",
+  "g.park.t":"停车",
+  "g.park.p":"没有专用停车场。",
+  "g.park.p2":"请使用 <b>Modu Parking（모두의주차장）</b>app 搜索并使用周边停车场。",
+  "g.park.p3":"附近有<b>路边公营停车场</b>，<b>晚上7点至早上9点（19:00–09:00）免费</b>，但<b>可能没有空位</b>。",
+  "g.amen.t":"备品",
+  "g.amen.p":"备品（牙膏、洗手液、毛巾）放在浴室里，也备有吹风机。<b>只需自备牙刷即可。</b>",
+  "g.amen.p2":"不提供盒装面巾纸。为避免马桶堵塞，请使用卷筒卫生纸和卫生间垃圾桶。",
+  "g.power.t":"电源 · 充电",
+  "g.power.p":"220V / 60Hz。海外插头需要转换插头。<b>每张床边有2个USB接口（共4个）</b>，另外还备有<b>2个USB-C充电器</b>。",
+  "g.bed.t":"床铺 · 床垫 · 沙发床",
+  "g.bed.p":"401 与 402 均有<b>两间独立卧室（两张双人床）</b>和客厅<b>双人沙发床</b>，最多6人。如需双人天然棉床垫与被子一套，可<b>免费</b>准备。",
+    "g.bed.sofa":"<b>沙发床</b>：拉开后侧拉链，抽出支脚并固定，然后展开即可当床使用。完全展开的样子请见下方照片。",
+  "g.bed.sofaCap":"完全展开 — 拉开后侧拉链，抽出支脚后固定",
+  "g.toilet.t":"马桶使用注意 · 气动疏通器",
+  "g.toilet.warn":"<b>请绝对不要将湿巾、卫生巾、面巾纸、食物及其他异物丢入马桶。</b>请丢入垃圾桶。若堵塞，可能会按实际费用收取。",
+  "g.toilet.p":"若马桶堵塞，请使用卫生间里的<b>气动式马桶疏通器</b>：先打气<b>15～16次</b>蓄压，再将管口<b>深入</b>插入排水口，像开枪一样发射，压缩空气会冲出并把堵塞冲开。",
+  "g.toilet.p2":"气压表指示在3～4 bar时最为合适。",
+  "g.toilet.cap":"气动疏通器 — 打气15～16次后深入插入并发射",
+  "g.buddy.t":"外卖 · 礼宾服务 — YourKoreaBuddy",
+  "g.buddy.p":"如果韩文app太难用，<b>YourKoreaBuddy</b>是用你的语言帮忙的、住在首尔的真人，连点外卖也可以代办。",
+  "g.buddy.p1":"<b>Ask Anything</b> — 关于韩国什么都可以问。前15分钟免费。",
+  "g.buddy.p2":"<b>Pocket Concierge</b> — 外卖与点单、出租车、预订、口译，每件$5～$10。",
+  "g.buddy.p3":"<b>In-Person Companion</b> — 不方便独自前往的地方，会有当地伙伴陪同。",
+  "g.buddy.p4":"客房内有YourKoreaBuddy的<b>立牌</b>，扫描二维码即可直接打开WhatsApp联系。",
+  "g.buddy.p5":"<b>下单方法</b> — 只要在WhatsApp发消息即可。无需注册、无需app、也无需韩国手机号。用你的语言说出需求，回复的是真人而不是机器人。价格会事先告知，可用PayPal、银行卡、Alipay、WeChat Pay付款。",
+  "g.buddy.link":"访问 YourKoreaBuddy.com",
+"g.wifi.t":"无线网络 · 电视",
+  "g.wifi.p":"无线网络名称与密码请查看入住当天房内的说明，或联系房东。",
+  "g.tv.p":"电视为安装 Netflix 与 YouTube 的智能电视。Netflix 选择 <b>ELINN 个人资料</b>即可自动登录，直接观看。",
+  "g.tv.p2":"若使用您自己的账号登录，<b>退房时请务必退出登录</b>。",
+  "g.trash.t":"垃圾",
+  "g.trash.p":"分类回收由房东处理。您只需<b>更换垃圾袋</b>。",
+  "g.trash.p2":"厨余垃圾桶请只更换黑色袋子。",
+  "g.trash.p3":"备用垃圾袋放在水槽下方。",
+  "g.rule.t":"请留意",
+  "g.rule.p1":"· 全屋禁烟。室内吸烟可能收取特殊清洁费。",
+  "g.rule.p2":"· 晚上10点后请保持安静，照顾邻居。",
+  "g.rule.p3":"· 退房时没有清洁义务。请把用过的毛巾和垃圾简单归置即可。",
+  "faq.eyebrow":"FAQ","faq.title":"常见问题","faq.lead":"点击问题查看答案。若找不到答案，请给房东发消息。",
+  "nav.stay":"住宿","nav.local":"美食·体验","nav.guide":"指南","nav.faq":"FAQ",
+  "s.in.dir":"如何到达",
+  "s.in.dirP":"<b>서울 중구 마른내로2길 3, 4층</b>（首尔市中区，4层） · 乙支路3街站9号出口步行1分钟。",
+  "s.copy.ko":"韩文地址","s.copy.en":"英文地址",
+  "s.in.self":"自助入住",
+  "s.in.selfP":"16点后可入住。四层大门与房间使用<b>同一密码</b> — 入住当天通过消息告知。",
+  "s.in.pad":"黑色触控面板","s.in.padV":"亮起后输入",
+  "s.in.lug":"行李寄存","s.in.lugP":"入住与退房当天<b>免费</b>。密码会在入住前一天告知。",
+  "s.in.park":"停车",
+  "s.after.wifi":"无线网络","s.after.tv":"电视 · Netflix","s.after.trash":"垃圾","s.after.amen":"备品",
+  "s.after.power":"220V · 充电","s.after.bed":"床铺 · 床垫","s.after.out":"退房",
+  "s.after.outP":"请在11点前离开。当天行李可免费寄存。",
+  "s.taxi.kakao":"Kakao T",
+  "s.taxi.kakaoP":"输入上车地点与目的地后叫车。对司机说“马论乃路2街3号，Mega Coffee 小巷里”会更容易找到。",
+  "s.taxi.uber":"Uber",
+  "s.taxi.uberP":"在 Uber 应用输入“3 Mareunnae-ro 2-gil, Jung-gu”即可叫车。请先绑定银行卡。",
+  "s.taxi.tip":"小提示",
+  "s.taxi.tipP":"行李多或夜归时，在乙支路3街站9号出口前上车更方便。车费按计价器结算，也可刷卡。",
+  "s.deli.apps":"外卖应用",
+  "s.deli.appsP":"可用 Baemin、Coupang Eats、Yogiyo 下单。应用多为韩文，但看图片菜单点单并不难。",
+  "s.deli.addr":"填写地址",
+  "s.deli.addrP":"地址搜索“首尔市中区马论乃路2街 3，4层”，详细地址写“Mega Coffee 旁小巷 · 4层 401号（或402号）”。选择送货到门口最方便。",
+  "s.deli.note":"四层没有电梯，骑手会走楼梯上来。请留意到达通知，别让饭菜凉了。"
+};
+/* ============ per-language content ============ */
+var TXT = {};
+/* ---- 한국어 ---- */
+TXT.ko = {
+  gal:{
+    r401window:"401호 살창문 · 화분", r401kitchen:"401호 주방", r401beds:"401호 침실 2개 — 퀸 침대 2대",
+    r401dining:"401호 거실 · 식탁", r401entry:"401호 거실 · 주방과 현관", r401bedroom:"401호 침실 — 문을 열면",
+    r401tv:"401호 거실 · 스탠드 TV", r401living:"401호 거실 · 주방 전경", r401styler:"401호 헤어드라이기 · 스타일러",
+    r401sofabed:"401호 소파베드", r401toilet:"401호 비데 변기", r401shower:"401호 레인샤워", r401bath:"401호 욕실 — 원형 거울 · 샤워부스",
+    r402dining:"402호 거실 · 식탁", r402tv:"402호 거실 · 벽걸이 TV", r402bed:"402호 침실 — 퀸 침대",
+    r402entry:"402호 거실 · 현관 복도", r402mirror:"402호 침실 · 전신거울", r402styler:"402호 헤어드라이기 · 스타일러",
+    r402sofa:"402호 거실 · 크림 소파", bath:"402호 욕실 — 레인샤워 · 원형 거울", toilet:"비데 변기",
+    charger:"USB-C 충전기", trash:"402호 입구 — 분리수거함", map:"오시는 길 약도"
+  },
+  places:{
+    nogari:{n:"을지로 노가리골목",en:"Euljiro Nogari Alley",d:"노가리와 맥주 한 잔, 을지로의 밤. 골목 전체가 포장마차 분위기예요.",dist:"도보 2분"},
+    gwangjang:{n:"광장시장",en:"Gwangjang Market",d:"빈대떡 · 육회 · 마약김밥. 서울에서 가장 오래된 시장의 야식 골목.",dist:"도보 12분"},
+    kyoja:{n:"명동교자 본점",en:"Myeongdong Kyoja",d:"칼국수와 만두로 유명한 명동 노포. 줄이 길어도 회전이 빨라요.",dist:"도보 7분"},
+    hipjiro:{n:"힙지로 카페거리",en:"Hipjiro Café Street",d:"을지로 인쇄골목 사이 작은 로스터리와 빈티지 카페들.",dist:"도보 3분"},
+    herbang:{n:"커피한약방",en:"Coffee Hanyakbang",d:"약방 간판을 단 골목 카페. 을지로에서 사진 찍기 좋은 곳.",dist:"도보 7분"},
+    cheonggye:{n:"청계천 산책로",en:"Cheonggyecheon Stream",d:"도심 속 물길을 따라 걷는 밤 산책 코스.",dist:"도보 6분"},
+    cathedral:{n:"명동성당",en:"Myeongdong Cathedral",d:"벽돌 성당과 계단, 겨울 밤 조명이 특히 예뻐요.",dist:"도보 7분"},
+    namsan:{n:"남산공원 · N서울타워",en:"Namsan Park & N Seoul Tower",d:"케이블카로 올라 서울 야경을 한눈에.",dist:"도보 20분 · 케이블카"},
+    printalley:{n:"을지로 인쇄골목",en:"Euljiro Print Alley",d:"낡은 인쇄소 사이로 이어지는 골목 산책.",dist:"도보 2분"}
+  },
+  season:{
+    shinsegae:{n:"신세계스퀘어 미디어",en:"Shinsegae Square Media",d:"명동 신세계백화점 본점 외벽을 가득 채우는 겨울 미디어 파사드.",dist:"도보 7분"},
+    cheonggye:{n:"청계천 빛축제",en:"Cheonggyecheon Light Festival",d:"청계광장에서 청계천을 따라 이어지는 겨울 빛 조형물.",dist:"도보 10분"},
+    gwanghwamun:{n:"광화문광장",en:"Gwanghwamun Square",d:"서울빛초롱과 대형 트리, 넓은 광장의 겨울 풍경.",dist:"지하철 2정거장"},
+    lotte:{n:"롯데타운 명동",en:"Lotte Town Myeongdong",d:"롯데백화점 본점과 영플라자 일대의 미디어와 광장 장식.",dist:"도보 6분"},
+    cathedral:{n:"명동성당",en:"Myeongdong Cathedral",d:"겨울 밤 조명 아래 벽돌 성당과 계단.",dist:"도보 7분"},
+    hipjiro:{n:"힙지로 야경",en:"Hipjiro by Night",d:"네온과 골목, 서울의 밤 사진을 남기기 좋은 자리.",dist:"도보 2분"}
+  },
+  faq:[
+    {q:"체크인·체크아웃 시간은?",a:"체크인 16:00, 체크아웃 11:00입니다. 얼리 체크인·레이트 체크아웃은 예약 상황에 따라 가능하니 미리 문의해 주세요."},
+    {q:"출입 비밀번호는 어떻게 되나요?",a:"4층 현관과 객실 모두 같은 번호입니다. 비밀번호는 체크인 당일 안내 메시지로 보내드립니다."},
+    {q:"짐을 맡길 수 있나요?",a:"체크인·체크아웃 당일 무료입니다. 비밀번호와 위치는 체크인 전날 안내드립니다."},
+    {q:"주차할 곳이 있나요?",a:"전용 주차장은 없습니다. ‘모두의주차장’ 앱으로 주변 주차장을 검색해 이용해 주세요. 인근 노상 공영주차장은 19:00~09:00 무료이지만 자리가 없을 수 있습니다."},
+    {q:"엘리베이터가 있나요?",a:"건물에 엘리베이터가 없어 4층까지 계단입니다. 큰 짐은 을지로3가역 10번 출구 왼쪽 뒤편 엘리베이터를 이용하면 편해요."},
+    {q:"침대는 몇 개인가요? 6명도 가능한가요?",a:"독립 침실 2개에 퀸 침대 2대, 거실 퀸 소파베드까지 최대 6인입니다. 토퍼·이불 1세트는 무료로 드려요."},
+    {q:"세면도구는 준비되나요?",a:"욕실에 치약·핸드워시·수건 등 어메니티가 준비되어 있고, 헤어드라이기도 비치되어 있습니다. 칫솔만 개인 지참해 주세요. 미용티슈 대신 두루마리 화장지를 사용해 주세요."},
+    {q:"와이파이 비밀번호는?",a:"체크인 당일 객실 안내에서 확인하거나 호스트에게 메시지를 주세요."},
+    {q:"넷플릭스는 어떻게 보나요?",a:"넷플릭스는 ELINN 프로필로 들어가면 자동 로그인되어 바로 시청할 수 있습니다. 개인 계정으로 로그인해 이용하셨다면 퇴실 시 반드시 로그아웃해 주세요."}, 
+    {q:"쓰레기는 어떻게 버리나요?",a:"분리수거는 호스트가 합니다. 봉투만 교체해 주시고, 음식물 쓰레기통은 검정 봉투만 교체해 주세요."},
+    {q:"콘센트·전압은?",a:"220V/60Hz입니다. 해외에서 오셨다면 변환 어댑터가 필요합니다. 침대마다 USB 단자가 2개씩(총 4개) 있고, C타입 충전기 2개도 준비되어 있어요."},
+    {q:"퇴실할 때 청소해야 하나요?",a:"아니요. 별도 청소 의무는 없습니다. 사용하신 수건과 쓰레기만 정리해 주세요."},
+    {q:"흡연할 수 있나요?",a:"실내 전체 금연입니다. 실내 흡연 시 특수 청소비가 청구될 수 있어요."},
+    {q:"충전기는 몇 개 있나요?",a:"침대마다 USB 단자가 2개씩(총 4개) 있고, C타입(USB-C) 충전기 2개도 별도로 준비되어 있습니다."},,
+    {q:"소파베드는 어떻게 펴나요?",a:"뒤쪽 지퍼를 열고 다리를 빼서 고정한 뒤 펼치면 침대가 됩니다. 완전히 펼친 모습은 가이드 탭의 사진을 참고해 주세요."},,
+    {q:"변기가 막혔어요. 어떻게 하나요?",a:"욕실의 뚫어뻥(압축 공기식)으로 펌프질 15~16회 해 압력을 채운 뒤 구멍에 깊숙이 넣고 총 쏘듯이 발사하세요. 물티슈·생리대·미용티슈·음식물은 절대 넣지 말고 휴지통에 버려 주세요."},,
+    {q:"한국어 앱이 어려워요. 배달을 도와줄 수 있나요?",a:"YourKoreaBuddy에서 내 언어로 도움을 받을 수 있습니다. 객실 스탠드의 QR을 스캔해 WhatsApp으로 메시지를 보내면 실제 사람이 답하고, 배달·택시·예약·통역을 건당 $5~$10에 맡길 수 있어요."}
+  ]
+};
+
+/* ---- English ---- */
+TXT.en = {
+  gal:{
+    r401window:"401 lattice window · plant", r401kitchen:"401 kitchen", r401beds:"401 two bedrooms · two queen beds",
+    r401dining:"401 living · dining table", r401entry:"401 living · kitchen and entry", r401bedroom:"401 bedroom · through the door",
+    r401tv:"401 living · stand TV", r401living:"401 living · kitchen view", r401styler:"401 hair dryer · styler",
+    r401sofabed:"401 sofa bed", r401toilet:"401 bidet toilet", r401shower:"401 rain shower", r401bath:"401 bathroom · round mirror and shower",
+    r402dining:"402 living · dining table", r402tv:"402 living · wall-mounted TV", r402bed:"402 bedroom · queen bed",
+    r402entry:"402 living · entry hallway", r402mirror:"402 bedroom · full-length mirror", r402styler:"402 hair dryer · styler",
+    r402sofa:"402 living · cream sofa", bath:"402 bathroom · rain shower and round mirror", toilet:"Bidet toilet",
+    charger:"USB-C charger", trash:"402 entrance · recycling bins", map:"Walking map"
+  },
+  places:{
+    nogari:{n:"Euljiro Nogari Alley",en:"을지로 노가리골목",d:"Dried fish and cold beer under the neon — the whole alley feels like a street party.",dist:"2 min walk"},
+    gwangjang:{n:"Gwangjang Market",en:"광장시장",d:"Mung-bean pancakes, beef tartare and mini gimbap in Seoul's oldest market.",dist:"12 min walk"},
+    kyoja:{n:"Myeongdong Kyoja",en:"명동교자 본점",d:"A Myeongdong institution for knife-cut noodles and dumplings. The queue moves fast.",dist:"7 min walk"},
+    hipjiro:{n:"Hipjiro Café Street",en:"힙지로",d:"Small roasteries and vintage cafés tucked among the print shops.",dist:"3 min walk"},
+    herbang:{n:"Coffee Hanyakbang",en:"커피한약방",d:"A café behind an old pharmacy sign — one of Euljiro's most photographed corners.",dist:"7 min walk"},
+    cheonggye:{n:"Cheonggyecheon Stream",en:"청계천",d:"An evening walk along the water in the middle of the city.",dist:"6 min walk"},
+    cathedral:{n:"Myeongdong Cathedral",en:"명동성당",d:"Brick walls and stone steps, loveliest under winter lights.",dist:"7 min walk"},
+    namsan:{n:"Namsan Park · N Seoul Tower",en:"남산공원",d:"Ride the cable car for the whole Seoul skyline at night.",dist:"20 min walk · cable car"},
+    printalley:{n:"Euljiro Print Alley",en:"을지로 인쇄골목",d:"A quiet walk between the old print shops.",dist:"2 min walk"}
+  },
+  season:{
+    shinsegae:{n:"Shinsegae Square media",en:"신세계스퀘어",d:"The winter media facade covering the Shinsegae department store in Myeongdong.",dist:"7 min walk"},
+    cheonggye:{n:"Cheonggyecheon light festival",en:"청계천 빛축제",d:"Winter light installations following the stream from Cheonggye Plaza.",dist:"10 min walk"},
+    gwanghwamun:{n:"Gwanghwamun Square",en:"광화문광장",d:"Lanterns, a giant tree and the wide square in winter.",dist:"2 subway stops"},
+    lotte:{n:"Lotte Town Myeongdong",en:"롯데타운",d:"Media screens and plaza decorations around Lotte Department Store and Young Plaza.",dist:"6 min walk"},
+    cathedral:{n:"Myeongdong Cathedral",en:"명동성당",d:"Brick and stone steps under winter night lights.",dist:"7 min walk"},
+    hipjiro:{n:"Hipjiro by night",en:"힙지로",d:"Neon, narrow alleys — a good spot for Seoul night photos.",dist:"2 min walk"}
+  },
+  faq:[
+    {q:"What are the check-in and check-out times?",a:"Check-in is 16:00 and check-out is 11:00. Early check-in or late check-out may be possible depending on bookings — please ask in advance."},
+    {q:"What is the door code?",a:"The 4th-floor entrance and your room share the same code, which we send in your check-in day message. Wait for the black keypad to light up before entering."},
+    {q:"Can I leave my luggage?",a:"Yes, free of charge on your check-in and check-out day. We send the locker code and location the day before you arrive."},
+    {q:"Is there parking?",a:"There is no dedicated parking. Please search nearby car parks in the Modu Parking app. A nearby on-street public car park is free from 19:00 to 09:00, but a space may not be available."},
+    {q:"Is there an elevator?",a:"The building has no elevator, so it is stairs up to the 4th floor. With heavy bags, use the elevator behind Euljiro 3-ga Exit 10."},
+    {q:"How many beds are there? Can 6 people stay?",a:"Two separate bedrooms with two queen beds plus a queen sofa bed in the living room — up to 6 guests. A topper and duvet set are provided free on request."},
+    {q:"Are toiletries provided?",a:"Amenities such as toothpaste, hand wash and towels are provided in the bathroom, and a hair dryer is also available. Just bring your own toothbrush. Instead of facial tissue, please use the toilet paper."},
+    {q:"What is the Wi-Fi password?",a:"Please check the in-room guide on your check-in day, or message the host."},
+    {q:"How do I watch Netflix?",a:"Open Netflix with the ELINN profile — it is already signed in, so you can watch right away. If you signed in with your own account, please sign out before you check out."}, 
+    {q:"How do I take out the trash?",a:"The host handles recycling. You only need to replace the trash bag, and for the food-waste bin, replace the black bag only."},
+    {q:"What about plugs and voltage?",a:"220V / 60Hz. An adapter is needed for plugs from abroad. Each bed has two USB ports (four in all), and two USB-C chargers are provided."},
+    {q:"Do I have to clean before check-out?",a:"No. There is no cleaning duty. Just gather the towels you used and the trash."},
+    {q:"Can I smoke?",a:"The whole unit is non-smoking. Indoor smoking may incur a special cleaning fee."},
+    {q:"How many chargers are there?",a:"Each bed has two USB ports (four in all), and two USB-C chargers are provided separately."},,
+    {q:"How do I open the sofa bed?",a:"Open the zip at the back, pull out the legs and lock them in place, then unfold it into a bed. See the photo in the Guide tab."},,
+    {q:"The toilet is clogged — what should I do?",a:"Use the air-pressure plunger in the bathroom: pump 15–16 times to charge it, push it deep into the drain hole and fire it like a shot. Never flush wet wipes, pads, facial tissue or food — use the bin."},,
+    {q:"Korean apps are hard — can you help with delivery?",a:"YourKoreaBuddy helps in your own language. Scan the stand in your room to message them on WhatsApp: a real person replies, and food delivery, taxis, bookings and interpretation run $5–$10 per request."}
+  ]
+};
+
+/* ---- 日本語 ---- */
+TXT.ja = {
+  gal:{
+    r401window:"401 韓屋窓 · 植木鉢", r401kitchen:"401 キッチン", r401beds:"401 寝室2室 · クイーンベッド2台",
+    r401dining:"401 リビング · ダイニング", r401entry:"401 リビング · キッチンと玄関", r401bedroom:"401 寝室 · ドアを開けると",
+    r401tv:"401 リビング · スタンドTV", r401living:"401 リビング · キッチン全景", r401styler:"401 ヘアドライヤー · スタイラー",
+    r401sofabed:"401 ソファベッド", r401toilet:"401 温水洗滌便座", r401shower:"401 レインシャワー", r401bath:"401 バスルーム · 丸ミラーとシャワー",
+    r402dining:"402 リビング · ダイニング", r402tv:"402 リビング · 壁掛けTV", r402bed:"402 寝室 · クイーンベッド",
+    r402entry:"402 リビング · 玄関側", r402mirror:"402 寝室 · 全身鏡", r402styler:"402 ヘアドライヤー · スタイラー",
+    r402sofa:"402 リビング · クリームソファ", bath:"402 バスルーム · レインシャワーと丸ミラー", toilet:"温水洗滌便座",
+    charger:"USB-C 充電器", trash:"402 入口 · 分別ゴミ箱", map:"徒歩ルート"
+  },
+  places:{
+    nogari:{n:"乙支路ノガリ横丁",en:"을지로 노가리골목",d:"乾物とビールで一杯、乙支路の夜。横丁全体が屋台の雰囲気です。",dist:"徒歩2分"},
+    gwangjang:{n:"広蔵市場",en:"광장시장",d:"チヂミ・ユッケ・ミニキンパ。ソウル最古の市場の夜食横丁。",dist:"徒歩12分"},
+    kyoja:{n:"明洞餃子 本店",en:"명동교자",d:"カルグクスと餃子で有名な明洞の老舗。行列でも回転は速いです。",dist:"徒歩7分"},
+    hipjiro:{n:"ヒップジロ カフェ通り",en:"힙지로",d:"印刷横丁のあいだに点在する小さなロースタリーとヴィンテージカフェ。",dist:"徒歩3分"},
+    herbang:{n:"コーヒー韓薬房",en:"커피한약방",d:"薬局の看板を残した路地カフェ。乙支路で写真を撮るならここ。",dist:"徒歩7分"},
+    cheonggye:{n:"清渓川 散歩道",en:"청계천",d:"都心の水辺を歩く夜の散歩コース。",dist:"徒歩6分"},
+    cathedral:{n:"明洞聖堂",en:"명동성당",d:"レンガの聖堂と石段、冬の夜のライトアップが特にきれいです。",dist:"徒歩7分"},
+    namsan:{n:"南山公園 · Nソウルタワー",en:"남산공원",d:"ケーブルカーで上がればソウルの夜景が一望。",dist:"徒歩20分 · ケーブルカー"},
+    printalley:{n:"乙支路 印刷横丁",en:"을지로 인쇄골목",d:"古い印刷所のあいだを歩く静かな散歩道。",dist:"徒歩2分"}
+  },
+  season:{
+    shinsegae:{n:"新世界スクエア メディア",en:"신세계스퀘어",d:"明洞・新世界百貨店本店の壁面を彩る冬のメディアファサード。",dist:"徒歩7分"},
+    cheonggye:{n:"清渓川 光祭り",en:"청계천 빛축제",d:"清渓広場から川沿いに続く冬の光のオブジェ。",dist:"徒歩10分"},
+    gwanghwamun:{n:"光化門広場",en:"광화문광장",d:"ソウル灯籠祭と大きなツリー、広場の冬景色。",dist:"地下鉄2駅"},
+    lotte:{n:"ロッテタウン 明洞",en:"롯데타운",d:"ロッテ百貨店本店とヤングプラザ一帯のメディアと広場の装飾。",dist:"徒歩6分"},
+    cathedral:{n:"明洞聖堂",en:"명동성당",d:"冬の夜の灯りに照らされたレンガの聖堂と石段。",dist:"徒歩7分"},
+    hipjiro:{n:"ヒップジロの夜景",en:"힙지로",d:"ネオンと路地、ソウルの夜の写真を残すのに良い場所。",dist:"徒歩2分"}
+  },
+  faq:[
+    {q:"チェックイン・チェックアウトの時間は？",a:"チェックイン16:00、チェックアウト11:00です。アーリー・レイトは予約状況により可能なので、事前にご相談ください。"},
+    {q:"入室パスワードは？",a:"4階の玄関も客室も同じ番号です。番号はチェックイン当日の案内メッセージでお送りします。"},
+    {q:"荷物を預けられますか？",a:"チェックイン・チェックアウト当日は無料です。暗証番号と場所は前日にお知らせします。"},
+    {q:"駐車場はありますか？",a:"専用駐車場はありません。「モドゥの駐車場（Modu Parking）」アプリで周辺の駐車場を検索してご利用ください。近くの路上公営駐車場は19:00～09:00は無料ですが、空きがない場合があります。"},
+    {q:"エレベーターはありますか？",a:"建物にエレベーターはなく、4階までは階段です。大きな荷物は乙支路3街駅10番出口の左奥のエレベーターが便利です。"},
+    {q:"ベッドはいくつ？6名でも泊まれますか？",a:"独立した寝室2つにクイーンベッド2台、リビングにクイーンソファベッドで最大6名です。トッパーと掛け布団1セットは無料でご用意します。"},
+    {q:"アメニティはありますか？",a:"アメニティ（歯磨き粉・ハンドソープ・タオル）はバスルームにご用意しています。ヘアドライヤーも備え付けています。歯ブラシのみご持参ください。ボックスティッシュの代わりにトイレットペーパーをご利用ください。"},
+    {q:"Wi-Fiのパスワードは？",a:"チェックイン当日の客室内のご案内でご確認いただくか、ホストにメッセージをください。"},
+    {q:"Netflixはどう見ますか？",a:"NetflixはELINNプロフィールを選ぶと自動ログインされ、すぐに視聴できます。ご自身のアカウントでログインされた場合は、チェックアウト時に必ずログアウトしてください。"}, 
+    {q:"ゴミはどう捨てますか？",a:"分別はホストが行います。ゴミ袋の交換だけお願いします。生ゴミ箱は黒い袋だけ交換してください。"},
+    {q:"コンセント・電圧は？",a:"220V/60Hzです。海外からのプラグには変換アダプターが必要です。ベッドにはUSBポートが2つずつ（計4つ）、USB-C充電器も2台ご用意しています。"},
+    {q:"チェックアウト時に清掃は必要ですか？",a:"いいえ、清掃義務はありません。使用したタオルとゴミだけまとめてください。"},
+    {q:"喫煙できますか？",a:"館内はすべて禁煙です。室内喫煙は特別清掃費を申し受ける場合があります。"},
+    {q:"充電器はいくつありますか？",a:"ベッドにはUSBポートが2つずつ（計4つ）あり、USB-C充電器も2台別にご用意しています。"},,
+    {q:"ソファベッドはどう広げますか？",a:"後ろのファスナーを開けて脚を引き出し、固定してから広げるとベッドになります。完全に広げた状態はガイドタブの写真をご覧ください。"},,
+    {q:"トイレが詰まりました。どうすれば？",a:"バスルームの圧縮空気式ポンプで15～16回ポンピングしてから、便器の穴に深く差し込んで銃のように発射してください。ウェットティッシュ・生理用品・ボックスティッシュ・食べ物は流さず、ゴミ箱へ。"},,
+    {q:"韓国語のアプリが難しいです。配達を手伝ってもらえますか？",a:"YourKoreaBuddyなら母語で相談できます。客室のスタンドのQRをスキャンしてWhatsAppでメッセージを送ると実際の人が対応し、デリバリー・タクシー・予約・通訳を1件$5～$10でお願いできます。"}
+  ]
+};
+
+/* ---- 中文 ---- */
+TXT.zh = {
+  gal:{
+    r401window:"401 韩屋窗 · 绿植", r401kitchen:"401 厨房", r401beds:"401 两间卧室 · 两张双人床",
+    r401dining:"401 客厅 · 餐桌", r401entry:"401 客厅 · 厨房与玄关", r401bedroom:"401 卧室 · 开门所见",
+    r401tv:"401 客厅 · 立式电视", r401living:"401 客厅 · 厨房全景", r401styler:"401 吹风机 · 造型器",
+    r401sofabed:"401 沙发床", r401toilet:"401 智能马桶", r401shower:"401 雨淋花洒", r401bath:"401 浴室 · 圆镜与淋浴",
+    r402dining:"402 客厅 · 餐桌", r402tv:"402 客厅 · 壁挂电视", r402bed:"402 卧室 · 双人床",
+    r402entry:"402 客厅 · 玄关一侧", r402mirror:"402 卧室 · 全身镜", r402styler:"402 吹风机 · 造型器",
+    r402sofa:"402 客厅 · 米色沙发", bath:"402 浴室 · 雨淋花洒与圆镜", toilet:"智能马桶",
+    charger:"USB-C 充电器", trash:"402 入口 · 分类垃圾桶", map:"步行路线图"
+  },
+  places:{
+    nogari:{n:"乙支路烤鱼干小巷",en:"을지로 노가리골목",d:"烤鱼干配啤酒，乙支路的夜晚。整条小巷都是路边摊的气氛。",dist:"步行2分钟"},
+    gwangjang:{n:"广藏市场",en:"광장시장",d:"绿豆煎饼、生牛肉、迷你紫菜包饭，首尔最老市场的深夜食堂。",dist:"步行12分钟"},
+    kyoja:{n:"明洞饺子 本店",en:"명동교자",d:"以刀削面和饺子闻名的明洞老店，排队也很快。",dist:"步行7分钟"},
+    hipjiro:{n:"嘻皮路咖啡街",en:"힙지로",d:"印刷小巷之间的小型烘焙店和复古咖啡店。",dist:"步行3分钟"},
+    herbang:{n:"咖啡韩药房",en:"커피한약방",d:"挂着药房招牌的小巷咖啡店，乙支路最上镜的角落。",dist:"步行7分钟"},
+    cheonggye:{n:"清溪川散步道",en:"청계천",d:"沿市中心的水道夜行散步。",dist:"步行6分钟"},
+    cathedral:{n:"明洞圣堂",en:"명동성당",d:"砖墙与石阶，冬夜灯光下尤其漂亮。",dist:"步行7分钟"},
+    namsan:{n:"南山公园 · N首尔塔",en:"남산공원",d:"乘缆车上去，一次看完首尔夜景。",dist:"步行20分钟 · 缆车"},
+    printalley:{n:"乙支路印刷小巷",en:"을지로 인쇄골목",d:"在旧印刷厂之间安静散步。",dist:"步行2分钟"}
+  },
+  season:{
+    shinsegae:{n:"新世界广场光影",en:"신세계스퀘어",d:"铺满明洞新世界百货本店外墙的冬季光影。",dist:"步行7分钟"},
+    cheonggye:{n:"清溪川灯光节",en:"청계천 빛축제",d:"从清溪广场沿溪流延伸的冬季灯光装置。",dist:"步行10分钟"},
+    gwanghwamun:{n:"光化门广场",en:"광화문광장",d:"首尔灯会与巨型圣诞树，宽阔广场的冬景。",dist:"地铁2站"},
+    lotte:{n:"乐天城 明洞",en:"롯데타운",d:"乐天百货本店与Young Plaza一带的光影与广场装饰。",dist:"步行6分钟"},
+    cathedral:{n:"明洞圣堂",en:"명동성당",d:"冬夜灯光下的砖砌圣堂与石阶。",dist:"步行7分钟"},
+    hipjiro:{n:"嘻皮路夜景",en:"힙지로",d:"霓虹与小巷，拍首尔夜景的好地方。",dist:"步行2分钟"}
+  },
+  faq:[
+    {q:"入住和退房时间是？",a:"入住16:00，退房11:00。提前入住与延迟退房视订房情况而定，请提前询问。"},
+    {q:"门锁密码是多少？",a:"四层大门与房间使用同一密码，我们会在入住当天通过消息发送给您。等黑色面板亮起后再输入。"},
+    {q:"可以寄存行李吗？",a:"入住与退房当天免费。密码与位置会在入住前一天告知。"},
+    {q:"有停车位吗？",a:"没有专用停车场。请使用 Modu Parking（모두의주차장）app 搜索周边停车场。附近的路边公营停车场 19:00–09:00 免费，但可能没有空位。"},
+    {q:"有电梯吗？",a:"本楼没有电梯，到四层需走楼梯。行李多时可用乙支路3街站10号出口左侧后方的电梯。"},
+    {q:"有几张床？6人可以入住吗？",a:"两间独立卧室各一张双人床，客厅双人沙发床，最多6人。可免费提供床垫与被褥一套。"},
+    {q:"提供洗漱用品吗？",a:"浴室备有牙膏、洗手液、毛巾等备品，也备有吹风机。只需自备牙刷即可。不提供盒装面巾纸，请使用卷筒卫生纸。"},
+    {q:"无线网络密码是多少？",a:"请查看入住当天房内的说明，或给房东发消息。"},
+    {q:"如何使用 Netflix？",a:"Netflix 选择 ELINN 个人资料即可自动登录，直接观看。若使用您自己的账号登录，退房时请务必退出登录。"}, 
+    {q:"垃圾怎么处理？",a:"分类回收由房东处理。您只需更换垃圾袋，厨余垃圾桶只更换黑色袋子。"},
+    {q:"插座和电压是？",a:"220V/60Hz。海外插头需要转换插头；每张床边有2个USB接口（共4个），另有2个USB-C充电器。"},
+    {q:"退房时需要打扫吗？",a:"不需要。没有清洁义务，只需把用过的毛巾和垃圾简单归置。"},
+    {q:"可以吸烟吗？",a:"全屋禁烟。室内吸烟可能收取特殊清洁费。"},
+    {q:"有几个充电器？",a:"每张床边有2个USB接口（共4个），另外备有2个USB-C充电器。"},,
+    {q:"沙发床怎么展开？",a:"拉开后侧拉链，抽出支脚并固定，然后展开即可当床使用。完全展开的样子请见指南页的照片。"},,
+    {q:"马桶堵了怎么办？",a:"用卫生间的气动疏通器打气15～16次，再深入插入排水口像开枪一样发射。湿巾、卫生巾、面巾纸、食物请勿丢入，请丢垃圾桶。"},,
+    {q:"韩文app太难，能帮忙点外卖吗？",a:"可以通过YourKoreaBuddy用你的语言求助。扫描房内立牌的二维码在WhatsApp发消息，会有真人回复；外卖、出租车、预订、口译每件$5～$10。"}
+  ]
+};
+
+/* ============ structural data ============ */
+var GALLERY = [
+  {id:"r401window", src:"assets/401-01-window.jpg", room:"401"},
+  {id:"r401kitchen", src:"assets/401-02-kitchen.jpg", room:"401"},
+  {id:"r401beds", src:"assets/401-03-beds.jpg", room:"401"},
+  {id:"r401dining", src:"assets/401-04-dining.jpg", room:"401"},
+  {id:"r401entry", src:"assets/401-05-entry.jpg", room:"401"},
+  {id:"r401bedroom", src:"assets/401-06-bedroom.jpg", room:"401"},
+  {id:"r401tv", src:"assets/401-07-tv.jpg", room:"401"},
+  {id:"r401living", src:"assets/401-08-living.jpg", room:"401"},
+  {id:"r401styler", src:"assets/401-09-styler.jpg", room:"401"},
+  {id:"r401sofabed", src:"assets/401-10-sofabed.jpg", room:"401"},
+  {id:"r401toilet", src:"assets/401-11-toilet.jpg", room:"401"},
+  {id:"r401shower", src:"assets/401-12-shower.jpg", room:"401"},
+  {id:"r401bath", src:"assets/401-bath-main.jpg", room:"401"},
+  {id:"r402dining", src:"assets/402-01-dining.jpg", room:"402"},
+  {id:"r402tv", src:"assets/402-02-tv.jpg", room:"402"},
+  {id:"r402bed", src:"assets/402-03-bed.jpg", room:"402"},
+  {id:"r402entry", src:"assets/402-04-entry.jpg", room:"402"},
+  {id:"r402mirror", src:"assets/402-05-mirror.jpg", room:"402"},
+  {id:"r402styler", src:"assets/402-06-styler.jpg", room:"402"},
+  {id:"r402sofa", src:"assets/402-07-sofa.jpg", room:"402"},
+  {id:"bath", src:"assets/bath-shower.jpg", room:"402"},
+  {id:"toilet", src:"assets/bath-toilet.jpg", room:"common"},
+  {id:"charger", src:"assets/util-charger.jpg", room:"common"},
+  {id:"trash", src:"assets/entry-trash.jpg", room:"402"},
+  {id:"map", src:"assets/map.jpg", room:"map"}
+];
+
+var PLACES = [
+  {id:"nogari", cat:"food", q:"을지로 노가리골목"},
+  {id:"kyoja", cat:"food", q:"명동교자 본점"},
+  {id:"gwangjang", cat:"food", q:"광장시장"},
+  {id:"hipjiro", cat:"cafe", q:"을지로 힙지로 카페"},
+  {id:"herbang", cat:"cafe", q:"커피한약방"},
+  {id:"cheonggye", cat:"walk", q:"청계천"},
+  {id:"cathedral", cat:"walk", q:"명동성당"},
+  {id:"printalley", cat:"walk", q:"을지로 인쇄골목"},
+  {id:"namsan", cat:"walk", q:"남산공원 N서울타워"}
+];
+
+var SEASON = [
+  {id:"shinsegae", q:"신세계스퀘어 명동"},
+  {id:"cheonggye", q:"청계천 빛축제"},
+  {id:"gwanghwamun", q:"광화문광장"},
+  {id:"lotte", q:"롯데백화점 본점"},
+  {id:"cathedral", q:"명동성당"},
+  {id:"hipjiro", q:"을지로3가 노가리골목"}
+];
+
+var ADDR_KO = "서울 중구 마른내로2길 3, 4층";
+var ADDR_EN = "3 Mareunnae-ro 2-gil, Jung-gu, Seoul 04555, 4F";
+
+var SEARCH = [
+  {k:"g.time.t", act:["view","guide"], tags:["체크인","check in","checkin","入住","チェックイン"]},
+  {k:"g.door.t", act:["sheet","checkin"], tags:["비밀번호","password","code","密码","暗証","패스워드","키패드","keypad"]},
+  {k:"g.dir.t", act:["sheet","checkin"], tags:["오시는 길","directions","map","지도","路線","路线","약도"]},
+  {k:"g.lug.t", act:["sheet","checkin"], tags:["짐","luggage","bag","수하물","行李","荷物"]},
+  {k:"g.park.t", act:["sheet","checkin"], tags:["주차","parking","car","주차장","모두의주차장","modu","공영주차장","노상","무료","free","停车","停车场","免费","駐車","駐車場","無料"]},
+  {k:"g.amen.t", act:["sheet","after"], tags:["어메니티","amenities","towel","수건","칫솔","toothbrush","헤어드라이기","헤어드라이어","드라이기","hair dryer","hairdryer","styler","ドライヤー","ヘアドライヤー","歯ブラシ","牙刷","吹风机","毛巾"]},
+  {k:"g.power.t", act:["sheet","after"], tags:["220v","콘센트","adapter","플러그","충전","충전기","usb","c타입","usb-c","typec","charger","charging","充电","充电器","插座","電圧","电压","コンセント","充電","充電器"]},
+  {k:"g.bed.t", act:["sheet","after"], tags:["침대","bed","토퍼","topper","소파베드","소파","sofa","sofabed","지퍼","zip","다리","leg","ベッド","ソファベッド","床","6명","沙发床","沙发"]},
+  {k:"g.toilet.t", act:["view","guide"], tags:["변기","toilet","막힘","clog","clogged","뚫어뻥","plunger","펌프","pump","물티슈","wipes","생리대","pad","미용티슈","tissue","トイレ","詰まり","ポンプ","马桶","堵塞","疏通","湿巾"]},
+  {k:"g.buddy.t", act:["sheet","delivery"], tags:["배달","delivery","yourkoreabuddy","buddy","컨시어지","concierge","whatsapp","통역","interpretation","도움","help","デリバリー","コンシェルジュ","通訳","外卖","礼宾","翻译"]},
+  {k:"g.wifi.t", act:["sheet","after"], tags:["와이파이","wifi","wi-fi","internet","无线网络","ネット","비밀번호","password"]},
+  {k:"s.after.tv", act:["sheet","after"], tags:["tv","넷플릭스","netflix","유튜브","youtube","프로필","elinn","profile","자동 로그인","auto login","로그아웃","logout","sign out","テレビ","ネットフリックス","ログアウト","电视","奈飞","退出登录","登录"]},
+  {k:"g.trash.t", act:["sheet","after"], tags:["쓰레기","trash","garbage","분리수거","recycling","ゴミ","垃圾","음식물"]},
+  {k:"sit.taxi.t", act:["sheet","taxi"], tags:["택시","taxi","uber","카카오","kakao","タクシー","出租车"]},
+  {k:"sit.deli.t", act:["sheet","delivery"], tags:["배달","delivery","food","美食","外卖","デリバリー","배민"]},
+  {k:"season.title", act:["sheet","season"], tags:["크리스마스","christmas","겨울","winter","クリスマス","圣诞"]},
+  {k:"gal.all", act:["sheet","gallery"], tags:["사진","photo","gallery","写真","照片","갤러리"]},
+  {k:"local.title", act:["view","local"], tags:["맛집","food","cafe","카페","グルメ","美食","관광"]},
+  {k:"guide.title", act:["view","guide"], tags:["가이드","guide","안내","指南"]},
+  {k:"faq.title", act:["view","faq"], tags:["faq","질문","question","よくある質問","常见问题"]}
+];
+/* ============ app ============ */
+(function(){
+  var $ = function(s, r){ return (r||document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+
+  var state = { lang:"ko", view:"stay", cat:"all", room:"all", w:null, lb:0, lastSheet:null };
+
+  var LANGMETA = {
+    ko:{ flag:"🇰🇷", html:"ko", locale:"ko-KR" },
+    en:{ flag:"🇺🇸", html:"en", locale:"en-US" },
+    ja:{ flag:"🇯🇵", html:"ja", locale:"ja-JP" },
+    zh:{ flag:"🇨🇳", html:"zh-CN", locale:"zh-CN" }
+  };
+
+  var COPYDONE = { ko:"복사됐어요", en:"Copied", ja:"コピーしました", zh:"已复制" };
+
+  function t(key){
+    var d = I18N[state.lang] || I18N.ko;
+    if (d[key] != null) return d[key];
+    if (I18N.ko[key] != null) return I18N.ko[key];
+    return key;
+  }
+  function tx(id){ return (TXT[state.lang]||TXT.ko); }
+
+  /* ---------- i18n apply ---------- */
+  function applyLang(){
+    var meta = LANGMETA[state.lang];
+    document.documentElement.lang = meta.html;
+    $$("[data-i18n]").forEach(function(el){ var v = t(el.getAttribute("data-i18n")); if (v.indexOf("<") >= 0) el.innerHTML = v; else el.textContent = v; });
+    $$("[data-i18n-html]").forEach(function(el){ el.innerHTML = t(el.getAttribute("data-i18n-html")); });
+    $$("[data-i18n-aria]").forEach(function(el){ el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria"))); });
+    $$("[data-i18n-attr]").forEach(function(el){
+      var parts = el.getAttribute("data-i18n-attr").split("|");
+      if (parts.length === 2) el.setAttribute(parts[0], t(parts[1]));
+    });
+    var cur = $("#curFlag"); if (cur) cur.textContent = meta.flag;
+    $$(".lang-opt").forEach(function(b){
+      b.setAttribute("aria-current", b.getAttribute("data-lang") === state.lang ? "true" : "false");
+    });
+    document.title = state.lang === "ko" ? "ELINN 엘린 스테이 · 게스트 가이드"
+      : state.lang === "ja" ? "ELINN STAY · ゲストガイド"
+      : state.lang === "zh" ? "ELINN STAY · 住客指南"
+      : "ELINN STAY · Guest Guide";
+    renderClock(); renderWeather(); renderGallery(); renderGrid(); syncFigures();
+    renderPlaces(); renderSeason(); renderFaq();
+    if ($("#sheet-search").classList.contains("open")) renderSearch($("#searchInput").value);
+    if ($("#lightbox").classList.contains("open")) renderLightbox();
+  }
+
+  /* ---------- clock ---------- */
+  function renderClock(){
+    var locale = LANGMETA[state.lang].locale;
+    var p = {};
+    new Intl.DateTimeFormat(locale, { timeZone:"Asia/Seoul", month:"long", day:"numeric", weekday:"short", hour:"2-digit", minute:"2-digit", hourCycle:"h23" })
+      .formatToParts(new Date()).forEach(function(part){ if (part.type !== "literal") p[part.type] = part.value; });
+    var wk = p.weekday || "";
+    var out;
+    if (state.lang === "ko") out = p.month + " " + p.day + " (" + wk + ") " + p.hour + ":" + p.minute;
+    else if (state.lang === "ja") out = p.month + p.day + "(" + wk + ") " + p.hour + ":" + p.minute;
+    else if (state.lang === "zh") out = p.month + p.day + " " + wk + " " + p.hour + ":" + p.minute;
+    else out = p.month + " " + p.day + ", " + wk + " " + p.hour + ":" + p.minute;
+    var el = $("#clock"); if (el) el.textContent = out;
+  }
+
+  /* ---------- weather ---------- */
+  function wcat(code){
+    if (code === 0) return "clear";
+    if (code === 1 || code === 2) return "partly";
+    if (code === 3) return "cloudy";
+    if (code === 45 || code === 48) return "fog";
+    if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return "rain";
+    if ((code >= 71 && code <= 77) || code === 85 || code === 86) return "snow";
+    if (code >= 95) return "storm";
+    return "cloudy";
+  }
+  function wxIcon(cat){
+    var s = '<svg viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round">';
+    var sun = '<circle cx="16" cy="16" r="5.4" stroke="#E0A83A" stroke-width="1.9"/>'
+      + '<path d="M16 5.6v2.6M16 23.8v2.6M5.6 16h2.6M23.8 16h2.6M8.7 8.7l1.8 1.8M21.5 21.5l1.8 1.8M23.3 8.7l-1.8 1.8M10.5 21.5l-1.8 1.8" stroke="#E0A83A" stroke-width="1.9"/>';
+    var cloud = '<path d="M9.4 22h13.2a4 4 0 0 0 .5-8 6 6 0 0 0-11.4-1.2A3.8 3.8 0 0 0 9.4 22Z" stroke="#5C7A6B" stroke-width="1.9"/>';
+    if (cat === "clear") s += sun;
+    else if (cat === "partly") s += '<circle cx="12.2" cy="12.4" r="4" stroke="#E0A83A" stroke-width="1.9"/>'
+      + '<path d="M12.2 5.4v2M5.4 12.4h2M7.4 7.6l1.5 1.5M17 7.6l-1.5 1.5" stroke="#E0A83A" stroke-width="1.9"/>'
+      + '<path d="M13.6 24.4h10.2a3.4 3.4 0 0 0 .4-6.8 5.2 5.2 0 0 0-9.9-1A3.2 3.2 0 0 0 13.6 24.4Z" stroke="#5C7A6B" stroke-width="1.9"/>';
+    else if (cat === "cloudy") s += cloud;
+    else if (cat === "fog") s += cloud + '<path d="M9 25.4h13M11.4 28h9" stroke="#8FA79A" stroke-width="1.8"/>';
+    else if (cat === "rain") s += '<path d="M9.4 19.6h13.2a4 4 0 0 0 .5-8 6 6 0 0 0-11.4-1.2A3.8 3.8 0 0 0 9.4 19.6Z" stroke="#5C7A6B" stroke-width="1.9"/>'
+      + '<path d="M11.8 23.2l-1.2 3.4M16.4 23.2l-1.2 3.4M21 23.2l-1.2 3.4" stroke="#3F86B5" stroke-width="1.9"/>';
+    else if (cat === "snow") s += '<path d="M9.4 19.6h13.2a4 4 0 0 0 .5-8 6 6 0 0 0-11.4-1.2A3.8 3.8 0 0 0 9.4 19.6Z" stroke="#5C7A6B" stroke-width="1.9"/>'
+      + '<path d="M11.6 23.4v3.4M10 25.1h3.2M20.4 23.4v3.4M18.8 25.1H22" stroke="#7FAFCB" stroke-width="1.7"/>';
+    else s += '<path d="M9.4 19.2h13.2a4 4 0 0 0 .5-8 6 6 0 0 0-11.4-1.2A3.8 3.8 0 0 0 9.4 19.2Z" stroke="#5C7A6B" stroke-width="1.9"/>'
+      + '<path d="M16.8 21.6l-2.6 4.2h3l-1.4 3.6 4-4.8h-3l1.4-3" stroke="#E0A83A" stroke-width="1.7"/>';
+    return s + "</svg>";
+  }
+  function renderWeather(){
+    var box = $("#weather"), ic = $("#wIcon"), txt = $("#wText");
+    if (!box) return;
+    if (state.w && state.w.ok){
+      ic.innerHTML = wxIcon(state.w.cat);
+      txt.innerHTML = '<span class="wcond">' + t("w." + state.w.cat) + '</span>'
+        + '<span class="wdeg">' + state.w.temp + '°</span>'
+        + '<span class="wrange">' + (state.lang === "ko" ? "최고 " : state.lang === "zh" ? "最高 " : state.lang === "ja" ? "最高 " : "High ")
+        + '<b>' + state.w.max + '°</b> · ' + (state.lang === "ko" ? "최저 " : state.lang === "zh" ? "最低 " : state.lang === "ja" ? "最低 " : "Low ")
+        + state.w.min + '°</span>';
+      box.setAttribute("role", "group");
+      box.setAttribute("aria-label", t("weather.now") + " " + t("w." + state.w.cat) + " " + state.w.temp + "°");
+    } else {
+      ic.innerHTML = wxIcon("partly");
+      txt.innerHTML = '<span class="wfail">' + t("weather.fail") + '</span>';
+    }
+  }
+  function loadWeather(){
+    var url = "https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.9780"
+      + "&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min"
+      + "&timezone=Asia%2FSeoul&forecast_days=1";
+    fetch(url, { cache:"no-store" }).then(function(r){
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.json();
+    }).then(function(d){
+      if (!d || !d.current || d.current.temperature_2m == null) throw new Error("no data");
+      state.w = {
+        ok:true,
+        temp: Math.round(d.current.temperature_2m),
+        cat: wcat(d.current.weather_code),
+        max: d.daily ? Math.round(d.daily.temperature_2m_max[0]) : "–",
+        min: d.daily ? Math.round(d.daily.temperature_2m_min[0]) : "–"
+      };
+      renderWeather();
+    }).catch(function(){
+      state.w = { ok:false };
+      renderWeather();
+    });
+  }
+
+  /* ---------- captions of photos placed inside guide blocks / sheets ---------- */
+  function syncFigures(){
+    var tr = tx();
+    $$("[data-lb-id]").forEach(function(fig){
+      var id = fig.getAttribute("data-lb-id");
+      var cap = tr.gal && tr.gal[id];
+      if (!cap) return;
+      var img = fig.querySelector("img"); if (img) img.alt = cap;
+      var fc = fig.querySelector("figcaption"); if (fc) fc.textContent = cap;
+    });
+  }
+
+  /* ---------- gallery ---------- */
+  function roomItems(){
+    return GALLERY.map(function(item, i){ return { item:item, i:i }; })
+      .filter(function(r){ return state.room === "all" || r.item.room === state.room; });
+  }
+  function badgeOf(item){
+    if (item.room === "map") return state.lang === "ko" ? "약도" : state.lang === "zh" ? "路线" : state.lang === "ja" ? "地図" : "MAP";
+    if (item.room === "common") return t("gal.badgeCommon");
+    return item.room;
+  }
+  function renderGallery(){
+    var g = $("#gallery"); if (!g) return;
+    var tr = tx();
+    g.innerHTML = roomItems().map(function(r){
+      var item = r.item, i = r.i;
+      var cap = tr.gal[item.id] || "";
+      return '<button class="gitem" data-lb="' + i + '" aria-label="' + cap + '">'
+        + '<img src="' + item.src + '" alt="' + cap + '"' + (i > 1 ? ' loading="lazy"' : '') + ' decoding="async">'
+        + '<span class="cap"><b>' + badgeOf(item) + '</b>' + cap + '</span></button>';
+    }).join("");
+  }
+  function renderGrid(){
+    var g = $("#photoGrid"); if (!g) return;
+    var tr = tx();
+    g.innerHTML = roomItems().map(function(r){
+      var item = r.item, i = r.i;
+      var cap = tr.gal[item.id] || "";
+      return '<figure data-lb="' + i + '"><img src="' + item.src + '" alt="' + cap + '" loading="lazy" decoding="async">'
+        + '<figcaption>' + cap + '</figcaption></figure>';
+    }).join("");
+  }
+
+  /* ---------- places ---------- */
+  function mapLinks(q){
+    return {
+      naver: "https://map.naver.com/p/search/" + encodeURIComponent(q),
+      google: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q + " 서울")
+    };
+  }
+  function renderPlaces(){
+    var box = $("#placeList"); if (!box) return;
+    var tr = tx();
+    var catName = { food:t("local.cat.food"), cafe:t("local.cat.cafe"), walk:t("local.cat.walk") };
+    box.innerHTML = PLACES.filter(function(p){ return state.cat === "all" || p.cat === state.cat; }).map(function(p){
+      var d = tr.places[p.id]; if (!d) return "";
+      var l = mapLinks(p.q);
+      return '<article class="place"><div class="ph-top"><span class="cat ' + p.cat + '">' + catName[p.cat] + '</span>'
+        + '<div><h3>' + d.n + '</h3><div class="en">' + d.en + '</div></div></div>'
+        + '<p class="desc">' + d.d + '</p>'
+        + '<div class="meta"><span class="dist"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.4V12l3 1.8"/></svg>' + d.dist + '</span>'
+        + '<span class="maps"><a class="naver" href="' + l.naver + '" target="_blank" rel="noopener">NAVER</a>'
+        + '<a class="google" href="' + l.google + '" target="_blank" rel="noopener">Google</a></span></div></article>';
+    }).join("");
+  }
+  function renderSeason(){
+    var box = $("#seasonList"); if (!box) return;
+    var tr = tx();
+    box.innerHTML = SEASON.map(function(p){
+      var d = tr.season[p.id]; if (!d) return "";
+      var l = mapLinks(p.q);
+      return '<article class="place"><div class="ph-top"><span class="cat cafe">' + (state.lang === "ko" ? "겨울" : state.lang === "zh" ? "冬季" : state.lang === "ja" ? "冬" : "Winter") + '</span>'
+        + '<div><h3>' + d.n + '</h3><div class="en">' + d.en + '</div></div></div>'
+        + '<p class="desc">' + d.d + '</p>'
+        + '<div class="meta"><span class="dist"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.4V12l3 1.8"/></svg>' + d.dist + '</span>'
+        + '<span class="maps"><a class="naver" href="' + l.naver + '" target="_blank" rel="noopener">NAVER</a>'
+        + '<a class="google" href="' + l.google + '" target="_blank" rel="noopener">Google</a></span></div></article>';
+    }).join("");
+  }
+
+  /* ---------- faq ---------- */
+  function renderFaq(){
+    var box = $("#faqList"); if (!box) return;
+    var items = (tx().faq) || [];
+    box.innerHTML = items.map(function(it, i){
+      return '<div class="faq-item" data-faq="' + i + '">'
+        + '<button class="faq-q" aria-expanded="false"><span class="qmark">Q</span><span>' + it.q + '</span><span class="plus"></span></button>'
+        + '<div class="faq-a"><div class="inner">' + it.a + '</div></div></div>';
+    }).join("");
+  }
+  function toggleFaq(btn){
+    var item = btn.parentNode, ans = $(".faq-a", item), open = item.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    ans.style.maxHeight = open ? (ans.scrollHeight + "px") : "0px";
+  }
+
+  /* ---------- search ---------- */
+  function searchIndex(){
+    var list = SEARCH.map(function(s){ return { label:t(s.k), sub:"", act:s.act, tags:s.tags || [] }; });
+    var q = $("#searchInput") ? $("#searchInput").value.trim() : "";
+    if (q.length === 0) return list;
+    return list;
+  }
+  function renderSearch(raw){
+    var box = $("#searchResults"); if (!box) return;
+    var q = (raw == null ? $("#searchInput").value : raw).trim().toLowerCase();
+    var tr = tx();
+    var rows = [];
+    var SUBMAP = { checkin:"sit.in.t", after:"sit.after.t", taxi:"sit.taxi.t", delivery:"sit.deli.t", season:"season.title", gallery:"gal.title" };
+    SEARCH.forEach(function(s){
+      var label = t(s.k).toLowerCase();
+      var tags = (s.tags || []).join(" ").toLowerCase();
+      if (!q || label.indexOf(q) >= 0 || tags.indexOf(q) >= 0) {
+        var sub;
+        if (s.act[0] === "sheet") sub = t(SUBMAP[s.act[1]] || "nav.stay");
+        else sub = t("nav." + (s.act[1] === "local" ? "local" : s.act[1] === "guide" ? "guide" : "faq"));
+        rows.push({ label:t(s.k), sub:sub, act:s.act });
+      }
+    });
+    (tr.faq || []).forEach(function(it, i){
+      if (!q || it.q.toLowerCase().indexOf(q) >= 0 || it.a.toLowerCase().indexOf(q) >= 0) {
+        rows.push({ label: it.q, sub: t("nav.faq"), act:["faq", String(i)] });
+      }
+    });
+    PLACES.forEach(function(p){
+      var d = tr.places[p.id];
+      if (!q || (d.n + " " + d.en).toLowerCase().indexOf(q) >= 0) {
+        rows.push({ label: d.n, sub: t("nav.local"), act:["nearby", p.id] });
+      }
+    });
+    if (!q) { box.innerHTML = '<div class="sempty">' + t("ui.searchPlaceholder") + '</div>'; return; }
+    if (!rows.length) { box.innerHTML = '<div class="sempty">' + (state.lang === "ko" ? "검색 결과가 없어요. 다른 낱말로 해보세요." : state.lang === "ja" ? "見つかりませんでした。別の言葉でお試しください。" : state.lang === "zh" ? "没有找到结果，换一个词试试。" : "No results. Try another word.") + '</div>'; return; }
+    box.innerHTML = rows.slice(0, 30).map(function(r){
+      return '<button data-act="' + r.act.join(":") + '"><span class="sic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.6"/><path d="M16 16l4.2 4.2"/></svg></span>'
+        + '<span class="st"><span class="sl">' + r.label + '</span><span class="ss">' + r.sub + '</span></span><span class="sgo">›</span></button>';
+    }).join("");
+  }
+
+  /* ---------- sheets ---------- */
+  var scrollY = 0;
+  function openSheet(id){
+    var sh = document.getElementById("sheet-" + id); if (!sh) return;
+    closeSheets(true);
+    scrollY = window.scrollY;
+    $("#scrim").classList.add("open");
+    sh.classList.add("open");
+    document.body.classList.add("sheet-open");
+    document.querySelector(".app").scrollLeft = 0;
+    document.body.style.position = "fixed";
+    document.body.style.top = (-scrollY) + "px";
+    document.body.style.width = "100%";
+    state.lastSheet = id;
+    var c = $(".sheet-close", sh); if (c) c.focus({ preventScroll:true });
+  }
+  function closeSheets(keepLast){
+    $$(".sheet.open").forEach(function(s){ s.classList.remove("open"); });
+    $("#scrim").classList.remove("open");
+    document.body.classList.remove("sheet-open");
+    if (document.body.style.position === "fixed") {
+      document.body.style.position = "";
+      document.body.style.top = "";
+      document.body.style.width = "";
+      window.scrollTo(0, scrollY);
+    }
+    if (!keepLast) state.lastSheet = null;
+  }
+
+  /* ---------- lightbox ---------- */
+  function openLightbox(i){
+    state.lb = i;
+    renderLightbox();
+    $("#lightbox").classList.add("open");
+  }
+  function renderLightbox(){
+    var item = GALLERY[state.lb]; if (!item) return;
+    var cap = tx().gal[item.id] || "";
+    $("#lbImg").src = item.src;
+    $("#lbImg").alt = cap;
+    $("#lbCap").textContent = cap;
+  }
+  function lbStep(d){
+    var list = roomItems().map(function(r){ return r.i; });
+    var pos = list.indexOf(state.lb);
+    if (pos < 0) { state.lb = (state.lb + d + GALLERY.length) % GALLERY.length; }
+    else { state.lb = list[(pos + d + list.length) % list.length]; }
+    renderLightbox();
+  }
+
+  /* ---------- misc ---------- */
+  function toast(msg){
+    var el = $("#toast"); el.textContent = msg; el.classList.add("show");
+    clearTimeout(el._tm); el._tm = setTimeout(function(){ el.classList.remove("show"); }, 1800);
+  }
+  function copyText(txt){
+    function done(){ toast(COPYDONE[state.lang] || "Copied"); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done).catch(fallback);
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = txt; ta.setAttribute("readonly",""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch(e){ toast(txt); }
+      document.body.removeChild(ta);
+    }
+  }
+  function setView(v){
+    state.view = v;
+    $$(".view").forEach(function(s){ s.classList.toggle("active", s.id === "view-" + v); });
+    $$("#nav button").forEach(function(b){ b.setAttribute("aria-current", b.getAttribute("data-view") === v ? "true" : "false"); });
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener("click", function(e){
+    var el;
+    if ((el = e.target.closest("[data-open]"))) { openSheet(el.getAttribute("data-open")); return; }
+    if ((el = e.target.closest("[data-copy]"))) {
+      copyText(el.getAttribute("data-copy") === "addr-en" ? ADDR_EN : ADDR_KO); return;
+    }
+    if (e.target.closest("[data-close]")) { closeSheets(); return; }
+    if ((el = e.target.closest("[data-lb-id]"))) {
+      var gid = el.getAttribute("data-lb-id"), idx = -1;
+      GALLERY.forEach(function(g, k){ if (g.id === gid) idx = k; });
+      if (idx >= 0) openLightbox(idx);
+      return;
+    }
+    if ((el = e.target.closest("[data-room]"))) {
+      state.room = el.getAttribute("data-room");
+      $$("[data-room]").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-room") === state.room ? "true" : "false"); });
+      renderGallery(); renderGrid();
+      return;
+    }
+    if ((el = e.target.closest("[data-lb]"))) { openLightbox(parseInt(el.getAttribute("data-lb"), 10)); return; }
+    if ((el = e.target.closest("[data-act]"))) {
+      var parts = el.getAttribute("data-act").split(":");
+      closeSheets();
+      setTimeout(function(){
+        if (parts[0] === "sheet") openSheet(parts[1]);
+        else if (parts[0] === "view") setView(parts[1]);
+        else if (parts[0] === "faq") {
+          setView("faq");
+          setTimeout(function(){
+            var item = $('[data-faq="' + parts[1] + '"]');
+            if (item && !item.classList.contains("open")) toggleFaq($(".faq-q", item));
+          }, 120);
+        } else if (parts[0] === "nearby") {
+          state.cat = "all";
+          $$(".chip").forEach(function(c){ c.setAttribute("aria-pressed", c.getAttribute("data-cat") === "all" ? "true" : "false"); });
+          renderPlaces();
+          setView("local");
+        }
+      }, 180);
+      return;
+    }
+    if ((el = e.target.closest("#nav button"))) { setView(el.getAttribute("data-view")); return; }
+    if ((el = e.target.closest(".chip"))) {
+      state.cat = el.getAttribute("data-cat");
+      $$(".chip").forEach(function(c){ c.setAttribute("aria-pressed", c === el ? "true" : "false"); });
+      renderPlaces(); return;
+    }
+    if ((el = e.target.closest(".faq-q"))) { toggleFaq(el); return; }
+    if (e.target.closest("#btnSearch")) { openSheet("search"); setTimeout(function(){ $("#searchInput").focus(); }, 340); return; }
+    if (e.target.closest("#btnLang")) {
+      var m = $("#langMenu"), open = m.classList.toggle("open");
+      $("#btnLang").setAttribute("aria-expanded", open ? "true" : "false"); return;
+    }
+    if ((el = e.target.closest(".lang-opt"))) {
+      state.lang = el.getAttribute("data-lang");
+      $("#langMenu").classList.remove("open");
+      $("#btnLang").setAttribute("aria-expanded", "false");
+      applyLang(); return;
+    }
+    if (e.target.closest("#btnSeason")) { openSheet("season"); return; }
+    if (e.target.closest("#btnGallery")) { openSheet("gallery"); return; }
+    if (e.target.closest("#weather")) { if (!state.w || !state.w.ok) loadWeather(); return; }
+    if (e.target.closest("#scrim")) { closeSheets(); return; }
+    if (e.target.closest(".lightbox")) {
+      if (e.target.closest(".lbprev")) { lbStep(-1); return; }
+      if (e.target.closest(".lbnext")) { lbStep(1); return; }
+      $("#lightbox").classList.remove("open"); return;
+    }
+    if (!$("#langMenu").contains(e.target)) { $("#langMenu").classList.remove("open"); }
+  });
+
+  document.addEventListener("input", function(e){
+    if (e.target.id === "searchInput") renderSearch(e.target.value);
+  });
+
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") {
+      if ($("#lightbox").classList.contains("open")) { $("#lightbox").classList.remove("open"); return; }
+      if ($(".sheet.open")) { closeSheets(); return; }
+      $("#langMenu").classList.remove("open");
+    }
+    if ($("#lightbox").classList.contains("open")) {
+      if (e.key === "ArrowLeft") lbStep(-1);
+      if (e.key === "ArrowRight") lbStep(1);
+    }
+  });
+
+  /* ---------- boot ---------- */
+  applyLang();
+  loadWeather();
+  setInterval(renderClock, 15000);
+})();
+</script>
+</body>
+</html>
