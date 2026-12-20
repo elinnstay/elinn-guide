@@ -85,24 +85,24 @@ a{color:inherit;text-decoration:none}
 
 /* ---------- hero ---------- */
 /* full-bleed poster: the photo runs edge to edge and its bottom melts into the page background */
-.hero{position:relative;margin:calc(66px + env(safe-area-inset-top,0px)) 0 0;width:100%;overflow:hidden;background:var(--cream)}
-.hero-img{display:block;width:100%;height:auto;max-height:calc(100svh - 88px);object-fit:contain;object-position:center top;background:var(--white)}
+.hero{position:relative;margin:calc(66px + env(safe-area-inset-top,0px)) 0 0;width:100%;overflow:hidden;background:var(--white)}
+.hero-img{display:block;width:100%;height:clamp(260px, 40svh, 370px);object-fit:cover;object-position:center top;background:var(--white)}
 .hero::before{
   content:"";position:absolute;top:0;left:0;right:0;height:26px;pointer-events:none;z-index:1;
   background:linear-gradient(to bottom,rgba(255,255,255,.92) 0%,rgba(255,255,255,.55) 38%,
     rgba(255,255,255,.18) 72%,rgba(255,255,255,0) 100%);
 }
 .hero::after{
-  content:"";position:absolute;left:0;right:0;bottom:0;height:26%;pointer-events:none;
+  content:"";position:absolute;left:0;right:0;bottom:0;height:46%;pointer-events:none;
   background:linear-gradient(to top,
-    #fff 0%,rgba(255,255,255,.97) 6%,rgba(255,255,255,.88) 14%,
-    rgba(255,255,255,.66) 26%,rgba(255,255,255,.38) 42%,
-    rgba(255,255,255,.14) 60%,rgba(255,255,255,.03) 80%,rgba(255,255,255,0) 100%);
+    #fff 0%,rgba(255,255,255,.98) 10%,rgba(255,255,255,.90) 22%,
+    rgba(255,255,255,.68) 40%,rgba(255,255,255,.36) 60%,
+    rgba(255,255,255,.12) 80%,rgba(255,255,255,0) 100%);
 }
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 
 /* ---------- live clock + weather ---------- */
-.live{padding:16px 20px 0}
+.live{position:relative;z-index:2;margin-top:-22px;padding:0 20px}
 .clock{font-size:14.5px;color:#8C8A82;letter-spacing:.01em}
 .weather{
   margin-top:12px;display:flex;align-items:center;gap:14px;
