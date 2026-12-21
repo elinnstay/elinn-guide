@@ -267,6 +267,13 @@ a{color:inherit;text-decoration:none}
 }
 .mapimg{border-radius:14px;overflow:hidden;border:1px solid var(--line);margin:12px 0 4px}
 .mapimg img{width:100%}
+.dir-sub{margin-top:16px;padding-top:15px;border-top:1px dashed #E8E1D3}
+.dir-sub h4{font-size:15.5px;font-weight:800;margin:0 0 8px;display:flex;align-items:center;gap:8px;letter-spacing:-.01em;color:#1D1D1D}
+.l4{width:21px;height:21px;border-radius:50%;background:#00A5DE;color:#fff;font-size:11.5px;font-weight:800;display:inline-grid;place-items:center;flex:0 0 21px;letter-spacing:0}
+.dirlinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.dirlinks a{font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:9px;border:1px solid var(--line);color:#4A4A4A;display:inline-flex;align-items:center;gap:4px}
+.dirlinks a.naver{border-color:#D6E7DA;color:#1E6B45;background:#F4FAF6}
+.dirlinks a.google{border-color:#E4E4E4;color:#3B5D8F;background:#F6F8FC}
 .steps{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:10px}
 .steps li{display:flex;gap:11px;font-size:14px;color:#5A5852;line-height:1.55}
 .steps li i{
@@ -618,7 +625,7 @@ body.sheet-open .ctl-holder{opacity:0;pointer-events:none}
 
       <div class="gblock">
         <h3><span class="num">3</span><span data-i18n="g.dir.t">오시는 길</span></h3>
-        <p data-i18n-html="g.dir.p"><b>서울 중구 마른내로2길 3, 4층</b> · 을지로3가역 9번 출구 도보 1분, 10번 출구 엘리베이터 도보 3분.</p>
+        <p data-i18n-html="g.dir.p"><b>서울 중구 마른내로2길 3, 4층</b> · 을지로3가역 9번 출구 도보 1분, 10번 출구 엘리베이터 도보 3분 · 서울역(KTX)은 충무로역 7번 출구에서 도보 6분.</p>
         <div class="mapimg"><img src="assets/map.jpg" alt="ELINN walking map" loading="lazy"></div>
         <ol class="steps">
           <li><i>1</i><span data-i18n="g.dir.s1">10번 출구 왼쪽 뒤편 엘리베이터를 타고 나옵니다.</span></li>
@@ -629,6 +636,21 @@ body.sheet-open .ctl-holder{opacity:0;pointer-events:none}
         <div class="note">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11.4 11.6h1.2v4.8"/></svg>
           <span data-i18n="g.dir.note">큰 캐리어는 10번 출구 엘리베이터를 이용하는 편이 편합니다. 길을 잃으면 호스트에게 메시지를 주세요.</span>
+        </div>
+        <div class="dir-sub">
+          <h4><span class="l4" aria-hidden="true">4</span><span data-i18n="g.dir.seoul.t">서울역(KTX)에서 오시는 길</span></h4>
+          <p data-i18n-html="g.dir.seoul.p"><b>4호선 서울역 승차 → 충무로역 하차 후 7번 출구에서 도보 6분</b><br>서울역에서 4호선(당고개·진접 방면) 승차 → 충무로역 하차(3정거장 · 약 5분) → 7번 출구로 나와 직진 도보 6분(약 380m). 명보사거리 메가커피 오른쪽 골목, <b>서울 중구 마른내로2길 3</b>.</p>
+          <div class="mapimg"><img src="assets/map-chungmuro.jpg" alt="충무로역 7번 출구에서 ELINN까지 도보 약도" data-i18n-attr="alt|g.dir.seoul.mapAlt" loading="lazy"></div>
+          <ol class="steps">
+            <li><i>1</i><span data-i18n="g.dir.seoul.s1">서울역에서 4호선(당고개·진접 방면) 승차 → 충무로역 하차 (3정거장 · 약 5분).</span></li>
+            <li><i>2</i><span data-i18n="g.dir.seoul.s2">7번 출구로 나와 충무로를 따라 직진 — 도보 6분(약 380m).</span></li>
+            <li><i>3</i><span data-i18n="g.dir.seoul.s3">명보사거리 메가커피 골목으로 들어가면 ELINN (서울 중구 마른내로2길 3).</span></li>
+            <li><i>4</i><span data-i18n="g.dir.seoul.s4">4층까지 계단입니다. 엘리베이터가 없는 건물이에요.</span></li>
+          </ol>
+          <div class="dirlinks">
+            <a class="naver" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EB%A7%88%EB%A5%B8%EB%82%B4%EB%A1%9C2%EA%B8%B8%203" target="_blank" rel="noopener"><span data-i18n="g.dir.seoul.nav">NAVER 지도</span></a>
+            <a class="google" href="https://www.google.com/maps/dir/?api=1&origin=Chungmuro%20Station%20Exit%207%2C%20Seoul&destination=3%20Mareunnae-ro%202-gil%2C%20Jung-gu%2C%20Seoul%2004555&travelmode=walking" target="_blank" rel="noopener"><span data-i18n="g.dir.seoul.goo">Google 길찾기</span></a>
+          </div>
         </div>
         <button class="btn ghost" data-copy="addr-en" style="margin-top:14px">
           <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4H6.5A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9"/></svg>
@@ -805,7 +827,7 @@ body.sheet-open .ctl-holder{opacity:0;pointer-events:none}
   <div class="sheet-body">
     <div class="gblock">
       <h3><span class="num">1</span><span data-i18n="s.in.dir">찾아오는 길</span></h3>
-      <p data-i18n-html="s.in.dirP"><b>서울 중구 마른내로2길 3, 4층</b> · 을지로3가역 9번 출구 도보 1분.</p>
+      <p data-i18n-html="s.in.dirP"><b>서울 중구 마른내로2길 3, 4층</b> · 을지로3가역 9번 출구 도보 1분 · 서울역(KTX)은 충무로역 7번 출구에서 도보 6분.</p>
       <div class="copyrow">
         <div class="ct"><div class="cl" data-i18n="s.copy.ko">한국어 주소</div><div class="cv" id="addrKoText">서울 중구 마른내로2길 3, 4층</div></div>
         <button class="copybtn" data-copy="addr-ko"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4H6.5A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9"/></svg><span data-i18n="ui.copy">복사</span></button>
@@ -821,6 +843,21 @@ body.sheet-open .ctl-holder{opacity:0;pointer-events:none}
         <li><i>3</i><span data-i18n="g.dir.s3">메가커피 골목에서 오른쪽으로 들어가면 ELINN.</span></li>
         <li><i>4</i><span data-i18n="g.dir.s4">4층까지 계단입니다. 엘리베이터가 없는 건물이에요.</span></li>
       </ol>
+      <div class="dir-sub">
+        <h4><span class="l4" aria-hidden="true">4</span><span data-i18n="g.dir.seoul.t">서울역(KTX)에서 오시는 길</span></h4>
+        <p data-i18n-html="g.dir.seoul.p"><b>4호선 서울역 승차 → 충무로역 하차 후 7번 출구에서 도보 6분</b><br>서울역에서 4호선(당고개·진접 방면) 승차 → 충무로역 하차(3정거장 · 약 5분) → 7번 출구로 나와 직진 도보 6분(약 380m). 명보사거리 메가커피 오른쪽 골목, <b>서울 중구 마른내로2길 3</b>.</p>
+        <div class="mapimg"><img src="assets/map-chungmuro.jpg" alt="충무로역 7번 출구에서 ELINN까지 도보 약도" data-i18n-attr="alt|g.dir.seoul.mapAlt" loading="lazy"></div>
+        <ol class="steps">
+          <li><i>1</i><span data-i18n="g.dir.seoul.s1">서울역에서 4호선(당고개·진접 방면) 승차 → 충무로역 하차 (3정거장 · 약 5분).</span></li>
+          <li><i>2</i><span data-i18n="g.dir.seoul.s2">7번 출구로 나와 충무로를 따라 직진 — 도보 6분(약 380m).</span></li>
+          <li><i>3</i><span data-i18n="g.dir.seoul.s3">명보사거리 메가커피 골목으로 들어가면 ELINN (서울 중구 마른내로2길 3).</span></li>
+          <li><i>4</i><span data-i18n="g.dir.seoul.s4">4층까지 계단입니다. 엘리베이터가 없는 건물이에요.</span></li>
+        </ol>
+        <div class="dirlinks">
+          <a class="naver" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EB%A7%88%EB%A5%B8%EB%82%B4%EB%A1%9C2%EA%B8%B8%203" target="_blank" rel="noopener"><span data-i18n="g.dir.seoul.nav">NAVER 지도</span></a>
+          <a class="google" href="https://www.google.com/maps/dir/?api=1&origin=Chungmuro%20Station%20Exit%207%2C%20Seoul&destination=3%20Mareunnae-ro%202-gil%2C%20Jung-gu%2C%20Seoul%2004555&travelmode=walking" target="_blank" rel="noopener"><span data-i18n="g.dir.seoul.goo">Google 길찾기</span></a>
+        </div>
+      </div>
     </div>
 
     <div class="gblock">
@@ -1127,13 +1164,21 @@ I18N.ko = {
   "g.door.key":"비밀번호","g.door.code":"당일 안내",
   "g.door.note":"패드에 손을 대면 숫자가 켜집니다. 불이 켜진 뒤 천천히 입력하고 ★를 누르세요.",
   "g.dir.t":"오시는 길",
-  "g.dir.p":"<b>서울 중구 마른내로2길 3, 4층</b> · 을지로3가역 9번 출구 도보 1분, 10번 출구 엘리베이터 도보 3분.",
+  "g.dir.p":"<b>서울 중구 마른내로2길 3, 4층</b> · 을지로3가역 9번 출구 도보 1분, 10번 출구 엘리베이터 도보 3분 · 서울역(KTX)은 충무로역 7번 출구에서 도보 6분.",
   "g.dir.s1":"10번 출구 왼쪽 뒤편 엘리베이터를 타고 나옵니다.",
   "g.dir.s2":"나와서 왼쪽으로 직진 — 9번 출구까지 약 3분.",
   "g.dir.s3":"메가커피 골목에서 오른쪽으로 들어가면 ELINN.",
   "g.dir.s4":"4층까지 계단입니다. 엘리베이터가 없는 건물이에요.",
   "g.dir.note":"큰 캐리어는 10번 출구 엘리베이터를 이용하는 편이 편합니다. 길을 잃으면 호스트에게 메시지를 주세요.",
   "g.dir.copy":"영문 주소 복사",
+  "g.dir.seoul.t":"서울역(KTX)에서 오시는 길",
+  "g.dir.seoul.p":"<b>4호선 서울역 승차 → 충무로역 하차 후 7번 출구에서 도보 6분</b><br>서울역에서 4호선(당고개·진접 방면) 승차 → 충무로역 하차(3정거장 · 약 5분) → 7번 출구로 나와 직진 도보 6분(약 380m). 명보사거리 메가커피 오른쪽 골목, <b>서울 중구 마른내로2길 3</b>.",
+  "g.dir.seoul.s1":"서울역에서 4호선(당고개·진접 방면) 승차 → 충무로역 하차 (3정거장 · 약 5분).",
+  "g.dir.seoul.s2":"7번 출구로 나와 충무로를 따라 직진 — 도보 6분(약 380m).",
+  "g.dir.seoul.s3":"명보사거리 메가커피 골목으로 들어가면 ELINN (서울 중구 마른내로2길 3).",
+  "g.dir.seoul.s4":"4층까지 계단입니다. 엘리베이터가 없는 건물이에요.",
+  "g.dir.seoul.mapAlt":"충무로역 7번 출구에서 ELINN까지 도보 약도",
+  "g.dir.seoul.nav":"NAVER 지도","g.dir.seoul.goo":"Google 길찾기",
   "g.lug.t":"짐 보관",
   "g.lug.p":"체크인 당일과 체크아웃 당일 <b>무료</b>로 보관할 수 있습니다. 보관 위치와 이용 방법, 비밀번호는 체크인 전날 안내드려요.",
   "g.lug.key":"보관함 비밀번호",
@@ -1181,7 +1226,7 @@ I18N.ko = {
   "faq.eyebrow":"FAQ","faq.title":"자주 묻는 질문","faq.lead":"궁금한 점을 눌러 확인하세요. 답이 없으면 호스트에게 메시지를 주세요.",
   "nav.stay":"숙소","nav.local":"맛집·체험","nav.guide":"가이드","nav.faq":"FAQ",
   "s.in.dir":"찾아오는 길",
-  "s.in.dirP":"<b>서울 중구 마른내로2길 3, 4층</b> · 을지로3가역 9번 출구 도보 1분.",
+  "s.in.dirP":"<b>서울 중구 마른내로2길 3, 4층</b> · 을지로3가역 9번 출구 도보 1분 · 서울역(KTX)은 충무로역 7번 출구에서 도보 6분.",
   "s.copy.ko":"한국어 주소","s.copy.en":"영문 주소",
   "s.in.self":"셀프 체크인",
   "s.in.selfP":"16시부터 입실할 수 있습니다. 4층 현관과 객실은 <b>같은 비밀번호</b> — 체크인 당일 안내 메시지로 보내드립니다.",
@@ -1239,13 +1284,21 @@ I18N.en = {
   "g.door.key":"Code","g.door.code":"sent on check-in day",
   "g.door.note":"Touch the keypad to wake it. When the numbers light up, enter the code slowly and press ★.",
   "g.dir.t":"Getting here",
-  "g.dir.p":"<b>3 Mareunnae-ro 2-gil, Jung-gu, Seoul — 4th floor.</b> 1 min walk from Euljiro 3-ga Exit 9; 3 min from the elevator at Exit 10.",
+  "g.dir.p":"<b>3 Mareunnae-ro 2-gil, Jung-gu, Seoul — 4th floor.</b> 1 min walk from Euljiro 3-ga Exit 9; 3 min from the elevator at Exit 10. From Seoul Station (KTX), 6 min walk from Chungmuro Exit 7.",
   "g.dir.s1":"Take the elevator behind Exit 10, on the left, and step out.",
   "g.dir.s2":"Walk straight to the left for about 3 minutes to Exit 9.",
   "g.dir.s3":"Turn right into the alley beside Mega Coffee — that's ELINN.",
   "g.dir.s4":"Stairs up to the 4th floor — the building has no elevator.",
   "g.dir.note":"With big suitcases, the Exit 10 elevator is easier. If you get lost, message the host.",
   "g.dir.copy":"Copy English address",
+  "g.dir.seoul.t":"From Seoul Station (KTX)",
+  "g.dir.seoul.p":"<b>Take Line 4 at Seoul Station → get off at Chungmuro → 6 min walk from Exit 7</b><br>Board Line 4 at Seoul Station (toward Danggogae / Jinjeop) → Chungmuro Station (3 stops, about 5 min) → leave by Exit 7 and walk straight for 6 min (about 380 m). Mega Coffee alley at Myeongbo Sageori, <b>3 Mareunnae-ro 2-gil</b>.",
+  "g.dir.seoul.s1":"Take Line 4 at Seoul Station (toward Danggogae / Jinjeop) → get off at Chungmuro (3 stops, about 5 min).",
+  "g.dir.seoul.s2":"Leave by Exit 7 and walk straight along Chungmu-ro — 6 min on foot (about 380 m).",
+  "g.dir.seoul.s3":"Turn into the Mega Coffee alley at Myeongbo Sageori — that's ELINN (3 Mareunnae-ro 2-gil).",
+  "g.dir.seoul.s4":"Stairs up to the 4th floor — the building has no elevator.",
+  "g.dir.seoul.mapAlt":"Walking map from Chungmuro Station Exit 7 to ELINN",
+  "g.dir.seoul.nav":"NAVER Map","g.dir.seoul.goo":"Google directions",
   "g.lug.t":"Luggage storage",
   "g.lug.p":"Storage is <b>free</b> on your check-in day and check-out day. We send the locker code, the exact spot and how to use it the day before you arrive.",
   "g.lug.key":"Locker code",
@@ -1293,7 +1346,7 @@ I18N.en = {
   "faq.eyebrow":"FAQ","faq.title":"Frequently asked","faq.lead":"Tap a question. If you can't find an answer, message the host.",
   "nav.stay":"Stay","nav.local":"Eat & See","nav.guide":"Guide","nav.faq":"FAQ",
   "s.in.dir":"Getting here",
-  "s.in.dirP":"<b>3 Mareunnae-ro 2-gil, Jung-gu, Seoul — 4th floor.</b> 1 min walk from Euljiro 3-ga Exit 9.",
+  "s.in.dirP":"<b>3 Mareunnae-ro 2-gil, Jung-gu, Seoul — 4th floor.</b> 1 min walk from Euljiro 3-ga Exit 9. From Seoul Station (KTX), 6 min walk from Chungmuro Exit 7.",
   "s.copy.ko":"Korean address","s.copy.en":"English address",
   "s.in.self":"Self check-in",
   "s.in.selfP":"You can enter from 4 pm. The 4th-floor entrance and your room use <b>the same code</b>: <b>the code we send in your check-in day message</b>.",
@@ -1351,13 +1404,21 @@ I18N.ja = {
   "g.door.key":"パスワード","g.door.code":"当日にご案内",
   "g.door.note":"パッドに触れると数字が点灯します。点灯後にゆっくり入力し、★を押してください。",
   "g.dir.t":"アクセス",
-  "g.dir.p":"<b>서울 중구 마른내로2길 3, 4층</b>（ソウル市中区、4階） · 乙支路3街駅9番出口から徒歩1分、10番出口のエレベーターから徒歩3分。",
+  "g.dir.p":"<b>서울 중구 마른내로2길 3, 4층</b>（ソウル市中区、4階） · 乙支路3街駅9番出口から徒歩1分、10番出口のエレベーターから徒歩3分。ソウル駅（KTX）からは忠武路駅7番出口から徒歩6分。",
   "g.dir.s1":"10番出口の左奥にあるエレベーターに乗って外に出ます。",
   "g.dir.s2":"左へまっすぐ進むと約3分で9番出口。",
   "g.dir.s3":"メガコーヒーの路地を右に入るとELINNです。",
   "g.dir.s4":"4階までは階段です。エレベーターのない建物です。",
   "g.dir.note":"大きなスーツケースは10番出口のエレベーターが便利です。道に迷ったらホストにメッセージをください。",
   "g.dir.copy":"英語の住所をコピー",
+  "g.dir.seoul.t":"ソウル駅（KTX）からのアクセス",
+  "g.dir.seoul.p":"<b>4号線ソウル駅乗車 → 忠武路駅下車、7番出口から徒歩6分</b><br>ソウル駅で4号線（タンゴゲ・チンジョプ方面）に乗車 → 忠武路駅下車（3駅・約5分） → 7番出口を出て直進、徒歩6分（約380m）。明保サゴリのメガコーヒー右側の路地、<b>서울 중구 마른내로2길 3</b>。",
+  "g.dir.seoul.s1":"ソウル駅で4号線（タンゴゲ・チンジョプ方面）に乗車 → 忠武路駅下車（3駅・約5分）。",
+  "g.dir.seoul.s2":"7番出口を出て忠武路（チュンムロ）を直進 — 徒歩6分（約380m）。",
+  "g.dir.seoul.s3":"明保サゴリのメガコーヒー右側の路地を入るとELINN（서울 중구 마른내로2길 3）です。",
+  "g.dir.seoul.s4":"4階までは階段です。エレベーターのない建物です。",
+  "g.dir.seoul.mapAlt":"忠武路駅7番出口からELINNまでの徒歩マップ",
+  "g.dir.seoul.nav":"NAVER 地図","g.dir.seoul.goo":"Google 経路検索",
   "g.lug.t":"荷物預かり",
   "g.lug.p":"チェックイン当日とチェックアウト当日は<b>無料</b>でお預かりします。4階ロッカーの暗証番号・場所・使い方は前日にご案内します。",
   "g.lug.key":"ロッカー暗証番号",
@@ -1405,7 +1466,7 @@ I18N.ja = {
   "faq.eyebrow":"FAQ","faq.title":"よくある質問","faq.lead":"質問をタップしてください。解決しない場合はホストにメッセージを。",
   "nav.stay":"宿","nav.local":"グルメ·体験","nav.guide":"ガイド","nav.faq":"FAQ",
   "s.in.dir":"アクセス",
-  "s.in.dirP":"<b>서울 중구 마른내로2길 3, 4층</b>（ソウル市中区、4階） · 乙支路3街駅9番出口から徒歩1分。",
+  "s.in.dirP":"<b>서울 중구 마른내로2길 3, 4층</b>（ソウル市中区、4階） · 乙支路3街駅9番出口から徒歩1分。ソウル駅（KTX）からは忠武路駅7番出口から徒歩6分。",
   "s.copy.ko":"韓国語の住所","s.copy.en":"英語の住所",
   "s.in.self":"セルフチェックイン",
   "s.in.selfP":"16時から入室できます。4階の玄関と客室は<b>同じパスワード</b> — 当日のご案内メッセージでお送りします。",
@@ -1463,13 +1524,21 @@ I18N.zh = {
   "g.door.key":"密码","g.door.code":"当日告知",
   "g.door.note":"触摸面板后数字会亮起。亮起后慢慢输入，再按 ★。",
   "g.dir.t":"如何到达",
-  "g.dir.p":"<b>서울 중구 마른내로2길 3, 4층</b>（首尔市中区，4层） · 乙支路3街站9号出口步行1分钟，10号出口电梯步行3分钟。",
+  "g.dir.p":"<b>서울 중구 마른내로2길 3, 4층</b>（首尔市中区，4层） · 乙支路3街站9号出口步行1分钟，10号出口电梯步行3分钟。从首尔站（KTX）出发，忠武路站7号出口步行6分钟。",
   "g.dir.s1":"乘10号出口左侧后方的电梯出站。",
   "g.dir.s2":"出电梯后向左直走，约3分钟到9号出口。",
   "g.dir.s3":"从 Mega Coffee 旁的小巷右转就是 ELINN。",
   "g.dir.s4":"到四层需走楼梯，本楼没有电梯。",
   "g.dir.note":"行李较多时建议使用10号出口的电梯。若迷路，请给房东发消息。",
   "g.dir.copy":"复制英文地址",
+  "g.dir.seoul.t":"从首尔站（KTX）出发",
+  "g.dir.seoul.p":"<b>乘4号线首尔站上车 → 忠武路站下车，7号出口步行6分钟</b><br>在首尔站乘4号线（往堂岭·榛接方向） → 忠武路站下车（3站·约5分钟） → 从7号出口出站直走，步行6分钟（约380米）。明宝十字路口 Mega Coffee 右侧小巷，<b>서울 중구 마른내로2길 3</b>。",
+  "g.dir.seoul.s1":"在首尔站乘4号线（往堂岭·榛接方向） → 忠武路站下车（3站·约5分钟）。",
+  "g.dir.seoul.s2":"从7号出口出站，沿忠武路直走 — 步行6分钟（约380米）。",
+  "g.dir.seoul.s3":"在明宝十字路口拐入 Mega Coffee 右侧小巷，即到 ELINN（서울 중구 마른내로2길 3）。",
+  "g.dir.seoul.s4":"到四层需走楼梯，本楼没有电梯。",
+  "g.dir.seoul.mapAlt":"忠武路站7号出口到ELINN的步行路线图",
+  "g.dir.seoul.nav":"NAVER 地图","g.dir.seoul.goo":"Google 路线",
   "g.lug.t":"行李寄存",
   "g.lug.p":"入住当天与退房当天可<b>免费</b>寄存。行李柜密码、具体位置与使用方法会在入住前一天告知。",
   "g.lug.key":"行李柜密码",
@@ -1517,7 +1586,7 @@ I18N.zh = {
   "faq.eyebrow":"FAQ","faq.title":"常见问题","faq.lead":"点击问题查看答案。若找不到答案，请给房东发消息。",
   "nav.stay":"住宿","nav.local":"美食·体验","nav.guide":"指南","nav.faq":"FAQ",
   "s.in.dir":"如何到达",
-  "s.in.dirP":"<b>서울 중구 마른내로2길 3, 4층</b>（首尔市中区，4层） · 乙支路3街站9号出口步行1分钟。",
+  "s.in.dirP":"<b>서울 중구 마른내로2길 3, 4층</b>（首尔市中区，4层） · 乙支路3街站9号出口步行1分钟。从首尔站（KTX）出发，忠武路站7号出口步行6分钟。",
   "s.copy.ko":"韩文地址","s.copy.en":"英文地址",
   "s.in.self":"自助入住",
   "s.in.selfP":"16点后可入住。四层大门与房间使用<b>同一密码</b> — 入住当天通过消息告知。",
@@ -1813,7 +1882,7 @@ var ADDR_EN = "3 Mareunnae-ro 2-gil, Jung-gu, Seoul 04555, 4F";
 var SEARCH = [
   {k:"g.time.t", act:["view","guide"], tags:["체크인","check in","checkin","入住","チェックイン"]},
   {k:"g.door.t", act:["sheet","checkin"], tags:["비밀번호","password","code","密码","暗証","패스워드","키패드","keypad"]},
-  {k:"g.dir.t", act:["sheet","checkin"], tags:["오시는 길","directions","map","지도","路線","路线","약도"]},
+  {k:"g.dir.t", act:["sheet","checkin"], tags:["오시는 길","directions","map","지도","路線","路线","약도","서울역","ktx","충무로","충무로역","4호선","line 4","line4","7번 출구","7번출구","exit 7","seoul station","chungmuro","首尔站","忠武路","ソウル駅","忠武路"]},
   {k:"g.lug.t", act:["sheet","checkin"], tags:["짐","luggage","bag","수하물","行李","荷物"]},
   {k:"g.park.t", act:["sheet","checkin"], tags:["주차","parking","car","주차장","모두의주차장","modu","공영주차장","노상","무료","free","停车","停车场","免费","駐車","駐車場","無料"]},
   {k:"g.amen.t", act:["sheet","after"], tags:["어메니티","amenities","towel","수건","칫솔","toothbrush","헤어드라이기","헤어드라이어","드라이기","hair dryer","hairdryer","styler","차","티","티박스","tea","커피","믹스커피","coffee","종이컵","ドライヤー","ヘアドライヤー","歯ブラシ","お茶","コーヒー","牙刷","吹风机","毛巾","茶","咖啡"]},
