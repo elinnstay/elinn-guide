@@ -14,7 +14,7 @@ ELINN 명동 4층(401·402호) 게스트용 모바일 웹 가이드입니다.
 ## 파일
 
 - `index.html` — 페이지 전체(HTML·CSS·JS 인라인, 외부 라이브러리 없음)
-- `assets/` — 첫 화면 포스터(`hero-poster-v3.jpg` — 창박 아웃포커싱, 원본 `hero-poster.jpg` 보관용), 401호 15장(웜 골드 톤 `401-warm-*.jpg` 9장 + 살짝문·침대·욕실·스타일러·소파베드), 402호 8장(웜 골드 톤 `402-warm-*.jpg` 5장 + 욕실 `bath-shower`·입구 분리수거함 `entry-trash` 포함), 4층 공용 2장(`common-linen`·`util-charger`), 샤워기 안내 영상(`shower-guide.mp4`·포스터), 약도·시설 안내 이미지
+- `assets/` — 첫 화면 포스터(`hero-poster-v3.jpg` — 창박 아웃포커싱, 원본 `hero-poster.jpg` 보관용), 401호 15장(웜 골드 톤 `401-warm-*.jpg` 9장 + 살짝문·침대·욕실·스타일러·소파베드), 402호 12장(웜 골드 톤 `402-warm-*.jpg` 11장 — 소파 2·식탁·TV·거실벽·침실 2·스타일러·욕실 세면대·비데 변기·블랙 레인샤워 + 입구 분리수거함 `entry-trash`), 4층 공용 2장(`common-linen`·`util-charger`), 샤워기 안내 영상(`shower-guide.mp4`·포스터), 약도·시설 안내 이미지
 
 ## 배포
 
