@@ -294,6 +294,7 @@ a{color:inherit;text-decoration:none}
 .gfig figcaption{font-size:12.5px;color:#8B8578;line-height:1.5;padding:9px 12px 11px;background:#FCFAF5;border-top:1px solid var(--line)}
 .gfig.cover img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 55%}
 .gfig.tall img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 45%}
+.gfig.doorp img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center 32%}
 .gfig[data-lb-id]{cursor:pointer}
 /* photo strip of two photos inside a guide block */
 .figrow{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
@@ -751,15 +752,28 @@ body.sheet-open .ctl-holder{opacity:0;pointer-events:none}
         </div>
       </div>
 
+      <div class="gblock" id="gblock-doors">
+        <h3><span class="num">10</span><span data-i18n="g.rdoor.t">문 여는 방법 — 화장실 문 · 침실 미닫이 문</span></h3>
+        <p data-i18n-html="g.rdoor.p">화장실은 손잡이를 돌려 여는 <b>일반 문</b>이 달려 있습니다. 각 침실 방문은 <b>미닫이(슬라이딩) 문</b>이라, 문에 달린 <b>홈(손잡이)을 잡고 옆으로 밀어</b> 여닫으실 수 있습니다.</p>
+        <figure class="gfig doorp" data-lb-id="bathdoor">
+          <img src="assets/bathroom-door.jpg" alt="화장실 문 — 일반 손잡이 문" loading="lazy" decoding="async">
+          <figcaption>화장실 문 — 일반 손잡이 문</figcaption>
+        </figure>
+        <figure class="gfig" data-lb-id="slidingdoor">
+          <img src="assets/room-sliding-door.jpg" alt="침실 미닫이 문 — 홈(손잡이)을 잡고 옆으로 밀어 여닫기" loading="lazy" decoding="async">
+          <figcaption>침실 미닫이 문 — 홈(손잡이)을 잡고 옆으로 밀어 여닫기</figcaption>
+        </figure>
+      </div>
+
       <div class="gblock">
-        <h3><span class="num">10</span><span data-i18n="g.wifi.t">와이파이 · TV</span></h3>
+        <h3><span class="num">11</span><span data-i18n="g.wifi.t">와이파이 · TV</span></h3>
         <p data-i18n="g.wifi.p">식탁 위 사용설명서의 QR코드를 스캔하시거나, 설명서에 적힌 ID · 비밀번호를 수동으로 입력해 연결해 주세요.</p>
         <p data-i18n-html="g.tv.p">TV는 넷플릭스 · 유튜브 앱이 설치된 스마트 TV입니다. 넷플릭스는 <b>ELINN 프로필</b>로 들어가면 자동 로그인되어 바로 시청할 수 있습니다.</p>
         <p data-i18n-html="g.tv.p2">개인 계정으로 로그인해 이용하셨다면 <b>퇴실 시 반드시 로그아웃</b>해 주세요.</p>
       </div>
 
       <div class="gblock">
-        <h3><span class="num">11</span><span data-i18n="g.trash.t">쓰레기</span></h3>
+        <h3><span class="num">12</span><span data-i18n="g.trash.t">쓰레기</span></h3>
         <p data-i18n-html="g.trash.p">분리수거는 호스트가 진행합니다. 게스트분은 <b>쓰레기봉투만 교체</b>해 주시면 됩니다.</p>
         <p data-i18n="g.trash.p2">음식물 쓰레기통은 검정 봉투만 교체해 주세요.</p>
         <p data-i18n="g.trash.p3">여분 봉투는 싱크대 안에 있습니다.</p>
@@ -770,7 +784,7 @@ body.sheet-open .ctl-holder{opacity:0;pointer-events:none}
       </div>
 
       <div class="gblock">
-        <h3><span class="num">12</span><span data-i18n="g.buddy.t">배달 · 컨시어지 — YourKoreaBuddy</span></h3>
+        <h3><span class="num">13</span><span data-i18n="g.buddy.t">배달 · 컨시어지 — YourKoreaBuddy</span></h3>
         <p data-i18n-html="g.buddy.p">한국어 앱이 어렵다면, <b>YourKoreaBuddy</b>는 내 언어로 도와주는 서울의 실제 사람입니다. 음식 배달까지 맡길 수 있어요.</p>
         <p class="li" data-i18n-html="g.buddy.p1"><b>Ask Anything</b> — 한국에 대해 무엇이든 물어보세요. 첫 15분은 무료입니다.</p>
         <p class="li" data-i18n-html="g.buddy.p2"><b>Pocket Concierge</b> — 음식 배달 · 메뉴 주문, 택시, 예약, 통역을 건당 $5~$10에 도와드립니다.</p>
@@ -784,7 +798,7 @@ body.sheet-open .ctl-holder{opacity:0;pointer-events:none}
       </div>
 
       <div class="gblock">
-        <h3><span class="num">13</span><span data-i18n="g.rule.t">알아두시면 좋아요</span></h3>
+        <h3><span class="num">14</span><span data-i18n="g.rule.t">알아두시면 좋아요</span></h3>
         <p data-i18n="g.rule.p1">· 실내 전체 금연입니다. 실내 흡연 시 특수 청소비가 청구될 수 있어요.</p>
         <p data-i18n="g.rule.p2">· 22시 이후에는 이웃을 위해 조용히 해 주세요.</p>
         <p data-i18n="g.rule.p3">· 퇴실 시 별도의 청소 의무는 없습니다. 사용하신 수건과 쓰레기만 정리해 주세요.</p>
@@ -1011,8 +1025,20 @@ body.sheet-open .ctl-holder{opacity:0;pointer-events:none}
         </figure>
       </div>
     </div>
+    <div class="gblock" id="gblock-doors-after">
+      <h3><span class="num">8</span><span data-i18n="g.rdoor.t">문 여는 방법 — 화장실 문 · 침실 미닫이 문</span></h3>
+      <p data-i18n-html="g.rdoor.p">화장실은 손잡이를 돌려 여는 <b>일반 문</b>이 달려 있습니다. 각 침실 방문은 <b>미닫이(슬라이딩) 문</b>이라, 문에 달린 <b>홈(손잡이)을 잡고 옆으로 밀어</b> 여닫으실 수 있습니다.</p>
+      <figure class="gfig doorp" data-lb-id="bathdoor">
+        <img src="assets/bathroom-door.jpg" alt="화장실 문 — 일반 손잡이 문" loading="lazy" decoding="async">
+        <figcaption>화장실 문 — 일반 손잡이 문</figcaption>
+      </figure>
+      <figure class="gfig" data-lb-id="slidingdoor">
+        <img src="assets/room-sliding-door.jpg" alt="침실 미닫이 문 — 홈(손잡이)을 잡고 옆으로 밀어 여닫기" loading="lazy" decoding="async">
+        <figcaption>침실 미닫이 문 — 홈(손잡이)을 잡고 옆으로 밀어 여닫기</figcaption>
+      </figure>
+    </div>
     <div class="gblock">
-      <h3><span class="num">8</span><span data-i18n="s.after.out">체크아웃</span></h3>
+      <h3><span class="num">9</span><span data-i18n="s.after.out">체크아웃</span></h3>
       <p data-i18n="g.rule.p3">· 퇴실 시 별도의 청소 의무는 없습니다. 사용하신 수건과 쓰레기만 정리해 주세요.</p>
       <p data-i18n="s.after.outP">11시까지 나가 주시면 됩니다. 짐은 당일 무료로 맡아 드려요.</p>
     </div>
@@ -1213,6 +1239,8 @@ I18N.ko = {
   "g.bed.p":"401호 · 402호 모두 <b>독립 침실 2개(퀸 침대 2대)</b> 와 거실 <b>퀸 소파베드</b> — 최대 6인까지 지낼 수 있습니다. 요청하시면 퀸 사이즈 천연목화솜 토퍼와 이불 1세트를 <b>무료</b>로 준비해 드려요.",
     "g.bed.sofa":"<b>소파베드</b>는 뒤쪽 지퍼를 열고 다리를 빼서 고정한 뒤 펼치면 침대가 됩니다. 완전히 펼친 모습은 아래 사진을 참고하세요.",
   "g.bed.sofaCap":"완전히 펼친 모습 — 뒤쪽 지퍼를 열고 다리를 빼서 고정",
+  "g.rdoor.t":"문 여는 방법 — 화장실 문 · 침실 미닫이 문",
+  "g.rdoor.p":"화장실은 손잡이를 돌려 여는 <b>일반 문</b>이 달려 있습니다. 각 침실 방문은 <b>미닫이(슬라이딩) 문</b>이라, 문에 달린 <b>홈(손잡이)을 잡고 옆으로 밀어</b> 여닫으실 수 있습니다.",
   "g.toilet.t":"변기 사용 주의 · 뚫어뻥",
   "g.toilet.warn":"<b>절대 변기에 물티슈 · 생리대 · 미용티슈 · 음식물 · 기타 이물질을 넣지 마세요.</b> 휴지통에 버려 주세요. 막힐 경우 실비용이 청구될 수 있습니다.",
   "g.toilet.p":"막혔을 때는 욕실에 있는 <b>뚫어뻥(압축 공기식)</b>을 쓰세요. 먼저 <b>펌프질을 15~18회</b> 해 압력을 채운 뒤, 변기 구멍에 <b>깊숙이</b> 넣고 총 쏘 듯이 발사하면 압축된 공기가 터지면서 뚫립니다.",
@@ -1336,6 +1364,8 @@ I18N.en = {
   "g.bed.p":"Both 401 and 402 have <b>two separate bedrooms (two queen beds)</b> and a <b>queen sofa bed</b> in the living room — up to 6 guests. On request, a queen cotton topper and duvet set are prepared <b>free of charge</b>.",
     "g.bed.sofa":"<b>Sofa bed</b>: open the zip at the back, pull out the legs and lock them in place, then unfold it into a bed. The photo below shows it fully open.",
   "g.bed.sofaCap":"Fully unfolded — open the back zip, pull out the legs and lock them",
+  "g.rdoor.t":"Doors — bathroom door & sliding bedroom doors",
+  "g.rdoor.p":"The bathroom has a <b>standard hinged door</b> with a handle to turn. Each bedroom door is a <b>sliding door</b> — hold the <b>recessed groove (handle)</b> on the door and <b>slide it sideways</b> to open and close.",
   "g.toilet.t":"Toilet care · Plunger",
   "g.toilet.warn":"<b>Never put wet wipes, sanitary pads, facial tissue, food or any other objects into the toilet.</b> Please use the bin. A blockage may incur an actual-cost charge.",
   "g.toilet.p":"If the toilet clogs, use the <b>air-pressure plunger</b> in the bathroom. First pump <b>15–18 times</b> to build pressure, then push it <b>deep</b> into the drain hole and fire it like a shot — the compressed air bursts out and clears the blockage.",
@@ -1459,6 +1489,8 @@ I18N.ja = {
   "g.bed.p":"401・402ともに<b>独立した寝室2つ（クイーンベッド2台）</b>とリビングの<b>クイーンソファベッド</b>、最大6名。ご希望があればクイーンのコットントッパーと掛け布団1セットを<b>無料</b>でご用意します。",
     "g.bed.sofa":"<b>ソファベッド</b>は、後ろのファスナーを開けて脚を引き出し、固定してから広げるとベッドになります。完全に広げた状態は下の写真をご覧ください。",
   "g.bed.sofaCap":"完全に広げた状態 — 後ろのファスナーを開け、脚を出して固定",
+  "g.rdoor.t":"ドアの開け方 — バスルームのドア・寝室の引き戸",
+  "g.rdoor.p":"バスルームは取っ手を回して開ける<b>普通のドア</b>です。各寝室のドアは<b>引き戸（スライディングドア）</b>で、ドアにある<b>溝（取っ手）</b>を持って<b>横にスライド</b>させて開け閉めします。",
   "g.toilet.t":"トイレのご注意 · 圧縮空気式ポンプ",
   "g.toilet.warn":"<b>ウェットティッシュ・生理用品・ボックスティッシュ・食べ物・その他の異物は絶対にトイレに流さないでください。</b>ゴミ箱にお捨てください。詰まった場合は実費をご請求することがあります。",
   "g.toilet.p":"詰まったときはバスルームの<b>圧縮空気式のトイレ用ポンプ</b>をお使いください。まず<b>15～18回</b>ポンピングして圧をため、便器の穴に<b>深く</b>差し込み、銃を撃つように発射すると、圧縮空気でつまりが抜けます。",
@@ -1582,6 +1614,8 @@ I18N.zh = {
   "g.bed.p":"401 与 402 均有<b>两间独立卧室（两张双人床）</b>和客厅<b>双人沙发床</b>，最多6人。如需双人天然棉床垫与被子一套，可<b>免费</b>准备。",
     "g.bed.sofa":"<b>沙发床</b>：拉开后侧拉链，抽出支脚并固定，然后展开即可当床使用。完全展开的样子请见下方照片。",
   "g.bed.sofaCap":"完全展开 — 拉开后侧拉链，抽出支脚后固定",
+  "g.rdoor.t":"门的开法 — 卫生间门 · 卧室推拉门",
+  "g.rdoor.p":"卫生间装有转动把手打开的<b>普通门</b>。各卧室门是<b>推拉门（滑门）</b>，抓住门上的<b>凹槽（把手）</b>，<b>向侧面推拉</b>即可开关。",
   "g.toilet.t":"马桶使用注意 · 气动疏通器",
   "g.toilet.warn":"<b>请绝对不要将湿巾、卫生巾、面巾纸、食物及其他异物丢入马桶。</b>请丢入垃圾桶。若堵塞，可能会按实际费用收取。",
   "g.toilet.p":"若马桶堵塞，请使用卫生间里的<b>气动式马桶疏通器</b>：先打气<b>15～18次</b>蓄压，再将管口<b>深入</b>插入排水口，像开枪一样发射，压缩空气会冲出并把堵塞冲开。",
@@ -1647,7 +1681,7 @@ TXT.ko = {
     r401beds:"401호 침실 2개 — 퀸 침대 2대", r401window:"401호 살창문 · 화분",
     r401towels:"401호 수건 바구니 · 와이파이 안내", r401amenities:"401호 귀마개 · 리모컨",
     r401utility:"401호 분리수거함 · 공기청정기 · 스팀청소기", r401bath:"401호 욕실 — 원형 거울 · 레인샤워",
-    r401shower:"401호 레인샤워", r401toilet:"401호 비데 변기", r401styler:"401호 헤어드라이기 · 스타일러", r401sofabed:"401호 소파베드",
+    r401shower:"401호 레인샤워", r401toilet:"401호 비데 변기", slidingdoor:"401호 침실 미닫이 문 — 홈(손잡이)을 잡고 옆으로 밀어 여닫기", bathdoor:"401호 화장실 문 — 일반 손잡이 문", r401styler:"401호 헤어드라이기 · 스타일러", r401sofabed:"401호 소파베드",
     r402sofa:"402호 거실 · 크림 소파 · 한옥 살창", r402dining:"402호 거실 · 식탁",
     r402tv:"402호 거실 · 스탠드 TV와 식탁", r402bed:"402호 침실 — 캐노피 퀸 침대", r402woodbed:"402호 침실 — 우드 패널 헤드보드",
     r402styler:"402호 헤어드라이기 · 스타일러", bath:"402호 욕실 — 레인샤워 · 원형 거울", toilet:"비데 변기",
@@ -1690,6 +1724,7 @@ TXT.ko = {
     {q:"충전기는 몇 개 있나요?",a:"침대마다 USB 단자가 2개씩(총 4개) 있고, C타입(USB-C) 충전기 2개도 별도로 준비되어 있습니다. 별도 USB 케이블은 비치되어 있지 않으며, 침대 머리맡에 USB 단자 콘센트가 있습니다(하얀색 뚜껑을 열고 꽂아 사용)."},,
     {q:"소파베드는 어떻게 펴나요?",a:"뒤쪽 지퍼를 열고 다리를 빼서 고정한 뒤 펼치면 침대가 됩니다. 완전히 펼친 모습은 가이드 탭의 사진을 참고해 주세요."},,
     {q:"변기가 막혔어요. 어떻게 하나요?",a:"욕실의 뚫어뻥(압축 공기식)으로 펌프질 15~18회 해 압력을 채운 뒤 변기 구멍에 깊숙이 넣고 총 쏘듯이 발사하세요. 물티슈·생리대·미용티슈·음식물은 절대 넣지 말고 휴지통에 버려 주세요."},,
+    {q:"화장실 문과 침실 문은 어떻게 여나요?",a:"화장실은 손잡이를 돌려 여는 일반 문이 달려 있고, 각 침실 방문은 미닫이(슬라이딩) 문이라 문에 달린 홈(손잡이)을 잡고 옆으로 밀어서 여닫으실 수 있습니다."},
     {q:"Tea 박스와 한국 믹스커피는 어떻게 이용하나요?",a:"4층 공용 정수기 옆 Tea 박스와 한국 믹스커피는 무료입니다. 한국 믹스커피는 해외에서 구하기 어려우니 마음껏 드시되, 작은 종이컵 반 잔 분량에 뜨거운 물을 부어 잘 저어 드시면 가장 맛있습니다."},
     {q:"한국어 앱이 어려워요. 배달을 도와줄 수 있나요?",a:"YourKoreaBuddy에서 내 언어로 도움을 받을 수 있습니다. 객실 스탠드의 QR을 스캔해 WhatsApp으로 메시지를 보내면 실제 사람이 답하고, 배달·택시·예약·통역을 건당 $5~$10에 맡길 수 있어요."}
   ]
@@ -1703,7 +1738,7 @@ TXT.en = {
     r401beds:"401 two bedrooms · two queen beds", r401window:"401 lattice window · plant",
     r401towels:"401 towel basket · Wi-Fi guide", r401amenities:"401 earplugs · remote",
     r401utility:"401 recycling bins · air purifier · steam mop", r401bath:"401 bathroom · round mirror and rain shower",
-    r401shower:"401 rain shower", r401toilet:"401 bidet toilet", r401styler:"401 hair dryer · styler", r401sofabed:"401 sofa bed",
+    r401shower:"401 rain shower", r401toilet:"401 bidet toilet", slidingdoor:"401 bedroom sliding door — hold the groove (handle) and slide sideways", bathdoor:"401 bathroom door — standard handle door", r401styler:"401 hair dryer · styler", r401sofabed:"401 sofa bed",
     r402sofa:"402 living · cream sofa by the hanok lattice", r402dining:"402 living · dining table",
     r402tv:"402 living · stand TV and dining table", r402bed:"402 bedroom · canopy queen bed", r402woodbed:"402 bedroom · wood-panel headboard",
     r402styler:"402 hair dryer · styler", bath:"402 bathroom · rain shower and round mirror", toilet:"Bidet toilet",
@@ -1746,6 +1781,7 @@ TXT.en = {
     {q:"How many chargers are there?",a:"Each bed has two USB ports (four in all), and two USB-C chargers are provided separately. Separate USB cables are not provided; USB port outlets are built in by the bed headboards (open the white cover to plug in)."},,
     {q:"How do I open the sofa bed?",a:"Open the zip at the back, pull out the legs and lock them in place, then unfold it into a bed. See the photo in the Guide tab."},,
     {q:"The toilet is clogged — what should I do?",a:"Use the air-pressure plunger in the bathroom: pump 15–18 times to charge it, push it deep into the drain hole and fire it like a shot. Never flush wet wipes, pads, facial tissue or food — use the bin."},,
+    {q:"How do I open the bathroom and bedroom doors?",a:"The bathroom has a standard hinged door with a handle to turn. Each bedroom door is a sliding door — hold the recessed groove (handle) on the door and slide it sideways to open and close."},
     {q:"How do I enjoy the tea box and Korean coffee mix?",a:"The tea box and Korean instant coffee mix beside the 4F shared water purifier are complimentary. Korean coffee mix is hard to find abroad, so feel free to enjoy as much as you like — pour hot water into half a small paper cup and stir well."},
     {q:"Korean apps are hard — can you help with delivery?",a:"YourKoreaBuddy helps in your own language. Scan the stand in your room to message them on WhatsApp: a real person replies, and food delivery, taxis, bookings and interpretation run $5–$10 per request."}
   ]
@@ -1759,7 +1795,7 @@ TXT.ja = {
     r401beds:"401 寝室2室 · クイーンベッド2台", r401window:"401 韓屋窓 · 植木鉢",
     r401towels:"401 タオルかご · Wi-Fi案内", r401amenities:"401 耳栓 · リモコン",
     r401utility:"401 分別ゴミ箱 · 空気清浄機 · スチームモップ", r401bath:"401 バスルーム · 丸ミラーとレインシャワー",
-    r401shower:"401 レインシャワー", r401toilet:"401 温水洗滌便座", r401styler:"401 ヘアドライヤー · スタイラー", r401sofabed:"401 ソファベッド",
+    r401shower:"401 レインシャワー", r401toilet:"401 温水洗滌便座", slidingdoor:"401 寝室の引き戸 — 溝（取っ手）を持って横にスライド", bathdoor:"401 バスルームのドア — 普通の取っ手のドア", r401styler:"401 ヘアドライヤー · スタイラー", r401sofabed:"401 ソファベッド",
     r402sofa:"402 リビング · クリームソファと韓屋の格子窓", r402dining:"402 リビング · ダイニング",
     r402tv:"402 リビング · スタンドTVとダイニング", r402bed:"402 寝室 · キャノピー付きクイーンベッド", r402woodbed:"402 寝室 · ウッドパネルのヘッドボード",
     r402styler:"402 ヘアドライヤー · スタイラー", bath:"402 バスルーム · レインシャワーと丸ミラー", toilet:"温水洗滌便座",
@@ -1802,6 +1838,7 @@ TXT.ja = {
     {q:"充電器はいくつありますか？",a:"ベッドにはUSBポートが2つずつ（計4つ）あり、USB-C充電器も2台別にご用意しています。別途USBケーブルのご用意はありませんが、ベッドの枕元にUSBポート付きコンセントがあります（白いカバーを開けて差し込んでください）。"},,
     {q:"ソファベッドはどう広げますか？",a:"後ろのファスナーを開けて脚を引き出し、固定してから広げるとベッドになります。完全に広げた状態はガイドタブの写真をご覧ください。"},,
     {q:"トイレが詰まりました。どうすれば？",a:"バスルームの圧縮空気式ポンプで15～18回ポンピングしてから、便器の穴に深く差し込んで銃のように発射してください。ウェットティッシュ・生理用品・ボックスティッシュ・食べ物は流さず、ゴミ箱へ。"},,
+    {q:"バスルームと寝室のドアはどう開けますか？",a:"バスルームは取っ手を回して開ける普通のドアで、各寝室のドアは引き戸（スライディングドア）です。ドアにある溝（取っ手）を持って横にスライドさせて開け閉めしてください。"},
     {q:"ティーボックスとミックスコーヒーはどう飲めばいいですか？",a:"4階共用浄水器の横にあるティーボックスと韓国ミックスコーヒーは無料です。韓国ミックスコーヒーは海外では手に入りにくいのでどうぞご自由にお楽しみください。小さな紙コップ半分ほどにお湯を注いでよく混ぜてお召し上がりください。"},
     {q:"韓国語のアプリが難しいです。配達を手伝ってもらえますか？",a:"YourKoreaBuddyなら母語で相談できます。客室のスタンドのQRをスキャンしてWhatsAppでメッセージを送ると実際の人が対応し、デリバリー・タクシー・予約・通訳を1件$5～$10でお願いできます。"}
   ]
@@ -1815,7 +1852,7 @@ TXT.zh = {
     r401beds:"401 两间卧室 · 两张双人床", r401window:"401 韩屋窗 · 绿植",
     r401towels:"401 毛巾篮 · Wi-Fi 指南", r401amenities:"401 耳塞 · 遥控器",
     r401utility:"401 分类垃圾桶 · 空气净化器 · 蒸汽拖把", r401bath:"401 浴室 · 圆镜与雨淋花洒",
-    r401shower:"401 雨淋花洒", r401toilet:"401 智能马桶", r401styler:"401 吹风机 · 造型器", r401sofabed:"401 沙发床",
+    r401shower:"401 雨淋花洒", r401toilet:"401 智能马桶", slidingdoor:"401 卧室推拉门 — 抓住凹槽（把手）向侧面推拉", bathdoor:"401 卫生间门 — 普通把手门", r401styler:"401 吹风机 · 造型器", r401sofabed:"401 沙发床",
     r402sofa:"402 客厅 · 米色沙发与韩屋窗格", r402dining:"402 客厅 · 餐桌",
     r402tv:"402 客厅 · 立式电视与餐桌", r402bed:"402 卧室 · 顶篷式双人床", r402woodbed:"402 卧室 · 木格栅床头",
     r402styler:"402 吹风机 · 造型器", bath:"402 浴室 · 雨淋花洒与圆镜", toilet:"智能马桶",
@@ -1858,6 +1895,7 @@ TXT.zh = {
     {q:"有几个充电器？",a:"每张床边有2个USB接口（共4个），另外备有2个USB-C充电器。房间不另配USB充电线，床头设有带USB接口的插座（打开白色盖子即可插入使用）。"},,
     {q:"沙发床怎么展开？",a:"拉开后侧拉链，抽出支脚并固定，然后展开即可当床使用。完全展开的样子请见指南页的照片。"},,
     {q:"马桶堵了怎么办？",a:"用卫生间的气动疏通器打气15～18次，再深入插入排水口像开枪一样发射。湿巾、卫生巾、面巾纸、食物请勿丢入，请丢垃圾桶。"},,
+    {q:"卫生间门和卧室门怎么开？",a:"卫生间装有转动把手打开的普通门；各卧室门是推拉门（滑门），抓住门上的凹槽（把手）向侧面推拉即可开关。"},
     {q:"茶包礼盒和韩国速溶咖啡怎么喝？",a:"四层共用饮水机旁的茶包礼盒和韩国速溶咖啡均免费提供。韩国速溶咖啡在海外很难买到，请尽情享用，用小纸杯倒半杯热水搅拌均匀即可。"},
     {q:"韩文app太难，能帮忙点外卖吗？",a:"可以通过YourKoreaBuddy用你的语言求助。扫描房内立牌的二维码在WhatsApp发消息，会有真人回复；外卖、出租车、预订、口译每件$5～$10。"}
   ]
@@ -1878,6 +1916,8 @@ var GALLERY = [
   {id:"r401bath", src:"assets/401-warm-bathroom.jpg", room:"401"},
   {id:"r401shower", src:"assets/401-12-shower.jpg", room:"401"},
   {id:"r401toilet", src:"assets/401-11-toilet.jpg", room:"401"},
+  {id:"slidingdoor", src:"assets/room-sliding-door.jpg", room:"401"},
+  {id:"bathdoor", src:"assets/bathroom-door.jpg", room:"401"},
   {id:"r401styler", src:"assets/401-09-styler.jpg", room:"401"},
   {id:"r401sofabed", src:"assets/401-10-sofabed.jpg", room:"401"},
   {id:"r402sofa", src:"assets/402-warm-sofa-lattice.jpg", room:"402"},
@@ -1926,6 +1966,7 @@ var SEARCH = [
   {k:"g.amen.t", act:["sheet","after"], tags:["어메니티","amenities","towel","수건","칫솔","toothbrush","헤어드라이기","헤어드라이어","드라이기","hair dryer","hairdryer","styler","차","티","티박스","tea","커피","믹스커피","coffee","종이컵","ドライヤー","ヘアドライヤー","歯ブラシ","お茶","コーヒー","牙刷","吹风机","毛巾","茶","咖啡"]},
   {k:"g.power.t", act:["sheet","after"], tags:["220v","콘센트","adapter","플러그","충전","충전기","usb","usb케이블","케이블","c타입","usb-c","typec","cable","charger","charging","充电","充电器","充电线","插座","電圧","电压","コンセント","充電","充電器","ケーブル"]},
   {k:"g.bed.t", act:["sheet","after"], tags:["침대","bed","토퍼","topper","소파베드","소파","sofa","sofabed","지퍼","zip","다리","leg","ベッド","ソファベッド","床","6명","沙发床","沙发"]},
+  {k:"g.rdoor.t", act:["view","guide"], tags:["문","door","doors","미닫이","미닫이문","sliding","sliding door","손잡이","handle","홈","화장실 문","bathroom door","ドア","引き戸","スライド","ドアの開け方","门","推拉门","滑门","把手","卫生间门","开门"]},
   {k:"g.toilet.t", act:["view","guide"], tags:["변기","toilet","막힘","clog","clogged","뚫어뻥","plunger","펌프","pump","물티슈","wipes","생리대","pad","미용티슈","tissue","トイレ","詰まり","ポンプ","马桶","堵塞","疏通","湿巾"]},
   {k:"g.buddy.t", act:["sheet","delivery"], tags:["배달","delivery","yourkoreabuddy","buddy","컨시어지","concierge","whatsapp","통역","interpretation","도움","help","デリバリー","コンシェルジュ","通訳","外卖","礼宾","翻译"]},
   {k:"g.wifi.t", act:["sheet","after"], tags:["와이파이","wifi","wi-fi","internet","无线网络","ネット","비밀번호","password"]},
